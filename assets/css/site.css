@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 /* 포트폴리오 (Figma 참고: 보라 프로필 카드 + 인사말 + 큰 H 배경 + 남색 하단 바) */
 /* 블로그와 별개: Figma처럼 흰 배경, 라이트 고정 */
 body.pf{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;background:#fff;color:#111;padding-bottom:var(--foot-h)}
-.pf{--navy:#14145a;--lav:#b7b5e2;--foot:#2d2a6b;--top-h:80px;--foot-h:80px;--gap:48px;--stage:max(560px,calc(100svh - var(--top-h) - var(--foot-h) - var(--gap) * 2));position:relative;font-family:Outfit,Pretendard,sans-serif}
+.pf{--navy:#14145a;--lav:#b7b5e2;--foot:#2d2a6b;--top-h:80px;--foot-h:80px;--gap:48px;--stage:max(460px,calc(100svh - var(--top-h) - var(--foot-h) - var(--gap) * 2));position:relative;font-family:Outfit,Pretendard,sans-serif}
 
 html:has(body.pf){scroll-padding-top:100px;scroll-behavior:smooth}
 html.pm-open{overflow:hidden}
@@ -154,6 +154,15 @@ html.pm-open{overflow:hidden}
 .pf-mail{display:flex;flex-direction:column;align-items:center;font-size:15px;margin-left:6px}
 .pf-mail a{text-decoration:none}
 
+/* 세로가 짧은 노트북 화면: 카드 안 여백과 프로필 원을 줄여 하단 바에 닿지 않게 */
+@media(max-height:820px) and (min-width:861px){
+  .pf{--gap:32px}
+  .pf-face{padding:22px 20px}
+  .pf-avatar{width:130px;height:130px;margin-bottom:16px}
+  .pf-avatar span{font-size:42px}
+  .pf-face hr{margin:14px auto}
+  .pf-intro h1{font-size:clamp(36px,4.6vw,52px)}
+}
 /* 모바일: 고정 카드는 풀고 위아래로 쌓기, 한 화면씩 넘기기도 끔 */
 @media(max-width:860px){
   .pf{--top-h:60px;--foot-h:64px}
