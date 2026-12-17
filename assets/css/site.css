@@ -143,8 +143,47 @@ html.pm-open{overflow:hidden}
 .pm-body{overflow:auto;padding:8px 28px 28px}
 .pm-body section{padding:16px 0;border-bottom:1px solid #eee}
 .pm-body h3{font-size:16px;color:var(--navy);margin:0 0 10px}
-.pm-slot{min-height:44px;border:1.5px dashed #d6d5ea;border-radius:10px}
-.pm-slot.tall{min-height:120px}
+.pm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pm-tags .tag{background:rgba(255,255,255,.7);border-color:transparent}
+.pm-empty{color:#777;padding:30px 0;text-align:center}
+/* 팝업 본문(노션에서 온 마크다운) */
+.prose{font-family:Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.75;color:#1d1d1d;padding:8px 0 20px}
+.prose>*:first-child{margin-top:12px}
+.prose h1,.prose h2{font-size:22px;color:var(--navy);margin:34px 0 12px;padding-top:14px;border-top:1px solid #ecebf5}
+.prose h3{font-size:18px;color:var(--navy);margin:26px 0 8px}
+.prose h4{font-size:16px;margin:20px 0 6px}
+.prose p{margin:10px 0}
+.prose ul,.prose ol{padding-left:1.4em;margin:8px 0}
+.prose li{margin:4px 0}
+.prose a{color:#2d2a8f}
+.prose img{display:block;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #eee}
+.prose blockquote{margin:14px 0;padding:12px 16px;background:#f5f4fc;border-left:4px solid var(--lav);border-radius:0 10px 10px 0}
+.prose blockquote p{margin:4px 0}
+.prose code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:#f1f0f7;padding:1px 5px;border-radius:5px}
+.prose pre{background:#16162e;color:#e9e8ff;border:0;border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.6}
+.prose pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.prose table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0;display:block;overflow-x:auto}
+.prose th,.prose td{border:1px solid #e4e3ef;padding:8px 10px;text-align:left;vertical-align:top}
+.prose th{background:#f5f4fc}
+.prose details{margin:10px 0;padding:10px 14px;border:1px solid #e4e3ef;border-radius:10px}
+.prose details[open]{background:#fcfcff}
+.prose summary{cursor:pointer;font-weight:700;min-height:28px}
+.prose hr{border:0;border-top:1px solid #ecebf5;margin:24px 0}
+/* 노션 전용 블록 (notion-jekyll-sync가 만든 HTML) */
+.prose .callout{position:relative;margin:14px 0;padding:12px 16px 12px 50px;border-radius:12px;background:#f4f4f7}
+.prose .callout--noicon{padding-left:16px}
+.prose .callout>p:first-of-type{margin-top:0}.prose .callout>*:last-child{margin-bottom:0}
+.prose .callout-icon{position:absolute;left:16px;top:12px;font-size:20px;line-height:1.5}
+.prose .callout>p:has(>.callout-icon:only-child){margin:0}
+.prose .callout--gray{background:#f1f1ef}.prose .callout--brown{background:#f4eeee}.prose .callout--orange{background:#fbecdd}
+.prose .callout--yellow{background:#fbf3db}.prose .callout--green{background:#edf3ec}.prose .callout--blue{background:#e7f3f8}
+.prose .callout--purple{background:#f1eef8}.prose .callout--pink{background:#f9eef3}.prose .callout--red{background:#fdebec}
+.prose .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 0}
+.prose .column>.callout{margin:0;height:100%}
+.prose details.toggle-heading{border:0;padding:0}
+.prose details.toggle-heading>summary .h3{font-size:22px;color:var(--navy)}
+.prose details.toggle-heading>summary .h4{font-size:18px;color:var(--navy)}
+.prose details.toggle-heading>summary span{display:inline}
 
 /* 고정 요소: 하단 바 */
 .pf-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--foot-h);display:flex;align-items:center;background:var(--foot);color:#fff}

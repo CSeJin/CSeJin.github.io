@@ -1,4 +1,6 @@
 ---
+slug: chaostock
+published: true
 title: ChaoStock
 order: 1
 period: 2026.10 – 2026.11

@@ -1,4 +1,6 @@
 ---
+slug: pillmate
+published: true
 title: "Pillmate: Agentic RAG 기반 일반의약품 복약 추천"
 order: 3
 period: 2026.04 – 2026.12

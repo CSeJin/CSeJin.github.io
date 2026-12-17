@@ -1,4 +1,6 @@
 ---
+slug: ku-smart-walking-tour
+published: true
 title: "KU Smart Walking Tour: 서버리스 아키텍처 리팩터링"
 order: 2
 period: 2026.10 – 2026.12

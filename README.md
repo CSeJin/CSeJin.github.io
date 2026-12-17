@@ -51,18 +51,36 @@ git push -u origin main
 ## 프로필 사진 넣기
 `assets/img/profile.png`로 사진을 넣으면 포트폴리오 카드의 이니셜(SC) 대신 사진이 나와요. 정사각형에 가까운 사진이 좋아요.
 
-## 관리자 화면 (/admin)
-`https://csejin.github.io/admin/`에서 프로젝트를 만들고 고칠 수 있어요. 저장하면 GitHub에 커밋되고, Actions가 사이트를 다시 배포해요 (2~3분).
+## 관리자 화면 (/admin)에서 글쓰기
+`https://csejin.github.io/admin/`에서 프로젝트와 내 정보를 직접 쓰고 고쳐요. 저장하면 GitHub에 커밋되고, Actions가 사이트를 다시 배포해요 (2~3분).
 
-처음 한 번만:
+- **프로젝트**: 카드에 보이는 제목·기간·팀·한 줄 요약·기술과, 팝업에 보이는 **본문(마크다운)**을 써요. '공개'를 끄면 초안으로 남고 사이트에는 안 나와요.
+- **내 정보**: 프로필 카드, 자기소개, 숫자 칸, 학력·활동·수상·자격증을 고쳐요.
+- **이미지**: 본문 편집기에서 이미지를 넣으면 `assets/img/uploads/`에 올라가요.
+
+### 로그인 (처음 한 번)
+"GitHub로 로그인" 버튼은 별도 인증 서버가 필요해서 쓰지 않아요. **"액세스 토큰으로 로그인"**을 써요.
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens → Generate new token**
 2. Repository access: **Only select repositories → CSeJin.github.io**
 3. Permissions → Repository permissions → **Contents: Read and write**
-4. 만든 토큰을 /admin 화면의 **Sign In with Token**에 붙여 넣어요. 토큰은 그 브라우저에만 저장돼요.
+4. 만든 토큰을 /admin의 **액세스 토큰으로 로그인**에 붙여 넣어요. 토큰은 그 브라우저에만 저장돼요.
 
-/admin 주소는 누구나 열 수 있지만, 이 저장소에 쓰기 권한이 있는 토큰이 없으면 아무것도 저장할 수 없어요. 토큰은 다른 사람에게 보여 주지 마세요.
+/admin 주소는 누구나 열 수 있지만, 이 저장소에 쓰기 권한이 있는 토큰 없이는 아무것도 저장할 수 없어요. 토큰은 다른 사람에게 보여 주지 마세요.
 
-## 프로젝트 추가하기
+### 본문에서 쓸 수 있는 모양
+- 제목 `##`, 목록 `-`, 표, 코드 블록, 이미지
+- 접었다 펴는 칸:
+  ```html
+  <details markdown="1">
+  <summary>트러블슈팅: DUR만으로는 위험 조합을 못 잡음</summary>
+
+  내용 (마크다운 그대로)
+
+  </details>
+  ```
+- 강조 상자: `<div class="callout callout--yellow" markdown="1">` … `</div>` (색: gray, blue, green, yellow, red, purple)
+
+## 프로젝트를 파일로 직접 추가하기 (관리자 화면 대신)
 `_projects/새-프로젝트.md`를 만들고 맨 위에 아래 정보를 넣어요. `order`가 작을수록 앞에 나와요.
 
 ```yaml

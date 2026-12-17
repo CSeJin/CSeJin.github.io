@@ -42,27 +42,48 @@
     count.observe(el);
   });
 
-  // 3) 프로젝트 팝업
+  // 3) 프로젝트 팝업: 카드의 slug로 <template id="pt-slug">의 본문을 꺼내 채움
+  //    주소 끝에 #p-<slug>를 붙여 두므로, 그 주소로 들어오면 바로 열림
   const pm = document.getElementById('pm');
   if (pm) {
+    const $ = (id) => document.getElementById(id);
     let opener = null;
-    document.querySelectorAll('[data-open="pm"]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        opener = btn;
-        document.getElementById('pm-title').textContent = btn.dataset.title || '';
-        document.getElementById('pm-meta').textContent = btn.dataset.meta || '';
-        pm.showModal();
-        document.documentElement.classList.add('pm-open');
-        pm.querySelector('.pm-body').scrollTop = 0;
-      });
-    });
+    const open = (btn, push) => {
+      opener = btn;
+      $('pm-title').textContent = btn.dataset.title || '';
+      $('pm-meta').textContent = btn.dataset.meta || '';
+      const tags = $('pm-tags');
+      tags.replaceChildren(...(btn.dataset.stack || '').split('|').filter(Boolean).map((t) => {
+        const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; return s;
+      }));
+      const tpl = document.getElementById('pt-' + btn.dataset.slug);
+      const box = $('pm-content');
+      box.replaceChildren();
+      if (tpl && tpl.content.childNodes.length && tpl.innerHTML.trim()) box.append(tpl.content.cloneNode(true));
+      else { const p = document.createElement('p'); p.className = 'pm-empty'; p.textContent = '아직 정리 중인 프로젝트예요.'; box.append(p); }
+      box.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+      box.querySelectorAll('img').forEach((img) => { img.loading = 'lazy'; });
+      if (!pm.open) pm.showModal();
+      document.documentElement.classList.add('pm-open');
+      pm.querySelector('.pm-body').scrollTop = 0;
+      if (push) history.replaceState(null, '', '#p-' + btn.dataset.slug);
+    };
+    const cards = [...document.querySelectorAll('[data-open="pm"]')];
+    cards.forEach((btn) => btn.addEventListener('click', () => open(btn, true)));
     pm.addEventListener('close', () => {
       document.documentElement.classList.remove('pm-open');
+      if (location.hash.startsWith('#p-')) history.replaceState(null, '', location.pathname + location.search);
       opener && opener.focus();
     });
     pm.querySelector('[data-close]').addEventListener('click', () => pm.close());
-    // 팝업 바깥(어두운 부분)을 누르면 닫힘
     pm.addEventListener('click', (e) => { if (e.target === pm) pm.close(); });
+    const fromHash = () => {
+      const slug = decodeURIComponent(location.hash.slice(3));
+      const btn = location.hash.startsWith('#p-') && cards.find((b) => b.dataset.slug === slug);
+      if (btn) open(btn, false);
+    };
+    addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   // 4) 상단 메뉴: 그림자 + 지금 화면 표시

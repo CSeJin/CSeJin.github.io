@@ -1,33 +1,76 @@
-# 관리자 화면(/admin) 설정. 저장하면 GitHub에 커밋되고, Actions가 사이트를 다시 배포해요.
+# 관리자 화면(/admin) 설정
+# 저장하면 GitHub에 커밋되고, Actions가 사이트를 다시 배포해요 (2~3분).
 backend:
   name: github
   repo: CSeJin/CSeJin.github.io
   branch: master
+  commit_messages:
+    create: "content: {{collection}} '{{slug}}' 추가"
+    update: "content: {{collection}} '{{slug}}' 수정"
+    delete: "content: {{collection}} '{{slug}}' 삭제"
+    uploadMedia: "content: 이미지 '{{path}}' 올림"
 
+# 본문에 넣는 이미지는 여기에 저장돼요
 media_folder: assets/img/uploads
 public_folder: /assets/img/uploads
-locale: ko
 
 collections:
+  # ---------- 프로젝트: 카드 + 팝업 본문 ----------
   - name: projects
     label: 프로젝트
     label_singular: 프로젝트
+    description: 포트폴리오의 PROJECTS 카드와, 카드를 눌렀을 때 뜨는 팝업 본문이에요.
     folder: _projects
     create: true
     delete: true
     extension: md
     format: frontmatter
+    slug: "{{fields.slug}}"
     identifier_field: title
-    summary: "{{order}}. {{title}}"
+    summary: "{{order}}. {{title}}{{published | ternary('', ' (비공개)')}}"
     sortable_fields: [order, title]
     fields:
       - { label: 제목, name: title, widget: string }
-      - { label: 순서 (작을수록 앞), name: order, widget: number, value_type: int }
-      - { label: 기간, name: period, widget: string, hint: "예: 2026.10 – 2026.12" }
+      - { label: 파일 이름 (영문 소문자와 -), name: slug, widget: string, pattern: ['^[a-z0-9-]+$', '영문 소문자, 숫자, -만 쓸 수 있어요'], hint: "예: pillmate. 주소가 /portfolio/#p-pillmate 가 돼요" }
+      - { label: 공개, name: published, widget: boolean, default: true, hint: "끄면 사이트에 나오지 않아요 (초안)" }
+      - { label: 순서 (작을수록 앞), name: order, widget: number, value_type: int, default: 1 }
+      - { label: 기간, name: period, widget: string, hint: "예: 2026.04 – 2026.12" }
       - { label: 팀, name: team, widget: string, hint: "예: 3인 협업 (졸업 프로젝트)" }
-      - { label: 한 줄 요약, name: summary, widget: text }
-      - { label: 내 역할, name: role, widget: text }
-      - { label: 기술, name: stack, widget: list }
+      - { label: 한 줄 요약 (카드에 보임), name: summary, widget: text }
+      - { label: 내 역할, name: role, widget: text, required: false }
+      - { label: 기술, name: stack, widget: list, hint: "쉼표로 구분: Python, Airflow" }
       - { label: GitHub 주소, name: github, widget: string, required: false }
-      - { label: 성과, name: results, widget: list, required: false }
-      - { label: 본문, name: body, widget: markdown, required: false }
+      - { label: 성과 (숫자 위주), name: results, widget: list, required: false }
+      - { label: 본문 (팝업에 보임), name: body, widget: markdown, required: false }
+
+  # ---------- 내 정보: 프로필 카드, 소개, 숫자, 이력 ----------
+  - name: profile
+    label: 내 정보
+    files:
+      - name: profile
+        label: 프로필 · 소개 · 이력
+        file: _data/profile.yml
+        fields:
+          - { label: 이름, name: name, widget: string }
+          - { label: 영문 이름, name: name_en, widget: string }
+          - { label: 직무, name: role, widget: string }
+          - { label: 직무 (영문, 카드에 보임), name: role_en, widget: string }
+          - { label: 한 줄 소개, name: tagline, widget: string }
+          - { label: 메인 문구, name: motto, widget: string }
+          - { label: 자기소개, name: about, widget: text }
+          - { label: 이메일, name: email, widget: string }
+          - { label: GitHub, name: github, widget: string }
+          - { label: LinkedIn, name: linkedin, widget: string }
+          - { label: 티스토리 주소, name: tistory, widget: string, required: false }
+          - label: 숫자 칸
+            name: stats
+            widget: list
+            fields:
+              - { label: 숫자, name: value, widget: number, value_type: float }
+              - { label: 소수점 자리, name: decimals, widget: number, value_type: int, required: false }
+              - { label: 단위, name: suffix, widget: string, required: false }
+              - { label: 설명, name: label, widget: string }
+          - { label: 학력, name: education, widget: list, fields: [{ label: 기간, name: when, widget: string }, { label: 내용, name: what, widget: string }] }
+          - { label: 대외활동, name: activities, widget: list, fields: [{ label: 기간, name: when, widget: string }, { label: 내용, name: what, widget: string }] }
+          - { label: 수상, name: awards, widget: list, fields: [{ label: 시기, name: when, widget: string }, { label: 내용, name: what, widget: string }] }
+          - { label: 자격증, name: certificates, widget: list, fields: [{ label: 시기, name: when, widget: string }, { label: 내용, name: what, widget: string }] }

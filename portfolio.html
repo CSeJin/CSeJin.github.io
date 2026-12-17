@@ -77,35 +77,35 @@ hide_footer: true
     <section class="pf-screen" id="projects">
       <h2 data-reveal>PROJECTS</h2>
       <div class="cards">
+        {% comment %} 관리자 화면의 '순서'가 작을수록 앞. '공개'를 끈 글은 Jekyll이 빼요 {% endcomment %}
         {% assign projects = site.projects | sort: "order" %}
         {% for pr in projects %}
-        <button type="button" class="card" data-reveal data-open="pm" data-title="{{ pr.title | escape }}" data-meta="{{ pr.period | escape }} · {{ pr.team | escape }}">
-          <div class="meta">{{ pr.period }} · {{ pr.team }}</div>
+        {% assign period = pr.period %}
+        {% if pr.summary %}{% assign blurb = pr.summary %}{% else %}{% assign blurb = pr.content | strip_html | strip_newlines | truncate: 110 %}{% endif %}
+        <button type="button" class="card" data-reveal data-open="pm" data-slug="{{ pr.slug }}" data-title="{{ pr.title | escape }}" data-meta="{{ period | strip | escape }}{% if pr.team %} · {{ pr.team | escape }}{% endif %}" data-stack="{{ pr.stack | join: '|' | escape }}">
+          <div class="meta">{{ period | strip }}{% if pr.team %} · {{ pr.team }}{% endif %}</div>
           <h3>{{ pr.title }}</h3>
-          <p>{{ pr.summary }}</p>
+          <p>{{ blurb }}</p>
           <div class="tags">{% for t in pr.stack %}<span class="tag">{{ t }}</span>{% endfor %}</div>
         </button>
         {% endfor %}
       </div>
+      {% comment %} 팝업에 넣을 본문 (관리자 화면에서 쓴 마크다운을 Jekyll이 HTML로 바꾼 것) {% endcomment %}
+      {% for pr in projects %}<template id="pt-{{ pr.slug }}">{{ pr.content }}</template>
+      {% endfor %}
     </section>
   </main>
 </div>
 
 
-<!-- 프로젝트 팝업: 형식만 있고 내용은 비어 있음 -->
+<!-- 프로젝트 팝업: 카드를 누르면 해당 프로젝트의 본문을 채워 넣음 -->
 <dialog class="pm" id="pm" aria-labelledby="pm-title">
   <div class="pm-head">
-    <div><div class="meta" id="pm-meta"></div><h2 id="pm-title"></h2></div>
+    <div><div class="meta" id="pm-meta"></div><h2 id="pm-title"></h2><div class="pm-tags" id="pm-tags"></div></div>
     <button type="button" class="pm-x" data-close aria-label="닫기">×</button>
   </div>
   <div class="pm-body">
-    <section><h3>한 줄 소개</h3><div class="pm-slot"></div></section>
-    <section><h3>기간 · 팀 · 내 역할</h3><div class="pm-slot"></div></section>
-    <section><h3>기술 스택</h3><div class="pm-slot"></div></section>
-    <section><h3>아키텍처</h3><div class="pm-slot tall"></div></section>
-    <section><h3>문제 → 해결 → 결과</h3><div class="pm-slot tall"></div></section>
-    <section><h3>배운 점</h3><div class="pm-slot"></div></section>
-    <section><h3>링크</h3><div class="pm-slot"></div></section>
+    <article class="prose" id="pm-content"></article>
   </div>
 </dialog>
 
