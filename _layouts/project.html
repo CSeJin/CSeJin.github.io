@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="w report">
+  <div class="meta">{{ page.period }} · {{ page.team }}</div>
+  <h1>{{ page.title }}</h1>
+  <div class="summary">
+    <p style="margin:0">{{ page.summary }}</p>
+    <div class="meta" style="margin-top:10px"><b>내 역할</b> {{ page.role }}</div>
+    {% if page.results %}<ul class="result">{% for r in page.results %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <div class="tags">{% for t in page.stack %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  {% if page.github %}<p><a href="{{ page.github }}">GitHub 저장소 보기</a></p>{% endif %}
+  {{ content }}
+  <p><a href="{{ '/#projects' | relative_url }}">← 프로젝트 목록</a></p>
+</article>

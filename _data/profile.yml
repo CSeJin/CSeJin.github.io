@@ -1,0 +1,38 @@
+# 사이트 전체에서 쓰는 내 정보. 여기만 고치면 메인과 메뉴에 반영돼요.
+name: 최세진
+name_en: Sejin Choi
+role: 데이터/인프라 엔지니어
+tagline: 장애가 나도 데이터는 틀리지 않게, 그리고 그걸 검증으로 증명합니다.
+motto: 엉금엉금 기어서 가자
+email: chltpwls1029@gmail.com
+github: https://github.com/CSeJin
+linkedin: https://www.linkedin.com/in/sejin-choi-30892b41b
+tistory: ""   # 예: https://내블로그.tistory.com  (비워 두면 메뉴에서 숨겨져요)
+
+education:
+  - when: "2025.03 –"
+    what: 건국대학교 컴퓨터공학부 재학
+  - when: "2021.03 – 2024.02"
+    what: 한양여자대학교 소프트웨어융합과 졸업 (4.39/4.5)
+
+activities:
+  - when: "2026.08 – 2027.07"
+    what: BOAZ 27기 Engineering 부문
+  - when: "2026.04 – 2026.11"
+    what: AWS SBG at Konkuk 1기 MLOps/Container 부문
+
+awards:
+  - when: "2026.11"
+    what: ASBG Konkuk Project Demo Day 2026 장려상
+  - when: "2023.11"
+    what: 2023 인재양성 공유협업 페스티발 ICT솔루션 부문 대상
+  - when: "2023.10"
+    what: 2023 한이음 ICT멘토링 공모전 입선
+
+certificates:
+  - when: "2023.09"
+    what: 정보처리산업기사
+  - when: "2022.09"
+    what: SQLD
+  - when: "2022.02"
+    what: 데이터분석 준전문가(ADsP)

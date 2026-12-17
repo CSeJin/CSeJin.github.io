@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<header class="w hero">
+  <h1>{{ p.name }} · {{ p.role }}</h1>
+  <p>{{ p.tagline }}</p>
+  <div class="bar">
+    <div><span class="dot" id="sDot"></span><b id="sText">상태 확인 중</b></div>
+    <div class="src" id="sSrc"></div>
+  </div>
+</header>
+
+<section class="w">
+  <div class="stage">
+    <canvas id="scene" aria-label="모래사장과 바다를 돌아다니는 거북이 두 마리"
+      data-assets="{{ '/assets' | relative_url }}"
+      data-status="{{ '/assets/data/status.json' | relative_url }}"></canvas>
+  </div>
+  <div class="pills" id="pills"></div>
+  <details class="rules">
+    <summary>이 거북이들은 무엇인가요? 🐢 {{ p.motto }}</summary>
+    <ul>
+      <li>최근 7일 GitHub 커밋 1개마다 블루베리가 1개 열려요 (최대 10개).</li>
+      <li>최근 30일 블로그 글 1개마다 커다란 딸기가 1개 나타나요 (최대 3개).</li>
+      <li>글을 꾸준히 쓸수록 거북이가 먹이를 먹는 데 성공할 확률이 올라가요 (30% → 90%).</li>
+      <li>커밋 10개, 글 3개 이상을 유지하면 먹힌 먹이가 다시 열려요.</li>
+      <li>7일 넘게 활동이 없으면 등딱지 속에 들어가 자요.</li>
+      <li>GitHub Actions가 하루 두 번 수집해 status.json을 만들고, 36시간 넘게 갱신되지 않으면 상단 배지가 "갱신 지연"으로 바뀌어요.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="w block" id="projects">
+  <h2>프로젝트</h2>
+  <div class="cards">
+    {% assign projects = site.projects | sort: "order" %}
+    {% for pr in projects %}
+    <a class="card" href="{{ pr.url | relative_url }}">
+      <div class="meta">{{ pr.period }} · {{ pr.team }}</div>
+      <h3>{{ pr.title }}</h3>
+      <p>{{ pr.summary }}</p>
+      <div class="tags">{% for t in pr.stack %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="w block">
+  <h2>이력</h2>
+  <div class="rows">
+    {% for e in p.education %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
+    {% for e in p.activities %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
+    {% for e in p.awards %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
+    {% for e in p.certificates %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
+  </div>
+</section>
+
+<section class="w block">
+  <h2>연락처</h2>
+  <div class="rows">
+    <div><b>Mail</b><a href="mailto:{{ p.email }}">{{ p.email }}</a></div>
+    <div><b>GitHub</b><a href="{{ p.github }}">{{ p.github }}</a></div>
+    <div><b>LinkedIn</b><a href="{{ p.linkedin }}">{{ p.linkedin }}</a></div>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/turtle.js' | relative_url }}"></script>

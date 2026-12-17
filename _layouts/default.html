@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<nav class="w nav">
+  <a class="home" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+  <a href="{{ '/#projects' | relative_url }}">프로젝트</a>
+  {% if site.data.profile.tistory != "" %}<a href="{{ site.data.profile.tistory }}">블로그</a>{% endif %}
+  <a href="{{ site.data.profile.github }}">GitHub</a>
+</nav>
+{{ content }}
+<footer class="w">
+  {{ site.data.profile.name }} · <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+</footer>
+</body>
+</html>
