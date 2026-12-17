@@ -2,7 +2,7 @@ name: Build and deploy
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   schedule:
     - cron: "41 */12 * * *"   # 하루 두 번 (UTC 00:41, 12:41 = 한국 09:41, 21:41)
   workflow_dispatch:           # Actions 탭에서 직접 실행
