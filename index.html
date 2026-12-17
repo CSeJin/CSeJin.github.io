@@ -3,11 +3,13 @@ layout: default
 ---
 {% assign p = site.data.profile %}
 <header class="w hero">
-  <h1>{{ p.name }} · {{ p.role }}</h1>
-  <p>{{ p.tagline }}</p>
-  <div class="bar">
-    <div><span class="dot" id="sDot"></span><b id="sText">상태 확인 중</b></div>
-    <div class="src" id="sSrc"></div>
+  <h1>{{ p.motto }}</h1>
+  <div class="hero-row">
+    <div class="bar">
+      <div><span class="dot" id="sDot"></span><b id="sText">상태 확인 중</b></div>
+      <div class="src" id="sSrc"></div>
+    </div>
+    <a class="go" href="{{ '/portfolio/' | relative_url }}">포트폴리오 보러 가기 →</a>
   </div>
 </header>
 
@@ -19,7 +21,7 @@ layout: default
   </div>
   <div class="pills" id="pills"></div>
   <details class="rules">
-    <summary>이 거북이들은 무엇인가요? 🐢 {{ p.motto }}</summary>
+    <summary>이 거북이들은 무엇인가요?</summary>
     <ul>
       <li>최근 7일 GitHub 커밋 1개마다 블루베리가 1개 열려요 (최대 10개).</li>
       <li>최근 30일 블로그 글 1개마다 커다란 딸기가 1개 나타나요 (최대 3개).</li>
@@ -29,40 +31,6 @@ layout: default
       <li>GitHub Actions가 하루 두 번 수집해 status.json을 만들고, 36시간 넘게 갱신되지 않으면 상단 배지가 "갱신 지연"으로 바뀌어요.</li>
     </ul>
   </details>
-</section>
-
-<section class="w block" id="projects">
-  <h2>프로젝트</h2>
-  <div class="cards">
-    {% assign projects = site.projects | sort: "order" %}
-    {% for pr in projects %}
-    <a class="card" href="{{ pr.url | relative_url }}">
-      <div class="meta">{{ pr.period }} · {{ pr.team }}</div>
-      <h3>{{ pr.title }}</h3>
-      <p>{{ pr.summary }}</p>
-      <div class="tags">{% for t in pr.stack %}<span class="tag">{{ t }}</span>{% endfor %}</div>
-    </a>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="w block">
-  <h2>이력</h2>
-  <div class="rows">
-    {% for e in p.education %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
-    {% for e in p.activities %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
-    {% for e in p.awards %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
-    {% for e in p.certificates %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}
-  </div>
-</section>
-
-<section class="w block">
-  <h2>연락처</h2>
-  <div class="rows">
-    <div><b>Mail</b><a href="mailto:{{ p.email }}">{{ p.email }}</a></div>
-    <div><b>GitHub</b><a href="{{ p.github }}">{{ p.github }}</a></div>
-    <div><b>LinkedIn</b><a href="{{ p.linkedin }}">{{ p.linkedin }}</a></div>
-  </div>
 </section>
 
 <script src="{{ '/assets/js/turtle.js' | relative_url }}"></script>

@@ -40,12 +40,27 @@ git push -u origin main
 | --- | --- |
 | `_data/profile.yml` | 이름, 소개, 이력, 연락처. 여기만 고치면 메인에 반영돼요 |
 | `_projects/*.md` | 프로젝트 1개 = 파일 1개. 장애 보고서 형식(증상 → 원인 → 조치 → 검증 → 남은 한계) |
-| `index.html` | 메인 화면 |
+| `index.html` | 메인(놀이) 화면: 거북이와 "엉금엉금 기어서 가자", 포트폴리오 링크 |
+| `portfolio.html` | `/portfolio/` 페이지: 프로필 카드, 소개, 이력, 프로젝트, 연락처 |
 | `_layouts/` | 공통 틀(`default.html`)과 프로젝트 상세 틀(`project.html`) |
 | `assets/js/turtle.js` | 거북이 장면 |
 | `assets/data/status.json` | 거북이가 읽는 데이터. 배포할 때마다 새로 만들어져요 (저장소의 파일은 예시) |
 | `scripts/update_status.py` | GitHub 커밋, 티스토리 글을 모아 status.json을 만드는 스크립트 |
 | `.github/workflows/pages.yml` | 수집 → Jekyll 빌드 → 배포 |
+
+## 프로필 사진 넣기
+`assets/img/profile.png`로 사진을 넣으면 포트폴리오 카드의 이니셜(SC) 대신 사진이 나와요. 정사각형에 가까운 사진이 좋아요.
+
+## 관리자 화면 (/admin)
+`https://csejin.github.io/admin/`에서 프로젝트를 만들고 고칠 수 있어요. 저장하면 GitHub에 커밋되고, Actions가 사이트를 다시 배포해요 (2~3분).
+
+처음 한 번만:
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens → Generate new token**
+2. Repository access: **Only select repositories → CSeJin.github.io**
+3. Permissions → Repository permissions → **Contents: Read and write**
+4. 만든 토큰을 /admin 화면의 **Sign In with Token**에 붙여 넣어요. 토큰은 그 브라우저에만 저장돼요.
+
+/admin 주소는 누구나 열 수 있지만, 이 저장소에 쓰기 권한이 있는 토큰이 없으면 아무것도 저장할 수 없어요. 토큰은 다른 사람에게 보여 주지 마세요.
 
 ## 프로젝트 추가하기
 `_projects/새-프로젝트.md`를 만들고 맨 위에 아래 정보를 넣어요. `order`가 작을수록 앞에 나와요.

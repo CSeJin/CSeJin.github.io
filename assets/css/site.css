@@ -56,3 +56,117 @@ section.block>h2{font-size:clamp(22px,3vw,28px);margin:0 0 16px}
 .result{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
 .result li{background:light-dark(#e9f6ee,#16291f);border-radius:8px;padding:6px 10px;font-size:14px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+
+/* 메인(놀이 화면) */
+.hero h1{font-family:Outfit,Pretendard,sans-serif}
+.hero-row{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:18px}
+.hero-row .bar{margin-top:0;flex:1 1 360px}
+.go{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:#1b1b5e;color:#fff;font-weight:700;text-decoration:none}
+.go:hover,.go:focus-visible{background:#2d2a8f}
+
+/* 포트폴리오 (Figma 참고: 보라 프로필 카드 + 인사말 + 큰 H 배경 + 남색 하단 바) */
+/* 블로그와 별개: Figma처럼 흰 배경, 라이트 고정 */
+body.pf{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;background:#fff;color:#111;padding-bottom:var(--foot-h)}
+.pf{--navy:#14145a;--lav:#b7b5e2;--foot:#2d2a6b;--top-h:80px;--foot-h:80px;--gap:48px;--stage:max(560px,calc(100svh - var(--top-h) - var(--foot-h) - var(--gap) * 2));position:relative;font-family:Outfit,Pretendard,sans-serif}
+
+html:has(body.pf){scroll-padding-top:100px;scroll-behavior:smooth}
+html.pm-open{overflow:hidden}
+.pf-screen{padding:48px 0 30px}
+/* 첫 화면: 카드와 같은 높이. 제목은 카드 윗선, 숫자는 카드 아랫선에 맞춤 */
+.pf-first{min-height:calc(var(--stage) + var(--gap));padding:var(--gap) 0 0;display:flex;flex-direction:column}
+.pf-first .pf-stats{margin-top:auto;padding-top:40px}
+
+/* 고정 요소: 배경의 큰 H (Figma 값 그대로) */
+.pf-h{position:fixed;z-index:-1;pointer-events:none;user-select:none;right:-590px;top:calc(50% + 110px);translate:0 -54%;rotate:31deg;font:100 1500px/1 Outfit,sans-serif;color:#131395;opacity:.2;text-shadow:70px 4px 5px rgba(0,0,0,.3)}
+
+/* 고정 요소: 상단 메뉴 */
+.pf-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);transition:box-shadow .25s}
+.pf-top.lifted{box-shadow:0 2px 14px rgba(20,20,90,.12)}
+.pf-top .w{display:flex;justify-content:flex-end;align-items:center;height:var(--top-h)}
+.pf-top nav{display:flex;flex-wrap:wrap;gap:0 30px}
+.pf-top nav a{color:#111;text-decoration:none;font-size:16px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.pf-top nav a:hover,.pf-top nav a.on{color:var(--navy);border-bottom-color:var(--navy)}
+
+/* 고정 요소: 왼쪽 프로필 카드 */
+.pf-layout{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}
+.pf-side{position:sticky;top:calc(var(--top-h) + var(--gap));margin-top:var(--gap)}
+.pf-card{display:flex;flex-direction:column;min-height:var(--stage);border-radius:28px;overflow:hidden;background:#fff;box-shadow:6px 8px 14px rgba(20,20,90,.18)}
+.pf-face{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--lav);padding:36px 24px 32px;text-align:center;color:var(--navy)}
+.pf-avatar{position:relative;width:200px;height:200px;margin:0 auto 26px;border-radius:50%;background:#e9e8fb;display:grid;place-items:center;overflow:hidden}
+.pf-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-avatar span{font-size:64px;font-weight:800;color:var(--navy)}
+.pf-name{display:block;font-size:26px}
+.pf-name small{display:block;font-size:15px;font-weight:600;opacity:.75;margin-top:2px}
+.pf-face hr{width:42%;margin:22px auto;border:0;border-top:2px solid var(--navy)}
+.pf-role{font-size:21px;letter-spacing:.02em}
+.pf-follow{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;color:#111;font-size:20px;font-weight:600}
+.pf-icons{display:flex;gap:12px;align-items:center}
+.pf-icons>a{display:grid;place-items:center;width:44px;height:44px}
+.pf-icons svg{width:28px;height:28px;fill:currentColor}
+.pf-follow .pf-icons a{color:#111}
+
+/* 첫 화면 */
+.pf-intro h1{font-size:clamp(40px,6vw,64px);line-height:1.08;font-weight:800;color:var(--navy);margin:-.08em 0 0}
+.pf-sub{font-size:clamp(18px,2vw,22px);margin:16px 0 22px}
+.pf-btns{display:flex;flex-wrap:wrap;gap:16px}
+.pf-btns a{min-height:44px;padding:0 22px;display:flex;align-items:center;border-radius:999px;border:1.5px solid #111;background:#fff;color:#111;font-weight:600;text-decoration:none;box-shadow:2px 3px 6px rgba(0,0,0,.18)}
+.pf-btns a.solid{background:var(--navy);border-color:var(--navy);color:#fff}
+.pf-about{font-size:16px;line-height:1.75;font-weight:400;color:#111;max-width:38em;margin:28px 0 0}
+.pf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:40px}
+.pf-stats div{border-top:2px solid var(--navy);padding-top:12px}
+.pf-stats b{font-size:clamp(34px,4.4vw,48px);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.pf-stats span{font-size:22px;font-weight:800;color:var(--navy);margin-left:2px}
+.pf-stats small{display:block;color:#555;font-size:14px;margin-top:4px}
+
+/* 떠오르기 (스크립트가 켜졌을 때만 숨김) */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js [data-reveal].in{opacity:1;transform:none}
+
+.pf h2{font-family:Outfit,Pretendard,sans-serif;font-weight:800;color:var(--navy);font-size:clamp(26px,3vw,34px);margin:0 0 18px}
+.pf h3{font-size:17px;margin:0 0 6px}
+.pf-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px}
+.pf .rows>div{grid-template-columns:8.5em minmax(0,1fr)}
+.pf .rows{background:rgba(255,255,255,.75)}
+.pf .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pf button.card{font:inherit;text-align:left;cursor:pointer;width:100%}
+.pf .card:hover,.pf .card:focus-visible{border-color:var(--navy);outline:none;box-shadow:0 6px 18px rgba(20,20,90,.12)}
+
+/* 프로젝트 팝업 */
+.pm{width:min(760px,calc(100% - 32px));max-height:min(86vh,900px);padding:0;border:0;border-radius:22px;box-shadow:0 20px 60px rgba(10,10,60,.35);color:#111;background:#fff;font-family:Outfit,Pretendard,sans-serif}
+.pm[open]{display:flex;flex-direction:column;animation:pm-in .25s ease}
+.pm::backdrop{background:rgba(15,15,60,.45);backdrop-filter:blur(2px)}
+@keyframes pm-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pm-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:24px 28px 16px;border-bottom:1px solid #e6e4f3;background:var(--lav)}
+.pm-head h2{margin:4px 0 0;font-size:clamp(22px,3vw,28px);color:var(--navy)}
+.pm-head .meta{color:#2b2a55}
+.pm-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:26px;line-height:1;cursor:pointer}
+.pm-body{overflow:auto;padding:8px 28px 28px}
+.pm-body section{padding:16px 0;border-bottom:1px solid #eee}
+.pm-body h3{font-size:16px;color:var(--navy);margin:0 0 10px}
+.pm-slot{min-height:44px;border:1.5px dashed #d6d5ea;border-radius:10px}
+.pm-slot.tall{min-height:120px}
+
+/* 고정 요소: 하단 바 */
+.pf-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--foot-h);display:flex;align-items:center;background:var(--foot);color:#fff}
+.pf-foot .w{width:100%;display:flex;gap:14px;justify-content:space-between;align-items:center}
+.pf-foot a,.pf-foot .pf-icons a{color:#fff}
+.pf-foot>.w>span:first-child{font-size:14px;line-height:1.5}
+.pf-mail{display:flex;flex-direction:column;align-items:center;font-size:15px;margin-left:6px}
+.pf-mail a{text-decoration:none}
+
+/* 모바일: 고정 카드는 풀고 위아래로 쌓기, 한 화면씩 넘기기도 끔 */
+@media(max-width:860px){
+  .pf{--top-h:60px;--foot-h:64px}
+  .pf-layout{grid-template-columns:1fr}
+  .pf-side{position:static;max-width:400px;width:100%;margin:20px auto 0}
+  .pf-card{min-height:0}
+  .pf-avatar{width:160px;height:160px}
+  .pf-screen,.pf-first{min-height:0;padding:36px 0 20px}
+  .pf-top .w{justify-content:center}
+  .pf-top nav{gap:0 18px}
+  .pf-top nav a{font-size:14px}
+  .pf-h{font-size:900px;right:-300px}
+  .pf-foot>.w>span:first-child{display:none}
+  .pf-foot .w{justify-content:center}
+  .pf-mail{font-size:13px}
+}

@@ -1,0 +1,33 @@
+# 관리자 화면(/admin) 설정. 저장하면 GitHub에 커밋되고, Actions가 사이트를 다시 배포해요.
+backend:
+  name: github
+  repo: CSeJin/CSeJin.github.io
+  branch: master
+
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+locale: ko
+
+collections:
+  - name: projects
+    label: 프로젝트
+    label_singular: 프로젝트
+    folder: _projects
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 순서 (작을수록 앞), name: order, widget: number, value_type: int }
+      - { label: 기간, name: period, widget: string, hint: "예: 2026.10 – 2026.12" }
+      - { label: 팀, name: team, widget: string, hint: "예: 3인 협업 (졸업 프로젝트)" }
+      - { label: 한 줄 요약, name: summary, widget: text }
+      - { label: 내 역할, name: role, widget: text }
+      - { label: 기술, name: stack, widget: list }
+      - { label: GitHub 주소, name: github, widget: string, required: false }
+      - { label: 성과, name: results, widget: list, required: false }
+      - { label: 본문, name: body, widget: markdown, required: false }

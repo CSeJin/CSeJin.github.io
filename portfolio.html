@@ -1,0 +1,124 @@
+---
+layout: default
+title: 포트폴리오
+permalink: /portfolio/
+body_class: pf
+hide_nav: true
+hide_footer: true
+---
+{% assign p = site.data.profile %}
+<!-- 고정 요소: 배경의 큰 H (Figma: Outfit Thin 1500px, #131395 20%, 그림자 70px 4px 5px) -->
+<div class="pf-h" aria-hidden="true">H</div>
+
+<!-- 고정 요소 1: 상단 메뉴 (position: sticky; top: 0) -->
+<header class="pf-top">
+  <div class="w">
+    <nav>
+      <a href="#about">ABOUT ME</a>
+      <a href="#resume">RESUME</a>
+      <a href="#projects">PROJECTS</a>
+    </nav>
+  </div>
+</header>
+
+<div class="w pf-layout">
+  <!-- 고정 요소 2: 프로필 카드 (데스크톱에서 왼쪽에 붙어 따라옴) -->
+  <aside class="pf-side">
+    <div class="pf-card">
+      <div class="pf-face">
+        <div class="pf-avatar"><img src="{{ '/assets/img/profile.png' | relative_url }}" alt="" onerror="this.remove()"><span>{{ p.name_en | slice: 0 }}{{ p.name_en | split: ' ' | last | slice: 0 }}</span></div>
+        <b class="pf-name">{{ p.name }}<small>{{ p.name_en }}</small></b>
+        <hr>
+        <b class="pf-role">{{ p.role_en }}</b>
+      </div>
+      <div class="pf-follow">
+        <span>Follow On</span>
+        <span class="pf-icons">
+          <a href="{{ p.github }}" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+          <a href="{{ p.linkedin }}" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+          {% if p.tistory != "" %}<a href="{{ p.tistory }}" aria-label="블로그"><svg viewBox="0 0 24 24"><path d="M4 3h16v4H14v14h-4V7H4z"/></svg></a>{% endif %}
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="pf-main">
+    <!-- 첫 화면: 소개 + 숫자 -->
+    <section class="pf-screen pf-first" id="about">
+    <div class="pf-intro">
+      <h1 data-reveal>안녕하세요,<br>{{ p.name }}입니다</h1>
+      <p class="pf-sub" data-reveal>{{ p.tagline }}</p>
+      <div class="pf-btns" data-reveal>
+        <a class="solid" href="#resume">RESUME</a>
+        <a href="#projects">PROJECTS</a>
+      </div>
+      <p class="pf-about">{{ p.about }}</p>
+    </div>
+
+    <!-- 화면에 들어오면 숫자가 굴러 올라감 -->
+    <div class="pf-stats" aria-label="숫자로 보는 프로젝트">
+      {% for s in p.stats %}
+      <div data-reveal><b data-count="{{ s.value }}" data-decimals="{{ s.decimals | default: 0 }}">{{ s.value }}</b><span>{{ s.suffix }}</span><small>{{ s.label }}</small></div>
+      {% endfor %}
+    </div>
+    </section>
+
+    <!-- 화면에 들어오면 아래에서 위로 떠오름 (data-reveal) -->
+    <section class="pf-screen" id="resume">
+      <h2 data-reveal>RESUME</h2>
+      <div class="pf-cols">
+        <div data-reveal><h3>학력</h3><div class="rows">{% for e in p.education %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}</div></div>
+        <div data-reveal><h3>대외활동</h3><div class="rows">{% for e in p.activities %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}</div></div>
+        <div data-reveal><h3>수상</h3><div class="rows">{% for e in p.awards %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}</div></div>
+        <div data-reveal><h3>자격증</h3><div class="rows">{% for e in p.certificates %}<div><span class="meta">{{ e.when }}</span><span>{{ e.what }}</span></div>{% endfor %}</div></div>
+      </div>
+    </section>
+
+    <section class="pf-screen" id="projects">
+      <h2 data-reveal>PROJECTS</h2>
+      <div class="cards">
+        {% assign projects = site.projects | sort: "order" %}
+        {% for pr in projects %}
+        <button type="button" class="card" data-reveal data-open="pm" data-title="{{ pr.title | escape }}" data-meta="{{ pr.period | escape }} · {{ pr.team | escape }}">
+          <div class="meta">{{ pr.period }} · {{ pr.team }}</div>
+          <h3>{{ pr.title }}</h3>
+          <p>{{ pr.summary }}</p>
+          <div class="tags">{% for t in pr.stack %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+
+
+<!-- 프로젝트 팝업: 형식만 있고 내용은 비어 있음 -->
+<dialog class="pm" id="pm" aria-labelledby="pm-title">
+  <div class="pm-head">
+    <div><div class="meta" id="pm-meta"></div><h2 id="pm-title"></h2></div>
+    <button type="button" class="pm-x" data-close aria-label="닫기">×</button>
+  </div>
+  <div class="pm-body">
+    <section><h3>한 줄 소개</h3><div class="pm-slot"></div></section>
+    <section><h3>기간 · 팀 · 내 역할</h3><div class="pm-slot"></div></section>
+    <section><h3>기술 스택</h3><div class="pm-slot"></div></section>
+    <section><h3>아키텍처</h3><div class="pm-slot tall"></div></section>
+    <section><h3>문제 → 해결 → 결과</h3><div class="pm-slot tall"></div></section>
+    <section><h3>배운 점</h3><div class="pm-slot"></div></section>
+    <section><h3>링크</h3><div class="pm-slot"></div></section>
+  </div>
+</dialog>
+
+<!-- 고정 요소: 하단 바 -->
+<footer class="pf-foot" id="contact">
+  <div class="w">
+    <span>© {{ site.time | date: "%Y" }} {{ p.name_en }}.<br><a href="{{ '/' | relative_url }}">🐢 {{ p.motto }}</a></span>
+    <span class="pf-icons">
+      <a href="{{ p.github }}" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="{{ p.linkedin }}" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <span class="pf-mail"><b>E-MAIL</b><a href="mailto:{{ p.email }}">{{ p.email }}</a></span>
+    </span>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/portfolio.js' | relative_url }}"></script>

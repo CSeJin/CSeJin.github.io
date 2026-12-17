@@ -2,11 +2,28 @@
 name: 최세진
 name_en: Sejin Choi
 role: 데이터/인프라 엔지니어
+role_en: DATA / INFRA ENGINEER
 tagline: 장애가 나도 데이터는 틀리지 않게, 그리고 그걸 검증으로 증명합니다.
 motto: 엉금엉금 기어서 가자
 email: chltpwls1029@gmail.com
 github: https://github.com/CSeJin
 linkedin: https://www.linkedin.com/in/sejin-choi-30892b41b
+about: >-
+  장애가 나도 데이터가 틀리지 않는 시스템을 만들고, 그걸 검증으로 증명하는 일을 좋아합니다.
+  Kubernetes 위에 장애를 직접 주입해 주문 유실·중복 0건을 자동으로 판정하는 실험 환경을 만들었고,
+  서버리스 서비스의 재전송·부분 실패 결함을 멱등성과 단계별 복구로 고쳤습니다.
+  졸업 프로젝트에서는 공공 의약품 데이터를 모아, 검증을 통과한 그래프만 서비스에 반영하는 Airflow 파이프라인을 만들었습니다.
+# 포트폴리오에서 숫자가 굴러 올라가는 칸. 실제 프로젝트 수치만 넣어요.
+stats:
+  - value: 11284
+    label: Pillmate 그래프에 추가한 병용 주의 관계
+  - value: 99.3
+    decimals: 1
+    suffix: "%"
+    label: 일반의약품 성분 연결률
+  - value: 5
+    suffix: 종
+    label: ChaoStock 자동 판정 장애 시나리오
 tistory: ""   # 예: https://내블로그.tistory.com  (비워 두면 메뉴에서 숨겨져요)
 
 education:
