@@ -1,20 +1,108 @@
 # 목표 목록. 관리자 화면 → 목표에서 고쳐요.
 # done을 true로 바꾸고 저장하면, Actions가 다음 빈 별을 constellation/star에 고정해 적어요.
 # id와 achieved_at을 비워 두면 Actions가 채워요 (achieved_at은 그날 날짜).
-# tags는 선택: 메인의 목표 목록에서 태그별로 거를 수 있어요.
+# tags: 영어, 자격증, 프로젝트. 메인의 목표 목록에서 태그별로 거를 수 있어요.
+# 2027 겨울방학 (12/28 ~ 2/28). note는 목표 시기.
 goals:
   - id: g-2026-001
-    title: 밥 제때 먹기
-    tags: [건강, 생활]
+    title: "PCCP: 파이썬 문법 + 자료구조 정리 끝내기"
+    note: "12/28~1/3"
+    tags: [자격증]
     created: "2026-12-21"
     done: false
   - id: g-2026-002
-    title: 일찍 자고 일찍 일어나기
-    tags: [건강]
+    title: "SAA: 요점 1회독 끝내기"
+    note: "12/28~1/3"
+    tags: [자격증]
     created: "2026-12-21"
     done: false
   - id: g-2026-003
-    title: 영어회화
-    tags: [공부]
+    title: "SAA: 모의고사 75% 이상"
+    note: "1/11~1/17"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-004
+    title: "SAA: 응시"
+    note: "1/22 시험"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-005
+    title: "PCCP: 프로그래머스 Lv2 15문제"
+    note: "1/23~1/31"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-006
+    title: "CKA: 클러스터 직접 구성해 보기 (kubeadm)"
+    note: "1/23~1/31"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-007
+    title: "watchingAPI: 판정 로직 첫 버전"
+    note: "1/23~1/31"
+    tags: [프로젝트]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-008
+    title: "정처기: 기출 2회분 합격선 이상"
+    note: "2/8~2/14"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-009
+    title: "watchingAPI: 판정 결과 1주치 확인하고 오탐 정리"
+    note: "2/8~2/14"
+    tags: [프로젝트]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-010
+    title: "OPIc: 질문 유형별 답변 스크립트 5개"
+    note: "2/8~2/14"
+    tags: [영어]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-011
+    title: "OPIc: 롤플레이 답변 3개 녹음하고 다시 듣기"
+    note: "2/8~2/14"
+    tags: [영어]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-012
+    title: "정처기: 필기 응시"
+    note: "2/19~2/20 CBT"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-013
+    title: "PCCP: 응시"
+    note: "2/21 시험"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-014
+    title: "CKA: 모의 시험 합격선 이상"
+    note: "2/22~2/28"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-015
+    title: "CKA: 응시"
+    note: "2/27~2/28 시험"
+    tags: [자격증]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-016
+    title: "Pillmate: 고도화할 것 3개를 이슈로 정리"
+    note: "2/22~2/28"
+    tags: [프로젝트]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-017
+    title: "포트폴리오: 프로젝트 글 1개 다듬기"
+    note: "2/22~2/28"
+    tags: [프로젝트]
     created: "2026-12-21"
     done: false
