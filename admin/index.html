@@ -12,5 +12,83 @@ layout: null
 <body>
   <!-- Sveltia CMS: GitHub 저장소의 파일을 브라우저에서 바로 편집하고 커밋해 주는 관리 화면 -->
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+
+  <!-- 미리보기: 목표를 고치는 동안 "저장하면 이렇게 켜져요" 하늘을 보여 줌 -->
+  <script type="importmap">{"imports": {"sky-core": "{{ '/assets/js/sky-core.js' | relative_url }}?v={{ site.time | date: '%s' }}"}}</script>
+  <script type="module">
+    import { catalogMap, normGoals, assignStars, computeSky, buildSkySVG, buildShapeSVG } from 'sky-core';
+
+    const CMS = window.CMS, h = window.h, React = CMS.React;
+    const toJS = v => (v && typeof v.toJS === 'function' ? v.toJS() : v);
+    const dataOf = e => toJS(e)?.data ?? {};
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const box = 'padding:16px;border-radius:14px;background:linear-gradient(#322948,#3f4470 65.865%,#374286);color:#ecebf7;font:14px/1.6 Pretendard,system-ui,sans-serif';
+
+    CMS.registerPreviewStyle('{{ "/assets/css/sky.css" | relative_url }}?v={{ site.time | date: "%s" }}');
+
+    // 다른 파일(도감, 하늘 설정)은 저장소에 있는 최신 내용을 읽음
+    function useSkyFiles(getCollection) {
+      const [files, setFiles] = React.useState(null);
+      React.useEffect(() => {
+        Promise.all([getCollection('constellations', 'constellations'), getCollection('sky', 'sky')])
+          .then(([c, s]) => setFiles({ cons: dataOf(c).constellations || [], sky: dataOf(s) }))
+          .catch(err => setFiles({ error: String(err) }));
+      }, []);
+      return files;
+    }
+
+    function GoalsPreview({ entry, getCollection }) {
+      const files = useSkyFiles(getCollection);
+      if (!files) return h('p', { style: box }, '하늘을 불러오는 중…');
+      if (files.error) return h('p', { style: box }, '미리보기를 불러오지 못했어요. 저장은 정상적으로 됩니다. (' + files.error + ')');
+
+      const catalog = catalogMap(files.cons);
+      const queue = (files.sky.queue || []).filter(id => catalog[id]);
+      const goals = normGoals(toJS(entry.getIn(['data', 'goals'])) || []);
+      // 지금 파일에 저장돼 있는 별 (체크를 막 푼 목표도 아직 별을 들고 있음)
+      const before = new Map(goals.map((g, i) => [i, g.star ? `${g.constellation}/${g.star}` : '']));
+      // 미리보기용: 비어 있는 달성일은 오늘로 (Actions도 그렇게 채움)
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      goals.forEach(g => { if (g.done && !g.achieved_at) g.achieved_at = today; });
+      assignStars(catalog, queue, goals);
+      const state = computeSky(catalog, queue, goals);
+      const name = (cid, sid) => {
+        const c = catalog[cid], s = c && c.stars.find(x => x.id === sid);
+        return c && s ? `${c.name} · ${s.name}(${s.name_en || s.id})` : `${cid}/${sid}`;
+      };
+      const lit = [], off = [];
+      goals.forEach((g, i) => {
+        const now = g.done && g.star ? `${g.constellation}/${g.star}` : '';
+        if (now && now !== before.get(i)) lit.push(`★ ${esc(name(g.constellation, g.star))} ← ${esc(g.title)}`);
+        if (before.get(i) && !now) off.push(`☆ ${esc(name(...before.get(i).split('/')))} ← ${esc(g.title)}`);
+      });
+      const fresh = new Set(goals.filter((g, i) => g.done && g.star && `${g.constellation}/${g.star}` !== before.get(i)).map(g => `${g.constellation}/${g.star}`));
+      const svg = buildSkySVG({ w: 640, h: 420, state, skyCfg: files.sky, moon: false, interactive: false, fresh, top: 0.98 });
+      const cur = state.current;
+      const html = `<p style="margin:0 0 8px;font-weight:700">저장하면 이렇게 켜져요</p>`
+        + `<div style="border-radius:10px;overflow:hidden">${svg.replace('<svg ', '<svg style="width:100%;height:auto" ')}</div>`
+        + `<p style="margin:10px 0 0">${lit.length ? '이번 저장으로 켜지는 별<br>' + lit.join('<br>') : '이번 저장으로 새로 켜지는 별은 없어요.'}</p>`
+        + (off.length ? `<p style="margin:8px 0 0;color:#ffcf9e">꺼지는 별<br>${off.join('<br>')}</p>` : '')
+        + (state.unplaced.length ? `<p style="margin:8px 0 0;color:#ffcf9e">빈 별이 모자라요: 하늘 설정에서 별자리를 대기열에 추가해 주세요.</p>` : '')
+        + `<p style="margin:8px 0 0;color:#a9a6c9">${cur ? `진행 중: ${esc(cur.name)} ${cur.lit}/${cur.total}` : '모든 별자리 완성'} · 실제 반영은 저장 후 2~3분 걸려요.</p>`;
+      return h('div', { style: box, dangerouslySetInnerHTML: { __html: html } });
+    }
+
+    function ConstellationsPreview({ entry, getCollection }) {
+      const files = useSkyFiles(getCollection);
+      const catalog = catalogMap(toJS(entry.getIn(['data', 'constellations'])) || []);
+      const queue = files && !files.error ? files.sky.queue || [] : [];
+      const cards = Object.values(catalog).map(c => {
+        const fake = { ...c, stars: c.stars.map((s, i) => ({ ...s, lit: true, index: i + 1 })), edges: c.edges.map(([a, b]) => ({ a, b, lit: true })) };
+        const pos = queue.indexOf(c.id);
+        return `<figure style="margin:0;width:200px"><div style="border-radius:12px;overflow:hidden;background:#1e1a3a">${buildShapeSVG(fake, { gradId: 'g-' + esc(c.id) })}</div>`
+          + `<figcaption style="margin-top:6px"><b>${esc(c.name)}</b> <span style="color:#a9a6c9">${esc(c.id)} · 별 ${c.stars.length}개${pos >= 0 ? ` · 대기열 ${pos + 1}번째` : ' · 대기열에 없음'}</span></figcaption></figure>`;
+      }).join('');
+      return h('div', { style: box, dangerouslySetInnerHTML: { __html: `<div style="display:flex;flex-wrap:wrap;gap:16px">${cards}</div>` } });
+    }
+
+    CMS.registerPreviewTemplate('goals', GoalsPreview);
+    CMS.registerPreviewTemplate('constellations', ConstellationsPreview);
+  </script>
 </body>
 </html>

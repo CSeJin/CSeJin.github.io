@@ -1,0 +1,83 @@
+# 별자리 도감. 별(노드), 간선(엣지), 점등 순서.
+# x, y는 별자리 상자 안의 0~1 좌표(y는 아래로 갈수록 커짐), mag는 겉보기 등급(작을수록 밝음, 근사값).
+# 관리자 화면 → 별자리 도감에서도 고칠 수 있어요. 국제천문연맹(IAU) 공식 88개 별자리만 넣어요.
+constellations:
+  - id: scorpius
+    name: 전갈자리
+    name_en: Scorpius
+    span: 0.36
+    stars:
+      - { id: acrab, name: 아크라브, name_en: Acrab, x: 0.86, y: 0.10, mag: 2.6 }
+      - { id: dschubba, name: 주바, name_en: Dschubba, x: 0.82, y: 0.20, mag: 2.3 }
+      - { id: fang, name: 팡, name_en: Fang, x: 0.80, y: 0.32, mag: 2.9 }
+      - { id: alniyat, name: 알니야트, name_en: Alniyat, x: 0.70, y: 0.24, mag: 2.9 }
+      - { id: antares, name: 안타레스, name_en: Antares, x: 0.62, y: 0.30, mag: 1.0 }
+      - { id: paikauhale, name: 파이카우할레, name_en: Paikauhale, x: 0.55, y: 0.38, mag: 2.8 }
+      - { id: larawag, name: 라라와그, name_en: Larawag, x: 0.48, y: 0.52, mag: 2.3 }
+      - { id: xamidimura, name: 크사미디무라, name_en: Xamidimura, x: 0.45, y: 0.66, mag: 3.0 }
+      - { id: sargas, name: 사르가스, name_en: Sargas, x: 0.30, y: 0.86, mag: 1.9 }
+      - { id: girtab, name: 기르타브, name_en: Girtab, x: 0.16, y: 0.82, mag: 2.4 }
+      - { id: shaula, name: 샤울라, name_en: Shaula, x: 0.10, y: 0.70, mag: 1.6 }
+      - { id: lesath, name: 레사트, name_en: Lesath, x: 0.14, y: 0.64, mag: 2.7 }
+    edges:
+      - { a: acrab, b: dschubba }
+      - { a: dschubba, b: fang }
+      - { a: dschubba, b: alniyat }
+      - { a: alniyat, b: antares }
+      - { a: antares, b: paikauhale }
+      - { a: paikauhale, b: larawag }
+      - { a: larawag, b: xamidimura }
+      - { a: xamidimura, b: sargas }
+      - { a: sargas, b: girtab }
+      - { a: girtab, b: shaula }
+      - { a: shaula, b: lesath }
+    order: [acrab, dschubba, fang, alniyat, antares, paikauhale, larawag, xamidimura, sargas, girtab, shaula, lesath]
+
+  - id: orion
+    name: 오리온자리
+    name_en: Orion
+    span: 0.30
+    stars:
+      - { id: betelgeuse, name: 베텔게우스, name_en: Betelgeuse, x: 0.28, y: 0.18, mag: 0.5 }
+      - { id: meissa, name: 메이사, name_en: Meissa, x: 0.45, y: 0.06, mag: 3.4 }
+      - { id: bellatrix, name: 벨라트릭스, name_en: Bellatrix, x: 0.68, y: 0.22, mag: 1.6 }
+      - { id: mintaka, name: 민타카, name_en: Mintaka, x: 0.56, y: 0.48, mag: 2.2 }
+      - { id: alnilam, name: 알닐람, name_en: Alnilam, x: 0.48, y: 0.52, mag: 1.7 }
+      - { id: alnitak, name: 알니타크, name_en: Alnitak, x: 0.40, y: 0.56, mag: 1.8 }
+      - { id: saiph, name: 사이프, name_en: Saiph, x: 0.32, y: 0.88, mag: 2.1 }
+      - { id: rigel, name: 리겔, name_en: Rigel, x: 0.72, y: 0.84, mag: 0.1 }
+    edges:
+      - { a: meissa, b: betelgeuse }
+      - { a: meissa, b: bellatrix }
+      - { a: betelgeuse, b: alnitak }
+      - { a: bellatrix, b: mintaka }
+      - { a: mintaka, b: alnilam }
+      - { a: alnilam, b: alnitak }
+      - { a: alnitak, b: saiph }
+      - { a: mintaka, b: rigel }
+    order: [betelgeuse, meissa, bellatrix, mintaka, alnilam, alnitak, saiph, rigel]
+
+  # 알페라츠는 공식적으로 안드로메다자리 별이지만, 페가수스 사각형의 꼭짓점이라 관례대로 넣었어요.
+  - id: pegasus
+    name: 페가수스자리
+    name_en: Pegasus
+    span: 0.34
+    stars:
+      - { id: markab, name: 마르카브, name_en: Markab, x: 0.62, y: 0.62, mag: 2.5 }
+      - { id: scheat, name: 쉐아트, name_en: Scheat, x: 0.62, y: 0.30, mag: 2.4 }
+      - { id: alpheratz, name: 알페라츠, name_en: Alpheratz, x: 0.90, y: 0.28, mag: 2.1 }
+      - { id: algenib, name: 알게니브, name_en: Algenib, x: 0.90, y: 0.62, mag: 2.8 }
+      - { id: homam, name: 호맘, name_en: Homam, x: 0.42, y: 0.70, mag: 3.4 }
+      - { id: biham, name: 비함, name_en: Biham, x: 0.28, y: 0.74, mag: 3.5 }
+      - { id: enif, name: 에니프, name_en: Enif, x: 0.08, y: 0.80, mag: 2.4 }
+      - { id: matar, name: 마타르, name_en: Matar, x: 0.40, y: 0.20, mag: 2.9 }
+    edges:
+      - { a: markab, b: scheat }
+      - { a: scheat, b: alpheratz }
+      - { a: alpheratz, b: algenib }
+      - { a: algenib, b: markab }
+      - { a: markab, b: homam }
+      - { a: homam, b: biham }
+      - { a: biham, b: enif }
+      - { a: scheat, b: matar }
+    order: [markab, scheat, alpheratz, algenib, homam, biham, enif, matar]

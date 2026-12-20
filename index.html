@@ -1,36 +1,85 @@
 ---
 layout: default
+title: 별자리 목표
+body_class: sky
+hide_nav: true
+hide_footer: true
+extra_css: /assets/css/sky.css
 ---
 {% assign p = site.data.profile %}
-<header class="w hero">
-  <h1>{{ p.motto }}</h1>
-  <div class="hero-row">
-    <div class="bar">
-      <div><span class="dot" id="sDot"></span><b id="sText">상태 확인 중</b></div>
-      <div class="src" id="sSrc"></div>
+{% capture decor %}
+  <div class="trees" aria-hidden="true">
+    <img src="{{ '/assets/img/sky/tree.png' | relative_url }}" alt="" class="t1" width="131" height="131">
+    <img src="{{ '/assets/img/sky/tree.png' | relative_url }}" alt="" class="t2" width="95" height="95">
+    <img src="{{ '/assets/img/sky/tree.png' | relative_url }}" alt="" class="t3" width="131" height="131">
+  </div>
+  <svg class="hills" viewBox="0 943 1920 137" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <!-- Figma 언덕: 윗부분은 보라, 아래로 갈수록 검정 -->
+      <linearGradient id="hill" gradientUnits="userSpaceOnUse" x1="0" y1="943" x2="0" y2="1080">
+        <stop offset="0" stop-color="#34295f"/><stop offset=".45" stop-color="#1d1838"/><stop offset="1" stop-color="#020104"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="83" cy="1137" rx="232" ry="167" fill="url(#hill)"/>
+    <ellipse cx="1319.25" cy="1127.5" rx="666.25" ry="184.5" fill="url(#hill)"/>
+    <ellipse cx="580.5" cy="1111.25" rx="356.5" ry="152.75" fill="url(#hill)"/>
+  </svg>
+{% endcapture %}
+
+<!-- 고정 배경: 하늘(별자리·달)과 언덕은 제자리에 있고, 카드만 스크롤로 올라온다 -->
+<div class="sky-stage">
+  <div id="sky" class="sky-canvas"></div>
+  <div id="sky-tip" class="sky-tip" role="dialog" aria-live="polite" hidden></div>
+  {{ decor }}
+</div>
+
+<main class="sky-content">
+  
+  <!-- 화면 1: 하늘을 보여 주는 빈 칸 + 링크 카드 -->
+  <section class="screen-1" aria-label="바로가기">
+    <!-- 제목과 링크를 한 덩어리로 왼쪽 정렬 -->
+    <div class="hero-block">
+      <header class="hero-title" data-reveal>
+        <h1 class="title-main" lang="en">Bias for action</h1>
+        <p class="title-sub">CSeJin의 블로그입니다.</p>
+      </header>
+      <nav class="links" data-reveal>
+        <a class="link-text" href="{{ '/portfolio/' | relative_url }}">포트폴리오 보러가기 <span aria-hidden="true">→</span></a>
+        <a class="link-text" href="{{ p.tistory | default: 'https://bubeu.tistory.com/' }}" target="_blank" rel="noopener">블로그 보러가기 <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    <a class="go" href="{{ '/portfolio/' | relative_url }}">포트폴리오 보러 가기 →</a>
-  </div>
-</header>
+    <a class="scroll-hint" href="#progress" aria-label="규칙과 목표로 내려가기"><span>목표 보기</span>⌄</a>
+  </section>
 
-<section class="w">
-  <div class="stage">
-    <canvas id="scene" aria-label="모래사장과 바다를 돌아다니는 거북이 두 마리"
-      data-assets="{{ '/assets' | relative_url }}"
-      data-status="{{ '/assets/data/status.json' | relative_url }}"></canvas>
-  </div>
-  <div class="pills" id="pills"></div>
-  <details class="rules">
-    <summary>이 거북이들은 무엇인가요?</summary>
-    <ul>
-      <li>최근 7일 GitHub 커밋 1개마다 블루베리가 1개 열려요 (최대 10개).</li>
-      <li>최근 30일 블로그 글 1개마다 커다란 딸기가 1개 나타나요 (최대 3개).</li>
-      <li>글을 꾸준히 쓸수록 거북이가 먹이를 먹는 데 성공할 확률이 올라가요 (30% → 90%).</li>
-      <li>커밋 10개, 글 3개 이상을 유지하면 먹힌 먹이가 다시 열려요.</li>
-      <li>7일 넘게 활동이 없으면 등딱지 속에 들어가 자요.</li>
-      <li>GitHub Actions가 하루 두 번 수집해 status.json을 만들고, 36시간 넘게 갱신되지 않으면 상단 배지가 "갱신 지연"으로 바뀌어요.</li>
-    </ul>
-  </details>
-</section>
+  <!-- 화면 2: 규칙과 진행 중 별자리, 목표 목록 -->
+  <section class="screen-2" id="progress" aria-label="진행 상황">
+    <div class="panel rules-card" data-reveal>
+      <img class="panel-icon" src="{{ '/assets/img/sky/icon-rules.png' | relative_url }}" alt="" width="97" height="119">
+      <div class="rules">
+        <h2>별자리 규칙</h2>
+        <ol>
+          <li>목표를 하나 달성할 때마다 진행 중인 별자리의 별이 하나씩 켜져요.</li>
+          <li>이웃한 두 별이 모두 켜지면 그 사이 선이 이어져요.</li>
+          <li>별이 모두 켜지면 별자리가 완성되고, 다음 별자리가 하늘에 나타나요.</li>
+        </ol>
+        <p class="hint">하늘의 별을 누르면 어느 별자리의 어떤 별인지, 어떤 목표로 켜졌는지 볼 수 있어요.</p>
+      </div>
+      <div class="current" id="current" aria-live="polite"></div>
+    </div>
 
-<script src="{{ '/assets/js/turtle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <div class="panel goals-card" data-reveal>
+      <div class="goals-head">
+        <img class="panel-icon" src="{{ '/assets/img/sky/icon-goals.png' | relative_url }}" alt="" width="91" height="93">
+        <div><h2>목표</h2><p class="stat" id="stat"></p></div>
+      </div>
+      <div id="goal-list" class="goal-list"><noscript>목표 목록을 보려면 JavaScript를 켜 주세요.</noscript></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="cm" class="cm" aria-labelledby="cm-title"></dialog>
+
+<script id="sky-data" type="application/json">{"constellations": {{ site.data.constellations.constellations | jsonify }}, "sky": {{ site.data.sky | jsonify }}, "goals": {{ site.data.goals.goals | jsonify }}}</script>
+<!-- 배포할 때마다 주소가 바뀌도록 ?v=빌드 시각 (sky.js가 'sky-core'를 이 주소로 불러옴) -->
+<script type="importmap">{"imports": {"sky-core": "{{ '/assets/js/sky-core.js' | relative_url }}?v={{ site.time | date: '%s' }}"}}</script>
+<script type="module" src="{{ '/assets/js/sky.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

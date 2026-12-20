@@ -15,6 +15,94 @@ media_folder: assets/img/uploads
 public_folder: /assets/img/uploads
 
 collections:
+  # ---------- 목표: 완료를 체크하면 Actions가 별을 배정해요 ----------
+  - name: goals
+    label: 목표
+    description: 목표를 추가하고, 달성하면 '완료'를 켜요. 저장하면 2~3분 뒤 하늘에 별이 켜져요. 오른쪽 미리보기에서 어떤 별이 켜질지 먼저 볼 수 있어요.
+    files:
+      - name: goals
+        label: 목표 목록
+        file: _data/goals.yml
+        fields:
+          - label: 목표
+            name: goals
+            widget: list
+            label_singular: 목표
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.title}}{{fields.done | ternary(' ✓', '')}}"
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 메모, name: note, widget: text, required: false }
+              - { label: 태그, name: tags, widget: list, required: false, hint: "쉼표로 구분: 건강, 공부, 생활. 메인의 목표 목록에서 태그별로 거를 수 있어요." }
+              - { label: 완료, name: done, widget: boolean, default: false, hint: "켜고 저장하면 다음 빈 별이 이 목표의 별이 돼요. 끄면 별을 반납해요." }
+              - { label: 달성일, name: achieved_at, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "비워 두면 Actions가 저장한 날 날짜로 채워요." }
+              - { label: 만든 날, name: created, widget: datetime, type: date, format: YYYY-MM-DD, required: false, default: "{{now}}" }
+              - { label: 링크 (선택), name: link, widget: string, required: false, hint: "예: 티스토리 회고 글 주소" }
+              - { label: id, name: id, widget: string, required: false, hint: "비워 두면 자동으로 g-2026-004 처럼 채워져요. 한 번 정해지면 바꾸지 마세요." }
+              - { label: 별자리 (자동), name: constellation, widget: string, required: false, hint: "자동으로 채워져요. 비워 두세요." }
+              - { label: 별 (자동), name: star, widget: string, required: false, hint: "자동으로 채워져요. 한 번 정해진 별은 바뀌지 않아요." }
+
+  # ---------- 하늘 설정: 별자리 진행 순서 ----------
+  - name: sky
+    label: 하늘 설정
+    files:
+      - name: sky
+        label: 대기열과 배치
+        file: _data/sky.yml
+        fields:
+          - { label: 별자리 대기열 (진행 순서), name: queue, widget: list, hint: "별자리 도감의 id를 순서대로. 예: scorpius, orion, pegasus" }
+          - { label: 배치 시드, name: seed, widget: string, hint: "바꾸면 모든 별자리의 자리가 다시 섞여요." }
+          - { label: 별자리 사이 최소 간격(px), name: gap, widget: number, value_type: int, default: 24 }
+          - label: 자리 고정 (선택)
+            name: pins
+            widget: list
+            required: false
+            fields:
+              - { label: 별자리 id, name: id, widget: string }
+              - { label: 가로 위치 (0~1), name: x, widget: number, value_type: float, min: 0, max: 1, step: 0.01 }
+              - { label: 세로 위치 (0~0.7), name: y, widget: number, value_type: float, min: 0, max: 0.7, step: 0.01 }
+
+  # ---------- 별자리 도감 ----------
+  - name: constellations
+    label: 별자리 도감
+    files:
+      - name: constellations
+        label: 별자리 목록
+        file: _data/constellations.yml
+        fields:
+          - label: 별자리
+            name: constellations
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}} ({{fields.id}})"
+            fields:
+              - { label: id (영문 소문자와 -), name: id, widget: string, pattern: ['^[a-z0-9-]+$', '영문 소문자, 숫자, -만 쓸 수 있어요'] }
+              - { label: 이름, name: name, widget: string }
+              - { label: 영문 이름, name: name_en, widget: string, required: false }
+              - { label: 크기 (하늘 짧은 변 대비, 0.1~0.5), name: span, widget: number, value_type: float, min: 0.1, max: 0.5, step: 0.01 }
+              - label: 별
+                name: stars
+                widget: list
+                collapsed: true
+                summary: "{{fields.name}} ({{fields.id}})"
+                fields:
+                  - { label: id, name: id, widget: string, pattern: ['^[a-z0-9-]+$', '영문 소문자, 숫자, -만 쓸 수 있어요'] }
+                  - { label: 이름, name: name, widget: string }
+                  - { label: 영문 이름, name: name_en, widget: string, required: false }
+                  - { label: 가로 (0~1), name: x, widget: number, value_type: float, min: 0, max: 1, step: 0.01 }
+                  - { label: 세로 (0~1, 아래로 커짐), name: y, widget: number, value_type: float, min: 0, max: 1, step: 0.01 }
+                  - { label: 밝기 등급 (작을수록 밝음), name: mag, widget: number, value_type: float, required: false, step: 0.1 }
+              - label: 선 (두 별을 잇기)
+                name: edges
+                widget: list
+                collapsed: true
+                summary: "{{fields.a}} – {{fields.b}}"
+                fields:
+                  - { label: 별 id, name: a, widget: string }
+                  - { label: 별 id, name: b, widget: string }
+              - { label: 점등 순서 (별 id), name: order, widget: list, required: false, hint: "비워 두면 별 목록 순서. 선을 따라가도록 적으면 별이 켜질 때마다 선이 이어져요." }
+
   # ---------- 프로젝트: 카드 + 팝업 본문 ----------
   - name: projects
     label: 프로젝트

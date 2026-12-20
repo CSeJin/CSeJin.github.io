@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;400;600;800&family=JetBrains+Mono:wght@500&display=swap">
 <!-- ?v=빌드 시각: 배포할 때마다 주소가 바뀌어 브라우저가 예전 CSS를 쓰지 않게 함 -->
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body class="{{ page.body_class }}">
 {% unless page.hide_nav %}
 <nav class="w nav">
-  <a class="home" href="{{ '/' | relative_url }}">🐢 {{ site.data.profile.name }}</a>
+  <a class="home" href="{{ '/' | relative_url }}">✦ {{ site.data.profile.name }}</a>
   <a href="{{ '/portfolio/' | relative_url }}">포트폴리오</a>
   {% if site.data.profile.tistory != "" %}<a href="{{ site.data.profile.tistory }}">블로그</a>{% endif %}
   <a href="{{ site.data.profile.github }}">GitHub</a>

@@ -1,0 +1,20 @@
+# 목표 목록. 관리자 화면 → 목표에서 고쳐요.
+# done을 true로 바꾸고 저장하면, Actions가 다음 빈 별을 constellation/star에 고정해 적어요.
+# id와 achieved_at을 비워 두면 Actions가 채워요 (achieved_at은 그날 날짜).
+# tags는 선택: 메인의 목표 목록에서 태그별로 거를 수 있어요.
+goals:
+  - id: g-2026-001
+    title: 밥 제때 먹기
+    tags: [건강, 생활]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-002
+    title: 일찍 자고 일찍 일어나기
+    tags: [건강]
+    created: "2026-12-21"
+    done: false
+  - id: g-2026-003
+    title: 영어회화
+    tags: [공부]
+    created: "2026-12-21"
+    done: false
