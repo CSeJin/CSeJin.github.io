@@ -30,7 +30,7 @@ Actions가 저장소에 직접 커밋하므로, **PC에서 작업하기 전에�
 | `assets/js/sky-core.js` | 계산과 그리기: 별 배정, 점등, 별자리 배치, 달 위상·위치, SVG. 메인과 관리자 미리보기가 함께 씀 |
 | `assets/js/sky.js` | 메인의 화면 동작: 별 말풍선, 별자리 팝오버, 상세 모달(`#c-별자리id/별id` 주소), 목표 목록 |
 | `assets/css/sky.css` | 메인 스타일 (Figma 시안 수치) |
-| `assets/img/sky/` | Figma 시안의 아이콘 2개(규칙·목표)와 나무 |
+| `assets/img/sky/` | 규칙·목표 아이콘(Figma 원본 SVG)과 나무 |
 | `assets/img/cursor/` | 행성 커서 (32px, 고해상도 화면용 64px) |
 | `_data/goals.yml` | 목표. `constellation`, `star`는 Actions가 채워요 |
 | `_data/sky.yml` | 별자리 대기열(진행 순서), 배치 시드, 최소 간격, 자리 고정 |
