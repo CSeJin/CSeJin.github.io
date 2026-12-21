@@ -294,3 +294,28 @@ export function buildShapeSVG(c, { focusStar = null, interactive = false, gradId
   }).join('');
   return `<svg class="cm-shape" viewBox="0 0 300 300" role="img" aria-label="${esc(c.name)} 모양"><defs><radialGradient id="${gradId}"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>${edges}${stars}</svg>`;
 }
+
+/* ---------- 목표 이름·기간 (캘린더, 목표 카드) ---------- */
+// "PCCP: 응시" → 카드 이름 "PCCP", 항목 "응시". 콜론이 없으면 제목 전체가 이름이자 항목.
+export const goalName = g => (g.title.includes(':') ? g.title.slice(0, g.title.indexOf(':')).trim() : g.title.trim());
+export const goalItem = g => (g.title.includes(':') ? g.title.slice(g.title.indexOf(':') + 1).trim() : g.title.trim());
+
+// 메모의 "12/28~1/3", "1/22 시험", "12/21 ~ 12/27", "1/23~31"에서 기간을 읽는다. 연도는 만든 날 기준으로 추정.
+export function goalPeriod(g, today = new Date()) {
+  const m = String(g.note || '').match(/(\d{1,2})\/(\d{1,2})(?:\s*~\s*(?:(\d{1,2})\/)?(\d{1,2}))?/);
+  if (!m) return g.achieved_at ? [g.achieved_at, g.achieved_at] : null;
+  const base = g.created || today.toISOString().slice(0, 10);
+  const by = +base.slice(0, 4), bm = +base.slice(5, 7);
+  const iso = (y, mo, d) => `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const sm = +m[1], sd = +m[2];
+  const sy = sm < bm - 1 ? by + 1 : by;               // 12월에 만든 목표의 "1/22"는 다음 해
+  let em = m[3] ? +m[3] : sm, ed = m[4] ? +m[4] : sd, ey = sy;
+  if (em < sm || (em === sm && ed < sd)) ey = sy + 1;
+  if (sm < 1 || sm > 12 || em < 1 || em > 12) return null;
+  return [iso(sy, sm, sd), iso(ey, em, ed)];
+}
+
+// 태그 색: 자주 쓰는 태그는 고정, 나머지는 이름으로 골라 늘 같은 색
+const TAG_COLORS = { 자격증: '#6e66c9', 프로젝트: '#e6a04f', 영어: '#3fa7bd', 취업준비: '#d77fb0' };
+const PALETTE = ['#7aa35c', '#c56a6a', '#5c8fd6', '#a875c9', '#c9a04a', '#4fa38a'];
+export const tagColor = t => TAG_COLORS[t] || PALETTE[hash32(t || '-') % PALETTE.length];

@@ -99,36 +99,87 @@ body.sky{--wrap:min(1451px,calc(100% - 48px));--cards-h:40px;--cards-bottom:107p
 .bar span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#6e66c9,#e6c873);transition:width 1s ease}
 .cur-next{margin:10px 0 0;font-size:14px;color:#2b2a3d}
 
-/* ---------- 목표 목록 ---------- */
-.goals-card{min-height:577px;padding:66px 48px 44px 41px}
-.goals-head{display:flex;align-items:center;gap:28px;margin-bottom:8px}
-.goals-head h2{margin:0}
-.stat{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.goal-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:18px 0 4px}
-.goal-filter .seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(45,42,107,.1)}
-.goal-filter .tags{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--navy);font:600 13px/1 Pretendard,sans-serif;letter-spacing:.04em}
-.chip span{margin-left:2px;font-weight:500;opacity:.65}
-.tags .chip{border:1px solid rgba(45,42,107,.25);background:rgba(255,255,255,.35)}
-.chip:hover{background:rgba(255,255,255,.6)}
-.chip.on{background:var(--navy);color:#ffe9a8;border-color:var(--navy)}
-.chip:focus-visible,.g-tag:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.g-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
-.g-tag{padding:1px 8px;border:0;border-radius:999px;background:rgba(45,42,107,.1);color:var(--navy);font:500 12px/1.6 Pretendard,sans-serif}
-.g-tag:hover{background:rgba(45,42,107,.2)}
-.goal-list h3{display:flex;align-items:center;gap:8px;margin:26px 0 4px;font-size:15px;letter-spacing:.08em;color:var(--navy)}
-.goal-list h3 span{min-width:24px;padding:0 8px;border-radius:999px;background:rgba(45,42,107,.1);font-size:12px;font-weight:600;text-align:center}
-.goal-list ul{list-style:none;margin:0;padding:0}
-.goal{border-radius:calc(var(--radius) - 5px);display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 8px;border-bottom:1px solid rgba(0,0,0,.09);transition:background .2s}
-.goal:hover{background:rgba(255,255,255,.35)}
-.chk{width:18px;height:18px;margin-top:3px;border:1.5px solid var(--navy);border-radius:5px}
-.goal.done .chk{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffe9a8' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat}
-.goal.done .g-title{color:#2b2a3d}
-.g-title{margin:0;font-weight:600}
-.g-title a{color:inherit;text-underline-offset:3px}
-.g-note{margin:2px 0 0;font-size:14px;color:var(--mute)}
-.g-date{font-size:13px;color:#5b5975;white-space:nowrap;padding-top:2px}
-.empty{color:var(--mute)}
+/* ---------- 캘린더 ---------- */
+.cal-card{padding:28px 32px 24px}
+.cal-head{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-bottom:16px}
+.cal-title-wrap{display:flex;align-items:center;gap:14px}
+.cal-icon{width:48px;height:auto}
+.cal-head h2{margin:0}
+.cal-months{display:flex;gap:6px}
+.cal-months button,.goal-filter button{min-height:34px;padding:0 14px;border:0;border-radius:999px;font:600 13px/1 Pretendard,sans-serif;letter-spacing:.04em}
+.cal-months button{background:rgba(45,42,107,.1);color:var(--navy)}
+.cal-months button[aria-pressed=true]{background:var(--navy);color:#ffe9a8}
+.cal-month{margin:0 0 0 auto;font:800 28px/1 Outfit,Pretendard,sans-serif;color:var(--navy)}
+.cal-month small{margin-left:6px;font:500 13px Pretendard,sans-serif;color:var(--mute)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{padding:6px 0;border-radius:8px;background:rgba(45,42,107,.12);color:var(--navy);font:700 12px/1 Outfit,Pretendard,sans-serif;letter-spacing:.08em;text-align:center}
+.dow.sun{background:#d9545b;color:#fff}
+.dow.sat{background:#4f6fd9;color:#fff}
+.day{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:92px;padding:6px;border:0;border-radius:10px;background:rgba(255,255,255,.5);text-align:left;font:inherit;color:inherit;transition:background .2s}
+.day:hover{background:rgba(255,255,255,.75)}
+.day.blank{background:rgba(255,255,255,.15)}
+.day.past .n{opacity:.55}
+.day .n{align-self:flex-end;font:600 15px/1 Outfit,Pretendard,sans-serif;color:#5b5975}
+.day.today{box-shadow:inset 0 0 0 2px var(--navy);background:rgba(255,255,255,.8)}
+.day.today .n{color:var(--navy)}
+.day.picked{box-shadow:inset 0 0 0 2px #e6c873}
+.day.today.picked{box-shadow:inset 0 0 0 2px var(--navy),0 0 0 2px #e6c873}
+.day.done-day{background:linear-gradient(180deg,rgba(255,233,168,.8),rgba(255,255,255,.55))}
+.ev{display:block;padding:1px 6px;border-radius:5px;background:var(--c);color:#fff;font-size:11px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.done{text-decoration:line-through;opacity:.85}
+.day .more{font-size:11px;color:var(--mute);padding-left:2px}
+.cal-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px}
+.cal-legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}
+.cal-hint{margin:0}
+.cal-day{margin-top:14px;padding:14px 16px;border-radius:calc(var(--radius) - 5px);background:rgba(255,255,255,.45)}
+.cal-day:empty{display:none}
+.cal-day-title{margin:0 0 6px;font-weight:800;color:var(--navy)}
+.cal-day ul{list-style:none;margin:0;padding:0}
+.cal-day li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0;font-size:14px}
+.cal-day li i{width:10px;height:10px;border-radius:3px}
+.cal-day li em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.cal-day li.done span{text-decoration:line-through;color:var(--mute)}
+.cal-none{margin:0;font-size:14px;color:var(--mute)}
+
+/* ---------- 목표 카드 ---------- */
+.goals-sec{width:var(--wrap)}
+.goals-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:24px 0 4px;color:#fff}
+.goals-top h2{margin:0;font-size:28px;letter-spacing:.04em;text-shadow:0 2px 12px rgba(20,14,60,.5)}
+.goals-top h2 small{margin-left:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75)}
+.goal-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.goal-filter{display:flex;gap:10px;flex-wrap:wrap}
+.goal-filter .grp{display:flex;gap:6px;flex-wrap:wrap}
+.goal-filter button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.goal-filter button:hover{background:rgba(255,255,255,.25)}
+.goal-filter button[aria-pressed=true]{background:#ffe9a8;border-color:#ffe9a8;color:#1e1a3a}
+.goal-q{width:220px;min-height:36px;padding:0 14px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:var(--glass);font:14px Pretendard,sans-serif;color:#14132a}
+.goal-q::placeholder{color:#5b5975}
+.gtag h3{display:flex;align-items:center;gap:8px;margin:24px 0 12px;color:#fff;font-size:20px;letter-spacing:.04em}
+.gtag h3 i{width:12px;height:12px;border-radius:4px}
+.gtag h3 small{font-size:13px;font-weight:500;color:rgba(255,255,255,.75)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
+.gcard{padding:16px 16px 10px;border-radius:var(--radius);background:var(--glass);border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 14px 30px rgba(15,10,50,.2)}
+.gc-head{display:flex;align-items:center;gap:12px}
+.gc-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#fff;font-size:20px}
+.gcard.complete .gc-icon{color:#ffe9a8}
+.gc-head h4{margin:0;font-size:17px;overflow-wrap:anywhere}
+.gc-head p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.gc-segs{display:flex;gap:3px;margin:12px 0 8px}
+.gc-segs i{flex:1;height:7px;border-radius:2px;background:rgba(45,42,107,.15)}
+.gc-segs i.on{background:#ffe9a8;box-shadow:inset 0 0 0 1px #d8b85a}
+.gc-link{display:inline-block;margin:0 0 4px;font-size:12px;font-weight:700;color:#b4561f;text-decoration:none}
+.gc-link:hover{text-decoration:underline}
+.gcard ul{list-style:none;margin:0;padding:0}
+.gcard li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-top:1px solid rgba(45,42,107,.12);font-size:14px;line-height:1.45}
+.gcard li:first-child{border-top:0}
+.gcard .chk{width:15px;height:15px;margin-top:2px;border:1.5px solid var(--navy);border-radius:4px}
+.gcard li.done .chk{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffe9a8' stroke-width='2'/%3E%3C/svg%3E") center/11px no-repeat}
+.gcard li.done .gi{text-decoration:line-through;color:#6b6985}
+.gcard .gi a{color:inherit;text-underline-offset:3px}
+.gcard li em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.goal-none{color:rgba(255,255,255,.8)}
 
 /* ---------- 별자리 상세 모달: 흰색 60% 유리 ---------- */
 .cm{width:min(760px,calc(100% - 32px));max-height:min(86svh,820px);padding:0;border:1px solid rgba(255,255,255,.55);border-radius:var(--radius);
@@ -178,8 +229,16 @@ html:has(.cm[open]){overflow:hidden}
   .rules-card{grid-template-columns:1fr;padding:24px 20px}
   .rules-card .panel-icon{display:none}
   .current{grid-column:auto;padding:18px 0 0}
-  .goals-card{padding:28px 20px}
-  .goals-head .panel-icon{width:56px;height:auto}
+  .cal-card{padding:20px 14px}
+  .cal-month{margin-left:0;width:100%;font-size:22px}
+  .cal-grid{gap:3px}
+  .dow{font-size:10px;letter-spacing:0}
+  .day{min-height:54px;padding:4px;gap:2px}
+  .day .n{font-size:12px}
+  .ev{height:5px;padding:0;font-size:0}
+  .day .more{font-size:9px}
+  .goal-q{width:100%}
+  .gcards{grid-template-columns:1fr}
   .cm-body{grid-template-columns:1fr}
   .cm-shape{max-width:240px;justify-self:center}
   .cm-list li{grid-template-columns:22px minmax(0,1fr) auto}

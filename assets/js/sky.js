@@ -1,5 +1,5 @@
 // 메인 페이지: 밤하늘 그리기, 별 말풍선, 별자리 팝오버·상세 모달, 진행 상황과 목표 목록
-import { catalogMap, normGoals, computeSky, buildSkySVG, buildMoonSVG, buildShapeSVG } from 'sky-core';
+import { catalogMap, normGoals, computeSky, buildSkySVG, buildMoonSVG, buildShapeSVG, goalName, goalItem, goalPeriod, tagColor } from 'sky-core';
 
 const raw = JSON.parse(document.getElementById('sky-data').textContent);
 const catalog = catalogMap(raw.constellations);
@@ -185,56 +185,130 @@ function renderProgress() {
     + `<p class="cur-name"><button type="button" class="linkish" data-open="${esc(c.id)}">${esc(c.name)}</button> <span>${esc(c.name_en || '')}</span></p>`
     + `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${c.total}" aria-valuenow="${c.lit}" aria-label="${esc(c.name)} 진행"><span style="width:${pct}%"></span></div>`
     + `<p class="cur-next">별 <b>${c.lit}</b> / ${c.total}개 켜짐</p>`;
-  const doneCount = state.constellations.filter(x => x.status === 'complete').length;
-  document.getElementById('stat').textContent = `완성한 별자리 ${doneCount}개 · 켠 별 ${litKeys.length}개`;
 }
 
-// 목표 목록: 상태(전체/진행 중/달성) × 태그로 거르기
-const filter = { status: 'all', tag: '' };
-const tagCounts = goals.flatMap(g => g.tags).reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map());
-const allTags = [...tagCounts.keys()].sort((a, b) => tagCounts.get(b) - tagCounts.get(a) || a.localeCompare(b, 'ko'));
+/* ---------- 캘린더 ---------- */
+const todayISO = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const mainTag = g => g.tags[0] || '기타';
+const events = goals.map(g => ({ g, p: g.done ? [g.achieved_at, g.achieved_at] : goalPeriod(g) })).filter(e => e.p && e.p[0]);
+const md = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
+// 보여 줄 달: 목표 기간이 걸친 달 + 이번 달
+const monthSet = new Set([todayISO.slice(0, 7)]);
+for (const { p } of events) {
+  let y = +p[0].slice(0, 4), m = +p[0].slice(5, 7);
+  const ey = +p[1].slice(0, 4), em = +p[1].slice(5, 7);
+  while (y < ey || (y === ey && m <= em)) { monthSet.add(`${y}-${String(m).padStart(2, '0')}`); if (++m > 12) { m = 1; y++; } }
+}
+const months = [...monthSet].sort();
+let calMonth = todayISO.slice(0, 7);
+let calDay = todayISO;
+const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-function renderGoals() {
-  // 어떤 목표가 어떤 별을 켰는지는 여기서 보여 주지 않음 (하늘의 별을 눌러야 보임)
-  const list = document.getElementById('goal-list');
-  if (!goals.length) {
-    list.innerHTML = `<p class="empty">아직 목표가 없어요. 관리자 화면에서 첫 목표를 추가해 보세요.</p>`;
-    return;
+function renderCalendar() {
+  const [y, m] = calMonth.split('-').map(Number);
+  document.getElementById('cal-months').innerHTML = months.map(k =>
+    `<button type="button" data-month="${k}" aria-pressed="${k === calMonth}">${+k.slice(5)}월</button>`).join('');
+  document.getElementById('cal-month').innerHTML = `${MONTH_EN[m - 1]} <small>${y}.${String(m).padStart(2, '0')}</small>`;
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let html = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d, i) => `<div class="dow${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${d}</div>`).join('');
+  for (let i = 0; i < first; i++) html += '<div class="day blank"></div>';
+  for (let d = 1; d <= days; d++) {
+    const iso = `${calMonth}-${String(d).padStart(2, '0')}`;
+    const here = events.filter(e => e.p[0] <= iso && iso <= e.p[1]);
+    const done = here.some(e => e.g.done && e.g.achieved_at === iso);
+    const cls = ['day', iso === todayISO ? 'today' : '', done ? 'done-day' : '', iso === calDay ? 'picked' : '', iso < todayISO ? 'past' : ''].filter(Boolean).join(' ');
+    html += `<button type="button" class="${cls}" data-day="${iso}" aria-label="${m}월 ${d}일, 목표 ${here.length}개"><span class="n">${d}</span>`
+      + here.slice(0, 3).map(e => `<span class="ev${e.g.done ? ' done' : ''}" style="--c:${tagColor(mainTag(e.g))}">${e.g.done ? '★ ' : ''}${esc(goalName(e.g))}</span>`).join('')
+      + (here.length > 3 ? `<span class="more">+${here.length - 3}</span>` : '') + '</button>';
   }
-  const byTag = goals.filter(g => !filter.tag || g.tags.includes(filter.tag));
-  const open = byTag.filter(g => !g.done);
-  const done = byTag.filter(g => g.done).sort((a, b) => b.achieved_at.localeCompare(a.achieved_at));
-  const btn = (kind, value, label, count, on) =>
-    `<button type="button" class="chip${on ? ' on' : ''}" data-${kind}="${esc(value)}" aria-pressed="${on}">${label}${count != null ? ` <span>${count}</span>` : ''}</button>`;
-  const controls = `<div class="goal-filter">`
-    + `<div class="seg" role="group" aria-label="상태로 거르기">`
-    + btn('status', 'all', '전체', byTag.length, filter.status === 'all')
-    + btn('status', 'open', '진행 중', open.length, filter.status === 'open')
-    + btn('status', 'done', '달성', done.length, filter.status === 'done') + `</div>`
-    + (allTags.length ? `<div class="tags" role="group" aria-label="태그로 거르기">`
-      + btn('tag', '', '모든 태그', null, !filter.tag)
-      + allTags.map(t => btn('tag', t, '#' + esc(t), tagCounts.get(t), filter.tag === t)).join('') + `</div>` : '')
-    + `</div>`;
-  const item = g => `<li class="goal ${g.done ? 'done' : 'open'}"><span class="chk" aria-hidden="true"></span><div class="g-main">`
-    + `<p class="g-title">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.title)}</a>` : esc(g.title)}</p>`
-    + (g.note ? `<p class="g-note">${esc(g.note)}</p>` : '')
-    + (g.tags.length ? `<p class="g-tags">${g.tags.map(t => `<button type="button" class="g-tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</p>` : '')
-    + `</div><span class="g-date">${g.done ? esc(g.achieved_at) + ' 달성' : ''}</span></li>`;
-  const showOpen = filter.status !== 'done', showDone = filter.status !== 'open';
-  let body = (showOpen && open.length ? `<h3>진행 중 <span>${open.length}</span></h3><ul>${open.map(item).join('')}</ul>` : '')
-    + (showDone && done.length ? `<h3>달성 <span>${done.length}</span></h3><ul>${done.map(item).join('')}</ul>` : '');
-  if (!body) body = `<p class="empty">${filter.tag ? `#${esc(filter.tag)} 태그의 ` : ''}${filter.status === 'done' ? '달성한 목표가' : filter.status === 'open' ? '진행 중인 목표가' : '목표가'} 없어요.</p>`;
-  list.innerHTML = controls + `<div class="goal-body" aria-live="polite">${body}</div>`;
+  const tail = (7 - (first + days) % 7) % 7;
+  for (let i = 0; i < tail; i++) html += '<div class="day blank"></div>';
+  document.getElementById('cal-grid').innerHTML = html;
+  renderDay();
 }
-document.getElementById('goal-list').addEventListener('click', e => {
-  const b = e.target.closest('[data-status],[data-tag]');
-  if (!b) return;
-  if ('status' in b.dataset) filter.status = b.dataset.status;
-  if ('tag' in b.dataset) filter.tag = b.classList.contains('g-tag') && filter.tag === b.dataset.tag ? '' : b.dataset.tag;
-  renderGoals();
+function renderDay() {
+  const box = document.getElementById('cal-day');
+  if (calDay.slice(0, 7) !== calMonth) { box.innerHTML = ''; return; }
+  const here = events.filter(e => e.p[0] <= calDay && calDay <= e.p[1]);
+  const [y, m, d] = calDay.split('-').map(Number);
+  const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  box.innerHTML = `<p class="cal-day-title">${m}월 ${d}일 (${dow})${calDay === todayISO ? ' · 오늘' : ''}</p>`
+    + (here.length ? `<ul>${here.map(e => `<li class="${e.g.done ? 'done' : ''}"><i style="background:${tagColor(mainTag(e.g))}"></i>`
+      + `<span>${esc(e.g.title)}</span><em>${e.g.done ? `${md(e.g.achieved_at)} 달성` : e.p[0] === e.p[1] ? md(e.p[0]) : `${md(e.p[0])}~${md(e.p[1])}`}</em></li>`).join('')}</ul>`
+      : `<p class="cal-none">이날 잡힌 목표가 없어요.</p>`);
+}
+document.getElementById('cal-months').addEventListener('click', e => {
+  const b = e.target.closest('[data-month]'); if (!b) return;
+  calMonth = b.dataset.month;
+  if (calDay.slice(0, 7) !== calMonth) calDay = calMonth === todayISO.slice(0, 7) ? todayISO : `${calMonth}-01`;
+  renderCalendar();
 });
+document.getElementById('cal-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  calDay = b.dataset.day; renderCalendar();
+});
+const tagSet = new Set(goals.map(mainTag));
+const TAG_ORDER_L = ['자격증', '프로젝트', '영어', '취업준비'];
+document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성한 날</span>';
+
+/* ---------- 목표 카드: 태그별 → 이름별 ---------- */
+const filter = { status: 'all', tag: '', q: '' };
+const TAG_ORDER = ['자격증', '프로젝트', '영어', '취업준비'];
+const tags = [...tagSet].sort((a, b) => ((TAG_ORDER.indexOf(a) + 1) || 99) - ((TAG_ORDER.indexOf(b) + 1) || 99) || a.localeCompare(b, 'ko'));
+function renderFilter() {
+  const btn = (kind, value, label, on) => `<button type="button" data-${kind}="${esc(value)}" aria-pressed="${on}">${label}</button>`;
+  document.getElementById('goal-filter').innerHTML =
+    `<span class="grp" role="group" aria-label="상태로 거르기">${btn('status', 'all', '전체', filter.status === 'all')}${btn('status', 'open', '진행 중', filter.status === 'open')}${btn('status', 'done', '달성', filter.status === 'done')}</span>`
+    + `<span class="grp" role="group" aria-label="태그로 거르기">${tags.map(t => btn('tag', t, '#' + esc(t), filter.tag === t)).join('')}</span>`;
+}
+function renderCards() {
+  const q = filter.q.trim().toLowerCase();
+  const match = g => (filter.status === 'all' || (filter.status === 'done') === g.done)
+    && (!q || [g.title, g.note, ...g.tags].some(v => String(v || '').toLowerCase().includes(q)));
+  const out = [];
+  for (const t of tags) {
+    if (filter.tag && filter.tag !== t) continue;
+    const list = goals.filter(g => mainTag(g) === t);
+    const names = [...new Set(list.map(goalName))];
+    const cards = [];
+    for (const n of names) {
+      const all = list.filter(g => goalName(g) === n);
+      const shown = all.filter(match);
+      if (!shown.length) continue;
+      const dn = all.filter(g => g.done).length;
+      const exam = all.find(g => /응시|시험/.test(goalItem(g)) && goalPeriod(g));
+      const link = all.find(g => g.link)?.link;
+      cards.push(`<article class="gcard${dn === all.length ? ' complete' : ''}">`
+        + `<div class="gc-head"><span class="gc-icon" style="background:${tagColor(t)}" aria-hidden="true">${dn === all.length ? '★' : '✦'}</span>`
+        + `<div><h4>${esc(n)}</h4><p>별 ${dn}/${all.length}${exam ? ` · ${md(goalPeriod(exam)[0])} 시험` : ''}</p></div></div>`
+        + `<div class="gc-segs" aria-hidden="true">${all.map(g => `<i${g.done ? ' class="on"' : ''}></i>`).join('')}</div>`
+        + (link ? `<a class="gc-link" href="${esc(link)}" target="_blank" rel="noopener">▸ 기록 보기</a>` : '')
+        + `<ul>${shown.map(g => { const p = goalPeriod(g); return `<li class="${g.done ? 'done' : ''}"><span class="chk" aria-hidden="true"></span>`
+          + `<span class="gi">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(goalItem(g))}</a>` : esc(goalItem(g))}<span class="sr-only">${g.done ? ' (달성)' : ''}</span></span>`
+          + `<em>${g.done ? md(g.achieved_at) : p ? md(p[0]) : ''}</em></li>`; }).join('')}</ul></article>`);
+    }
+    if (!cards.length) continue;
+    const dn = list.filter(g => g.done).length;
+    out.push(`<section class="gtag"><h3><i style="background:${tagColor(t)}"></i>#${esc(t)} <small>${dn}/${list.length}</small></h3><div class="gcards">${cards.join('')}</div></section>`);
+  }
+  document.getElementById('goal-groups').innerHTML = out.join('')
+    || `<p class="goal-none">${goals.length ? '조건에 맞는 목표가 없어요.' : '아직 목표가 없어요. 관리자 화면에서 첫 목표를 추가해 보세요.'}</p>`;
+  const done = goals.filter(g => g.done).length;
+  document.getElementById('stat').textContent = `${done} / ${goals.length} 달성`;
+}
+document.getElementById('goal-filter').addEventListener('click', e => {
+  const b = e.target.closest('[data-status],[data-tag]'); if (!b) return;
+  if ('status' in b.dataset) filter.status = b.dataset.status;
+  if ('tag' in b.dataset) filter.tag = filter.tag === b.dataset.tag ? '' : b.dataset.tag;
+  renderFilter(); renderCards();
+});
+document.getElementById('goal-q').addEventListener('input', e => { filter.q = e.target.value; renderCards(); });
+
 renderProgress();
-renderGoals();
+renderCalendar();
+renderFilter();
+renderCards();
 
 /* ---------- 스크롤하면 카드가 아래에서 올라옴 ---------- */
 const io = new IntersectionObserver(entries => {

@@ -67,12 +67,31 @@ extra_css: /assets/css/sky.css
       <div class="current" id="current" aria-live="polite"></div>
     </div>
 
-    <div class="panel goals-card" data-reveal>
-      <div class="goals-head">
-        <img class="panel-icon" src="{{ '/assets/img/sky/icon-goals.svg' | relative_url }}" alt="" width="91" height="93">
-        <div><h2>목표</h2><p class="stat" id="stat"></p></div>
+    <!-- 캘린더: 목표 메모의 기간(예: 12/28~1/3)을 날짜에 표시 -->
+    <div class="panel cal-card" data-reveal>
+      <div class="cal-head">
+        <div class="cal-title-wrap">
+          <img class="cal-icon" src="{{ '/assets/img/sky/icon-goals.svg' | relative_url }}" alt="" width="91" height="93">
+          <h2>캘린더</h2>
+        </div>
+        <div class="cal-months" id="cal-months" role="group" aria-label="달 고르기"></div>
+        <p class="cal-month" id="cal-month" aria-live="polite"></p>
       </div>
-      <div id="goal-list" class="goal-list"><noscript>목표 목록을 보려면 JavaScript를 켜 주세요.</noscript></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-foot"><div class="cal-legend" id="cal-legend"></div><p class="cal-hint">날짜를 누르면 그날의 목표가 아래에 나와요.</p></div>
+      <div class="cal-day" id="cal-day" aria-live="polite"></div>
+    </div>
+
+    <!-- 목표 카드: 태그별 → 이름별("PCCP: 응시"의 PCCP) -->
+    <div class="goals-sec" data-reveal>
+      <div class="goals-top">
+        <h2>목표 <small id="stat"></small></h2>
+        <div class="goal-tools">
+          <div class="goal-filter" id="goal-filter"></div>
+          <input id="goal-q" class="goal-q" type="search" placeholder="목표 검색" aria-label="목표 검색">
+        </div>
+      </div>
+      <div id="goal-groups" class="goal-groups"><noscript>목표를 보려면 JavaScript를 켜 주세요.</noscript></div>
     </div>
   </section>
 </main>
