@@ -4,10 +4,10 @@ goals:
     tags:
       - 취업준비
     done: false
-    achieved_at: 2026-12-21
+    achieved_at: ''
     created: 2026-12-21
     link: ''
-    id: ''
+    id: 'g-2026-018'
     constellation: ''
     star: ''
   - title: 'PCCP: 파이썬 문법 + 자료구조 정리 끝내기'
