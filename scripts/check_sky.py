@@ -69,6 +69,15 @@ def check():
             if g["id"] in seen_id:
                 errors.append(f"목표 {gid}: id가 겹쳐요.")
             seen_id.add(g["id"])
+        for k in ("days", "days_done"):
+            v = g.get(k)
+            if v is not None and not (isinstance(v, list) and all(norm_date(x) for x in v)):
+                errors.append(f"목표 {gid}: {k}는 YYYY-MM-DD 날짜 목록이어야 해요.")
+        for k in ("start", "due"):
+            if g.get(k) and not norm_date(g.get(k)):
+                errors.append(f"목표 {gid}: {k}는 YYYY-MM-DD 날짜여야 해요.")
+        if norm_date(g.get("start")) and norm_date(g.get("due")) and norm_date(g.get("start")) > norm_date(g.get("due")):
+            errors.append(f"목표 {gid}: 시작일이 마감일보다 늦어요.")
         tags = g.get("tags")
         if tags is not None and not (isinstance(tags, list) and all(isinstance(t, str) and t.strip() for t in tags)):
             errors.append(f"목표 {gid}: 태그는 글자 목록이어야 해요 (예: 건강, 공부).")

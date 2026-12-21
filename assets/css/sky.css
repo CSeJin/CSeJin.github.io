@@ -127,6 +127,7 @@ body.sky{--wrap:min(1451px,calc(100% - 48px));--cards-h:40px;--cards-bottom:107p
 .day.done-day{background:linear-gradient(180deg,rgba(255,233,168,.8),rgba(255,255,255,.55))}
 .ev{display:block;padding:1px 6px;border-radius:5px;background:var(--c);color:#fff;font-size:11px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev.done{text-decoration:line-through;opacity:.85}
+.ev.rep{background:color-mix(in srgb,var(--c) 70%,#fff);color:#1e1a3a}
 .day .more{font-size:11px;color:var(--mute);padding-left:2px}
 .cal-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -179,6 +180,7 @@ body.sky{--wrap:min(1451px,calc(100% - 48px));--cards-h:40px;--cards-bottom:107p
 .gcard li.done .gi{text-decoration:line-through;color:#6b6985}
 .gcard .gi a{color:inherit;text-underline-offset:3px}
 .gcard li em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.gcard li em.late{color:#b4232c;font-weight:600}
 .goal-none{color:rgba(255,255,255,.8)}
 
 /* ---------- 별자리 상세 모달: 흰색 60% 유리 ---------- */

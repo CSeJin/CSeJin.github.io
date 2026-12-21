@@ -1,6 +1,6 @@
 goals:
   - title: 'Pillmate: 1단계 안정성 고도화 완료'
-    note: 12/22 ~ 12/27
+    note: ''
     tags:
       - 프로젝트
     done: false
@@ -10,8 +10,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-020
+    start: '2026-12-22'
+    due: '2026-12-27'
   - title: 'OPIc: 언교원 영어회화'
-    note: 12/22 ~ 01/28 화목금
+    note: ''
     tags:
       - 영어
     done: false
@@ -21,6 +23,27 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-019
+    start: '2026-12-22'
+    due: '2027-01-28'
+    days:
+      - '2026-12-22'
+      - '2026-12-24'
+      - '2026-12-25'
+      - '2026-12-29'
+      - '2026-12-31'
+      - '2027-01-01'
+      - '2027-01-05'
+      - '2027-01-07'
+      - '2027-01-08'
+      - '2027-01-12'
+      - '2027-01-14'
+      - '2027-01-15'
+      - '2027-01-19'
+      - '2027-01-21'
+      - '2027-01-22'
+      - '2027-01-26'
+      - '2027-01-28'
+    days_done: []
   - title: 'github blog: 별자리 테마로 개편'
     note: ''
     tags:
@@ -32,8 +55,10 @@ goals:
     id: g-2026-018
     constellation: scorpius
     star: acrab
+    start: ''
+    due: ''
   - title: 'PCCP: 파이썬 문법 + 자료구조 정리 끝내기'
-    note: 12/28~1/3
+    note: ''
     tags:
       - 자격증
     done: false
@@ -43,8 +68,10 @@ goals:
     id: g-2026-001
     constellation: ''
     star: ''
+    start: '2026-12-28'
+    due: '2027-01-03'
   - title: 'SAA: 요점 1회독 끝내기'
-    note: 12/28~1/3
+    note: ''
     tags:
       - 자격증
     done: false
@@ -54,8 +81,10 @@ goals:
     id: g-2026-002
     constellation: ''
     star: ''
+    start: '2026-12-28'
+    due: '2027-01-03'
   - title: 'SAA: 모의고사 75% 이상'
-    note: 1/11~1/17
+    note: ''
     tags:
       - 자격증
     done: false
@@ -65,8 +94,10 @@ goals:
     id: g-2026-003
     constellation: ''
     star: ''
+    start: '2027-01-11'
+    due: '2027-01-17'
   - title: 'SAA: 응시'
-    note: 1/22 시험
+    note: 시험
     tags:
       - 자격증
     done: false
@@ -76,8 +107,10 @@ goals:
     id: g-2026-004
     constellation: ''
     star: ''
+    start: ''
+    due: '2027-01-22'
   - title: 'PCCP: 프로그래머스 Lv2 15문제'
-    note: 1/23~1/31
+    note: ''
     tags:
       - 자격증
     done: false
@@ -87,8 +120,10 @@ goals:
     id: g-2026-005
     constellation: ''
     star: ''
+    start: '2027-01-23'
+    due: '2027-01-31'
   - title: 'CKA: 클러스터 직접 구성해 보기 (kubeadm)'
-    note: 1/23~1/31
+    note: ''
     tags:
       - 자격증
     done: false
@@ -98,8 +133,10 @@ goals:
     id: g-2026-006
     constellation: ''
     star: ''
+    start: '2027-01-23'
+    due: '2027-01-31'
   - title: 'watchingAPI: 판정 로직 첫 버전'
-    note: 1/23~1/31
+    note: ''
     tags:
       - 프로젝트
     done: false
@@ -109,8 +146,10 @@ goals:
     id: g-2026-007
     constellation: ''
     star: ''
+    start: '2027-01-23'
+    due: '2027-01-31'
   - title: '정처기: 기출 2회분 합격선 이상'
-    note: 2/8~2/14
+    note: ''
     tags:
       - 자격증
     done: false
@@ -120,8 +159,10 @@ goals:
     id: g-2026-008
     constellation: ''
     star: ''
+    start: '2027-02-08'
+    due: '2027-02-14'
   - title: 'watchingAPI: 판정 결과 1주치 확인하고 오탐 정리'
-    note: 2/8~2/14
+    note: ''
     tags:
       - 프로젝트
     done: false
@@ -131,8 +172,10 @@ goals:
     id: g-2026-009
     constellation: ''
     star: ''
+    start: '2027-02-08'
+    due: '2027-02-14'
   - title: 'OPIc: 질문 유형별 답변 스크립트 5개'
-    note: 2/8~2/14
+    note: ''
     tags:
       - 영어
     done: false
@@ -142,8 +185,10 @@ goals:
     id: g-2026-010
     constellation: ''
     star: ''
+    start: '2027-02-08'
+    due: '2027-02-14'
   - title: 'OPIc: 롤플레이 답변 3개 녹음하고 다시 듣기'
-    note: 2/8~2/14
+    note: ''
     tags:
       - 영어
     done: false
@@ -153,8 +198,10 @@ goals:
     id: g-2026-011
     constellation: ''
     star: ''
+    start: '2027-02-08'
+    due: '2027-02-14'
   - title: '정처기: 필기 응시'
-    note: 2/19~2/20 CBT
+    note: CBT
     tags:
       - 자격증
     done: false
@@ -164,8 +211,10 @@ goals:
     id: g-2026-012
     constellation: ''
     star: ''
+    start: '2027-02-19'
+    due: '2027-02-20'
   - title: 'PCCP: 응시'
-    note: 2/21 시험
+    note: 시험
     tags:
       - 자격증
     done: false
@@ -175,8 +224,10 @@ goals:
     id: g-2026-013
     constellation: ''
     star: ''
+    start: ''
+    due: '2027-02-21'
   - title: 'CKA: 모의 시험 합격선 이상'
-    note: 2/22~2/28
+    note: ''
     tags:
       - 자격증
     done: false
@@ -186,8 +237,10 @@ goals:
     id: g-2026-014
     constellation: ''
     star: ''
+    start: '2027-02-22'
+    due: '2027-02-28'
   - title: 'CKA: 응시'
-    note: 2/27~2/28 시험
+    note: 시험
     tags:
       - 자격증
     done: false
@@ -197,8 +250,10 @@ goals:
     id: g-2026-015
     constellation: ''
     star: ''
+    start: '2027-02-27'
+    due: '2027-02-28'
   - title: 'Pillmate: 0단계 기준선 고정 완료'
-    note: 12/21 ~ 12/27
+    note: ''
     tags:
       - 프로젝트
     done: true
@@ -208,8 +263,10 @@ goals:
     id: g-2026-016
     constellation: 'scorpius'
     star: 'dschubba'
+    start: '2026-12-21'
+    due: '2026-12-27'
   - title: 'github blog: 포트폴리오 프로젝트 글 1개 다듬기'
-    note: 2/22~2/28
+    note: ''
     tags:
       - 취업준비
     done: false
@@ -219,3 +276,5 @@ goals:
     id: g-2026-017
     constellation: ''
     star: ''
+    start: '2027-02-22'
+    due: '2027-02-28'

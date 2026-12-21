@@ -6,12 +6,13 @@ const BRANCH = 'master';
 const PATH = '_data/goals.yml';
 const API = `https://api.github.com/repos/${REPO}`;
 const TOKEN_KEY = 'goals-admin.token';
-const EDITABLE = ['title', 'note', 'tags', 'done', 'achieved_at', 'link'];
+const EDITABLE = ['title', 'note', 'tags', 'done', 'achieved_at', 'link', 'start', 'due', 'days', 'days_done'];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
 const normDate = v => (String(v ?? '').match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+const dateList = v => [...new Set((Array.isArray(v) ? v : []).map(normDate).filter(Boolean))].sort();
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* 저장 못 하면 이번 창에서만 */ } },
@@ -106,7 +107,8 @@ async function reload() {
 }
 function withKey(g) {
   const tags = Array.isArray(g.tags) ? g.tags : String(g.tags || '').split(',');
-  return { ...g, tags: tags.map(t => String(t).trim()).filter(Boolean), achieved_at: normDate(g.achieved_at),
+  return { ...g, tags: tags.map(t => String(t).trim()).filter(Boolean), achieved_at: normDate(g.achieved_at), start: normDate(g.start), due: normDate(g.due),
+    days: dateList(g.days), days_done: dateList(g.days_done),
     done: g.done === true || g.done === 'true' || !!normDate(g.achieved_at), _key: g.id ? `id:${g.id}` : `k:${++keySeq}` };
 }
 
@@ -121,13 +123,13 @@ function filtered() {
 }
 function renderList() {
   const items = filtered();
-  const open = items.filter(g => !isDone(g));
+  const open = items.filter(g => !isDone(g)).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
   const done = items.filter(isDone).sort((a, b) => (b.achieved_at || '').localeCompare(a.achieved_at || ''));
   const row = g => `<li><button type="button" class="item${g._key === selected ? ' on' : ''}${isDone(g) ? ' done' : ''}" data-key="${esc(g._key)}">`
     + `<span class="chk" aria-hidden="true"></span><span class="item-main"><span class="item-title">${esc(g.title || '(제목 없음)')}`
     + `${changed.has(g._key) ? ' <i class="dot" title="저장하지 않음"></i>' : ''}</span>`
     + (g.tags.length ? `<span class="item-tags">${g.tags.map(t => `#${esc(t)}`).join(' ')}</span>` : '')
-    + `</span><span class="item-date">${isDone(g) ? esc(g.achieved_at) : ''}</span></button></li>`;
+    + `</span><span class="item-date${!isDone(g) && g.due && g.due < today() ? ' late' : ''}">${isDone(g) ? `${esc(g.achieved_at.slice(5))} ✓` : g.days.length ? `${g.days_done.length}/${g.days.length}회` : g.due ? `~${esc(g.due.slice(5))}` : ''}</span></button></li>`;
   $('list').innerHTML = (open.length ? `<li class="group">진행 중 ${open.length}</li>${open.map(row).join('')}` : '')
     + (done.length ? `<li class="group">달성 ${done.length}</li>${done.map(row).join('')}` : '')
     + (!items.length ? `<li class="none">${view.q ? `"${esc(view.q)}"에 맞는 목표가 없어요.` : '목표가 없어요.'}</li>` : '');
@@ -177,6 +179,11 @@ function renderEditor() {
   $('f-link').value = g.link || '';
   $('f-done').checked = isDone(g);
   $('f-date').value = g.achieved_at || '';
+  $('f-start').value = g.start || '';
+  $('f-due').value = g.due || '';
+  renderSpan();
+  if (!miniMonth || miniFor !== g._key) { miniMonth = (g.days[0] || g.start || g.due || today()).slice(0, 7); miniFor = g._key; }
+  renderPlan();
   $('done-text').textContent = isDone(g) ? '달성' : '진행 중';
   renderChips();
   $('m-star').textContent = g.star ? `★ ${starName(g.constellation, g.star)}` : isDone(g) ? '저장하면 다음 빈 별이 배정돼요' : '달성하면 배정돼요';
@@ -216,6 +223,69 @@ function addTag(raw) {
   $('f-tag').value = '';
   if (added) { renderChips(); touch(); }
 }
+function renderSpan() {
+  const g = cur(); if (!g) return;
+  const d = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  let t = '';
+  if (g.start && g.due) t = g.start > g.due ? '시작일이 마감일보다 늦어요' : `${d(g.start, g.due) + 1}일 동안`;
+  if (g.due && !isDone(g)) { const n = d(today(), g.due); t += (t ? ' · ' : '') + (n > 0 ? `D-${n}` : n === 0 ? '오늘 마감' : `마감 ${-n}일 지남`); }
+  $('span-text').textContent = t;
+}
+/* 진행하는 날: 요일 고르기 + 미니 달력 (한 번 누르면 일정, 두 번 완료, 세 번 지우기) */
+let miniMonth = '', miniFor = null;
+const wkSel = new Set();
+const WK = '일월화수목금토';
+const isoOf = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+function renderPlan() {
+  const g = cur(); if (!g) return;
+  $('wk').innerHTML = [...WK].map((w, i) => `<button type="button" data-wk="${i}" aria-pressed="${wkSel.has(i)}">${w}</button>`).join('');
+  const [y, m] = miniMonth.split('-').map(Number);
+  $('mini-title').textContent = `${y}년 ${m}월`;
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let h = [...WK].map(w => `<span class="mini-dow">${w}</span>`).join('');
+  for (let i = 0; i < first; i++) h += '<span></span>';
+  for (let d = 1; d <= n; d++) {
+    const iso = isoOf(y, m, d);
+    const on = g.days.includes(iso), dn = g.days_done.includes(iso);
+    const inRange = g.start && g.due && g.start <= iso && iso <= g.due;
+    const st = dn ? '완료' : on ? '일정' : '없음';
+    h += `<button type="button" data-d="${iso}" class="${on ? 'on' : ''}${dn ? ' dn' : ''}${inRange ? ' rng' : ''}${iso === g.due ? ' due' : ''}${iso === today() ? ' td' : ''}" aria-label="${m}월 ${d}일 ${st}">${d}</button>`;
+  }
+  $('mini-grid').innerHTML = h;
+  $('plan-sum').textContent = g.days.length
+    ? `일정 ${g.days.length}일 · 완료 ${g.days_done.length}일 · ${g.days[0].slice(5)} ~ ${g.days.at(-1).slice(5)}  (날짜를 한 번 누르면 일정, 두 번 완료, 세 번 지우기)`
+    : '요일을 고르고 "채우기"를 누르거나, 달력에서 날짜를 눌러 골라요.';
+}
+$('wk').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (!b) return; const i = +b.dataset.wk; wkSel.has(i) ? wkSel.delete(i) : wkSel.add(i); renderPlan(); });
+$('fill').addEventListener('click', () => {
+  const g = cur();
+  if (!g.start || !g.due) return toast('시작일과 마감일을 먼저 정해 주세요.');
+  if (!wkSel.size) return toast('요일을 하나 이상 골라 주세요.');
+  const out = [];
+  for (let t = Date.parse(g.start); t <= Date.parse(g.due); t += 864e5) { const d = new Date(t); if (wkSel.has(d.getUTCDay())) out.push(d.toISOString().slice(0, 10)); }
+  g.days = [...new Set([...g.days, ...out])].sort();
+  touch(); renderPlan();
+  toast(`${out.length}일을 일정에 넣었어요.`);
+});
+$('clear-days').addEventListener('click', () => {
+  const g = cur(); if (!g.days.length) return;
+  if (!confirm('진행하는 날을 모두 지울까요?')) return;
+  g.days = []; g.days_done = []; touch(); renderPlan();
+});
+$('mini-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const g = cur(), d = b.dataset.d;
+  if (!g.days.includes(d)) g.days = [...g.days, d].sort();
+  else if (!g.days_done.includes(d)) g.days_done = [...g.days_done, d].sort();
+  else { g.days = g.days.filter(x => x !== d); g.days_done = g.days_done.filter(x => x !== d); }
+  touch(); renderPlan();
+});
+const shiftMonth = k => { let [y, m] = miniMonth.split('-').map(Number); m += k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } miniMonth = `${y}-${String(m).padStart(2, '0')}`; renderPlan(); };
+$('mini-prev').addEventListener('click', () => shiftMonth(-1));
+$('mini-next').addEventListener('click', () => shiftMonth(1));
+
+$('f-start').addEventListener('change', e => { cur().start = e.target.value; touch(); renderSpan(); renderPlan(); });
+$('f-due').addEventListener('change', e => { cur().due = e.target.value; touch(); renderSpan(); renderPlan(); });
 $('f-tag').addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ',') && !e.isComposing) { e.preventDefault(); addTag(e.target.value); }
   else if (e.key === 'Backspace' && !e.target.value && cur().tags.length) { cur().tags.pop(); renderChips(); touch(); }
@@ -231,7 +301,7 @@ $('editor').addEventListener('submit', e => e.preventDefault());
 $('back').addEventListener('click', () => document.body.classList.remove('editing'));
 
 $('add').addEventListener('click', () => {
-  const g = withKey({ title: '', note: '', tags: view.tag ? [view.tag] : [], done: false, achieved_at: '', created: today(), link: '', constellation: '', star: '' });
+  const g = withKey({ title: '', note: '', tags: view.tag ? [view.tag] : [], done: false, achieved_at: '', start: '', due: '', days: [], days_done: [], created: today(), link: '', constellation: '', star: '' });
   g._new = true;
   goals.unshift(g);
   view.q = ''; $('q').value = '';
@@ -270,6 +340,7 @@ function clean(g) {
   out.title = (out.title || '').trim();
   out.done = !!(out.done || out.achieved_at);
   out.achieved_at = out.achieved_at || '';
+  if (!out.days?.length) { delete out.days; delete out.days_done; } else if (!out.days_done?.length) out.days_done = [];
   return out;
 }
 $('save').addEventListener('click', async () => {

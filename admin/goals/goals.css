@@ -79,6 +79,9 @@ button{cursor:pointer}
 #f-title{font-size:18px;font-weight:700}
 .field textarea{resize:vertical;line-height:1.6}
 .row{display:grid;grid-template-columns:auto minmax(0,220px);gap:24px;align-items:end}
+.row.dates{grid-template-columns:minmax(0,200px) minmax(0,200px) auto}
+.span{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--navy)}
+.item-date.late{color:var(--danger);font-weight:600}
 .switch{display:flex;align-items:center;gap:10px;min-height:44px}
 .switch input{position:absolute;opacity:0;width:1px;height:1px}
 .switch span{position:relative;width:48px;height:28px;border-radius:999px;background:rgba(45,42,107,.2);transition:background .2s}
@@ -112,6 +115,27 @@ button{cursor:pointer}
   body.editing .list-pane{display:none}
   body.editing .edit-pane{display:block}
   .back{display:inline-flex;align-items:center}
-  .row{grid-template-columns:1fr;gap:12px}
+  .row,.row.dates{grid-template-columns:1fr;gap:12px}
   .meta{grid-template-columns:1fr}
 }
+
+/* 진행하는 날 */
+.plan-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wk{display:inline-flex;padding:3px;border-radius:999px;background:rgba(45,42,107,.1)}
+.wk button{width:34px;height:32px;border:0;border-radius:999px;background:none;color:var(--navy);font-weight:700;font-size:13px}
+.wk button[aria-pressed=true]{background:var(--navy);color:var(--gold)}
+.small-btn{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.8);color:var(--navy);font-size:13px;font-weight:700}
+.small-btn:hover{background:#fff}
+.ghost-dark{background:none}
+.mini{max-width:360px;margin-top:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.mini-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--navy)}
+.mini-head .small-btn{min-height:30px;width:34px;padding:0}
+.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.mini-dow{font-size:11px;font-weight:700;color:var(--mute)}
+.mini-grid button{height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.6);font-size:13px;font-weight:600;color:var(--ink)}
+.mini-grid button:hover{background:#fff}
+.mini-grid button.rng{background:rgba(110,102,201,.12)}
+.mini-grid button.td{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.mini-grid button.due{box-shadow:inset 0 0 0 1.5px #d8b85a}
+.mini-grid button.on{background:var(--navy);color:var(--gold)}
+.mini-grid button.dn{background:#e6c873;color:#1e1a3a;text-decoration:line-through}

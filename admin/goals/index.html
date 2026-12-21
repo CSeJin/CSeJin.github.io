@@ -95,6 +95,31 @@ layout: null
           </div>
         </div>
         <p class="hint">달성일을 적거나 완료를 켜고 저장하면, 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄면 돼요(달성일도 함께 지워져요).</p>
+        <div class="row dates">
+          <div class="field">
+            <label for="f-start">시작일 (선택)</label>
+            <input id="f-start" type="date">
+          </div>
+          <div class="field">
+            <label for="f-due">마감일</label>
+            <input id="f-due" type="date">
+          </div>
+          <p class="span" id="span-text"></p>
+        </div>
+        <div class="field plan">
+          <span class="label">진행하는 날 (선택)</span>
+          <div class="plan-tools">
+            <div class="wk" id="wk" role="group" aria-label="요일 고르기"></div>
+            <button type="button" id="fill" class="small-btn">시작일~마감일에 채우기</button>
+            <button type="button" id="clear-days" class="small-btn ghost-dark">모두 지우기</button>
+          </div>
+          <div class="mini">
+            <div class="mini-head"><button type="button" id="mini-prev" class="small-btn" aria-label="이전 달">‹</button><b id="mini-title"></b><button type="button" id="mini-next" class="small-btn" aria-label="다음 달">›</button></div>
+            <div class="mini-grid" id="mini-grid"></div>
+          </div>
+          <p class="hint" id="plan-sum"></p>
+        </div>
+        <p class="hint">진행하는 날을 고르면 사이트 캘린더에 그 날들마다 보여요(투두처럼). 고르지 않으면 마감일 하루에만 보여요. 시작일은 관리용이에요.</p>
         <div class="field">
           <label for="f-link">링크 (선택)</label>
           <input id="f-link" type="url" placeholder="https://bubeu.tistory.com/…">

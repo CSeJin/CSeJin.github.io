@@ -50,6 +50,10 @@ export function normGoals(list) {
     done: asBool(g.done) || !!normDate(g.achieved_at), // 달성일이 있으면 완료 (assign_stars.py와 같은 규칙)
     achieved_at: normDate(g.achieved_at),
     created: normDate(g.created),
+    start: normDate(g.start),   // 관리자 화면에서만 쓰는 시작일
+    due: normDate(g.due),       // 마감일
+    days: [...new Set((Array.isArray(g.days) ? g.days : []).map(normDate).filter(Boolean))].sort(),      // 진행하는 날 (예: 화·목·금)
+    days_done: [...new Set((Array.isArray(g.days_done) ? g.days_done : []).map(normDate).filter(Boolean))].sort(), // 그중 끝낸 날
     constellation: g.constellation || '',
     star: g.star || '',
     tags: [...new Set((Array.isArray(g.tags) ? g.tags : String(g.tags || '').split(','))
@@ -300,7 +304,7 @@ export function buildShapeSVG(c, { focusStar = null, interactive = false, gradId
 export const goalName = g => (g.title.includes(':') ? g.title.slice(0, g.title.indexOf(':')).trim() : g.title.trim());
 export const goalItem = g => (g.title.includes(':') ? g.title.slice(g.title.indexOf(':') + 1).trim() : g.title.trim());
 
-// 메모의 "12/28~1/3", "1/22 시험", "12/21 ~ 12/27", "1/23~31"에서 기간을 읽는다. 연도는 만든 날 기준으로 추정.
+// (예전 데이터용) 메모의 "12/28~1/3", "1/22 시험"에서 기간을 읽는다. 연도는 만든 날 기준으로 추정.
 export function goalPeriod(g, today = new Date()) {
   const m = String(g.note || '').match(/(\d{1,2})\/(\d{1,2})(?:\s*~\s*(?:(\d{1,2})\/)?(\d{1,2}))?/);
   if (!m) return g.achieved_at ? [g.achieved_at, g.achieved_at] : null;
@@ -319,3 +323,13 @@ export function goalPeriod(g, today = new Date()) {
 const TAG_COLORS = { 자격증: '#6e66c9', 프로젝트: '#e6a04f', 영어: '#3fa7bd', 취업준비: '#d77fb0' };
 const PALETTE = ['#7aa35c', '#c56a6a', '#5c8fd6', '#a875c9', '#c9a04a', '#4fa38a'];
 export const tagColor = t => TAG_COLORS[t] || PALETTE[hash32(t || '-') % PALETTE.length];
+
+// 마감일: due 칸, 없으면 예전 방식으로 메모의 기간 끝 날짜
+export const goalDue = g => g.due || (goalPeriod(g) || [])[1] || '';
+
+// 캘린더에 올릴 날짜: 진행하는 날을 골랐으면 그 날들, 아니면 마감일 하루 (끝낸 목표는 마감일이 없으면 달성일)
+export function goalDates(g) {
+  if (g.days && g.days.length) return g.days.map(d => ({ date: d, kind: 'day', done: g.done || (g.days_done || []).includes(d) }));
+  const due = goalDue(g) || (g.done ? g.achieved_at : '');
+  return due ? [{ date: due, kind: 'due', done: g.done }] : [];
+}
