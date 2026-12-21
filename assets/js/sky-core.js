@@ -47,7 +47,7 @@ export function normGoals(list) {
     ...g,
     id: g.id ? String(g.id) : '',
     title: g.title || '(제목 없음)',
-    done: asBool(g.done),
+    done: asBool(g.done) || !!normDate(g.achieved_at), // 달성일이 있으면 완료 (assign_stars.py와 같은 규칙)
     achieved_at: normDate(g.achieved_at),
     created: normDate(g.created),
     constellation: g.constellation || '',

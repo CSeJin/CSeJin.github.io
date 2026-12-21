@@ -5,6 +5,8 @@
 2. 대기열 순서 × 별자리 점등 순서로 빈 별을 늘어놓는다.
 3. 별이 없는 완료 목표를 (달성일, id) 순으로 정렬해 빈 별을 앞에서부터 준다.
 4. id가 비면 g-YYYY-NNN을, 완료인데 달성일이 비면 오늘(한국 시간)을 채운다.
+5. 달성일이 적혀 있으면 '완료'를 켜지 않았어도 완료로 본다 (달성일이 기준).
+   완료를 취소하려면 관리자 화면에서 달성일을 지우고 완료도 끈다.
 바뀐 것이 있으면 파일을 쓰고, GITHUB_OUTPUT에 changed=true를 남긴다.
 """
 import os
@@ -26,19 +28,19 @@ def assign(catalog, queue, goals, now):
             g["id"] = f"g-{year}-{n:03d}"
             used.add(g["id"])
             log.append(f"id 채움: {g['id']} ({g.get('title')})")
+        if not is_done(g) and norm_date(g.get("achieved_at")):
+            g["done"] = True
+            log.append(f"완료로 표시: {g['id']} (달성일 {norm_date(g.get('achieved_at'))})")
         if is_done(g) and not norm_date(g.get("achieved_at")):
             g["achieved_at"] = now
             log.append(f"달성일 채움: {g['id']} → {now}")
 
-    # 1) 체크 풀린 목표 → 별 반납, 달성일도 비움
+    # 1) 완료가 풀린 목표(완료 꺼짐 + 달성일 없음) → 별 반납
     for g in goals:
         if not is_done(g) and (g.get("star") or g.get("constellation")):
             log.append(f"별 반납: {g['id']} ({g.get('constellation')}/{g.get('star')})")
             g["constellation"] = ""
             g["star"] = ""
-        if not is_done(g) and g.get("achieved_at"):
-            g["achieved_at"] = ""
-            log.append(f"달성일 비움: {g['id']}")
 
     # 2) 빈 별 목록 (손으로 적은 별도 주인으로 인정)
     taken = {(g.get("constellation"), g.get("star")) for g in goals if is_done(g) and g.get("star")}

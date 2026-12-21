@@ -35,8 +35,8 @@ collections:
               - { label: 제목, name: title, widget: string }
               - { label: 메모, name: note, widget: text, required: false }
               - { label: 태그, name: tags, widget: list, required: false, hint: "쉼표로 구분: 건강, 공부, 생활. 메인의 목표 목록에서 태그별로 거를 수 있어요." }
-              - { label: 완료, name: done, widget: boolean, default: false, hint: "켜고 저장하면 다음 빈 별이 이 목표의 별이 돼요. 끄면 별을 반납해요." }
-              - { label: 달성일, name: achieved_at, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "비워 두면 Actions가 저장한 날 날짜로 채워요." }
+              - { label: 완료, name: done, widget: boolean, default: false, hint: "완료를 켜거나 달성일을 적고 저장하면 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄고 달성일도 지워요." }
+              - { label: 달성일, name: achieved_at, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "적으면 완료로 처리돼요. 완료만 켜고 비워 두면 저장한 날 날짜가 들어가요." }
               - { label: 만든 날, name: created, widget: datetime, type: date, format: YYYY-MM-DD, required: false, default: "{{now}}" }
               - { label: 링크 (선택), name: link, widget: string, required: false, hint: "예: 티스토리 회고 글 주소" }
               - { label: id, name: id, widget: string, required: false, hint: "비워 두면 자동으로 g-2026-004 처럼 채워져요. 한 번 정해지면 바꾸지 마세요." }
