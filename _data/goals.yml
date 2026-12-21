@@ -12,7 +12,7 @@ goals:
     id: g-2026-020
     start: '2026-12-22'
     due: '2026-12-27'
-  - title: 'OPIc: 언교원 영어회화'
+  - title: '언교원 영어회화: 수강 및 복습'
     note: ''
     tags:
       - 영어
@@ -43,7 +43,9 @@ goals:
       - '2027-01-22'
       - '2027-01-26'
       - '2027-01-28'
-    days_done: []
+    days_done:
+      - '2026-12-25'
+      - '2027-01-01'
   - title: 'github blog: 별자리 테마로 개편'
     note: ''
     tags:
@@ -261,8 +263,8 @@ goals:
     created: '2026-12-21'
     link: ''
     id: g-2026-016
-    constellation: 'scorpius'
-    star: 'dschubba'
+    constellation: scorpius
+    star: dschubba
     start: '2026-12-21'
     due: '2026-12-27'
   - title: 'github blog: 포트폴리오 프로젝트 글 1개 다듬기'
