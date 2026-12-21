@@ -1,22 +1,33 @@
 goals:
+  - title: 'OPIc: 언교원 영어회화'
+    note: 12/22 ~ 01/28 화목금
+    tags:
+      - 영어
+    done: false
+    achieved_at: ''
+    created: '2026-12-21'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-019
   - title: github blog 별자리 테마로 개편
     note: ''
     tags:
       - 취업준비
     done: true
-    achieved_at: 2026-12-21
-    created: 2026-12-21
+    achieved_at: '2026-12-21'
+    created: '2026-12-21'
     link: ''
     id: g-2026-018
-    constellation: 'scorpius'
-    star: 'acrab'
+    constellation: scorpius
+    star: acrab
   - title: 'PCCP: 파이썬 문법 + 자료구조 정리 끝내기'
     note: 12/28~1/3
     tags:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-001
     constellation: ''
@@ -27,7 +38,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-002
     constellation: ''
@@ -38,7 +49,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-003
     constellation: ''
@@ -49,7 +60,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-004
     constellation: ''
@@ -60,7 +71,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-005
     constellation: ''
@@ -71,7 +82,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-006
     constellation: ''
@@ -82,7 +93,7 @@ goals:
       - 프로젝트
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-007
     constellation: ''
@@ -93,7 +104,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-008
     constellation: ''
@@ -104,7 +115,7 @@ goals:
       - 프로젝트
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-009
     constellation: ''
@@ -115,7 +126,7 @@ goals:
       - 영어
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-010
     constellation: ''
@@ -126,7 +137,7 @@ goals:
       - 영어
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-011
     constellation: ''
@@ -137,7 +148,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-012
     constellation: ''
@@ -148,7 +159,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-013
     constellation: ''
@@ -159,7 +170,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-014
     constellation: ''
@@ -170,7 +181,7 @@ goals:
       - 자격증
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-015
     constellation: ''
@@ -181,7 +192,7 @@ goals:
       - 프로젝트
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-016
     constellation: ''
@@ -189,10 +200,10 @@ goals:
   - title: '포트폴리오: 프로젝트 글 1개 다듬기'
     note: 2/22~2/28
     tags:
-      - 프로젝트
+      - 취업준비
     done: false
     achieved_at: ''
-    created: 2026-12-21
+    created: '2026-12-21'
     link: ''
     id: g-2026-017
     constellation: ''
