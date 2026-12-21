@@ -1,0 +1,120 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>목표 관리</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="{{ '/admin/goals/goals.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✦</span>
+      <div><h1>목표 관리</h1><p id="status" class="status" aria-live="polite">불러오는 중…</p></div>
+    </div>
+    <nav class="top-actions">
+      <a href="{{ '/' | relative_url }}" target="_blank" rel="noopener">사이트 보기 ↗</a>
+      <a href="{{ '/admin/' | relative_url }}">다른 설정 (관리자)</a>
+      <button type="button" id="logout" class="ghost" hidden>로그아웃</button>
+      <button type="button" id="save" class="primary" disabled>저장</button>
+    </nav>
+  </header>
+
+  <!-- 로그인: 관리자 화면(Sveltia)에 이미 로그인했다면 그 토큰을 그대로 씀 -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <h2>GitHub 액세스 토큰으로 로그인</h2>
+      <p>관리자 화면에서 쓰던 토큰(CSeJin.github.io 저장소, Contents: Read and write)을 넣어 주세요. 토큰은 이 브라우저에만 저장돼요.</p>
+      <form id="login-form">
+        <label for="token">액세스 토큰</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+        <button type="submit" class="primary">로그인</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <!-- 왼쪽: 검색과 목록 -->
+    <section class="list-pane" aria-label="목표 목록">
+      <div class="list-tools">
+        <div class="search">
+          <input id="q" type="search" placeholder="목표, 메모, 태그 검색" aria-label="목표 검색">
+        </div>
+        <button type="button" id="add" class="primary small">+ 새 목표</button>
+      </div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="상태로 거르기">
+          <button type="button" data-status="all" aria-pressed="true">전체</button>
+          <button type="button" data-status="open" aria-pressed="false">진행 중</button>
+          <button type="button" data-status="done" aria-pressed="false">달성</button>
+        </div>
+        <div id="tag-filter" class="tag-filter" role="group" aria-label="태그로 거르기"></div>
+      </div>
+      <p id="count" class="count"></p>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <!-- 오른쪽: 고른 목표 편집 (예전 미리보기 자리) -->
+    <section class="edit-pane" id="edit-pane" aria-label="목표 편집">
+      <div id="empty" class="empty">
+        <p class="empty-star" aria-hidden="true">✦</p>
+        <p>목록에서 목표를 고르면 여기서 바로 고칠 수 있어요.</p>
+      </div>
+      <form id="editor" class="editor" hidden>
+        <button type="button" id="back" class="ghost back">← 목록</button>
+        <div class="field">
+          <label for="f-title">제목</label>
+          <input id="f-title" name="title" required placeholder="예: SAA: 모의고사 75% 이상">
+        </div>
+        <div class="field">
+          <span class="label" id="tags-label">태그</span>
+          <div class="tag-input" id="tag-box" aria-labelledby="tags-label">
+            <span id="tag-chips"></span>
+            <input id="f-tag" list="tag-options" placeholder="입력 후 Enter" aria-label="태그 추가">
+            <datalist id="tag-options"></datalist>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-note">메모</label>
+          <textarea id="f-note" name="note" rows="3" placeholder="예: 1/22 시험"></textarea>
+        </div>
+        <div class="row">
+          <div class="field">
+            <span class="label">완료</span>
+            <label class="switch"><input id="f-done" type="checkbox"><span aria-hidden="true"></span><b id="done-text">진행 중</b></label>
+          </div>
+          <div class="field">
+            <label for="f-date">달성일</label>
+            <input id="f-date" type="date">
+          </div>
+        </div>
+        <p class="hint">달성일을 적거나 완료를 켜고 저장하면, 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄면 돼요(달성일도 함께 지워져요).</p>
+        <div class="field">
+          <label for="f-link">링크 (선택)</label>
+          <input id="f-link" type="url" placeholder="https://bubeu.tistory.com/…">
+        </div>
+        <dl class="meta">
+          <div><dt>별</dt><dd id="m-star">-</dd></div>
+          <div><dt>만든 날</dt><dd id="m-created">-</dd></div>
+          <div><dt>id</dt><dd id="m-id">-</dd></div>
+        </dl>
+        <div class="editor-foot">
+          <button type="button" id="delete" class="danger">이 목표 삭제</button>
+          <span id="dirty-note" class="dirty-note"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script id="catalog" type="application/json">{{ site.data.constellations.constellations | jsonify }}</script>
+  <script type="module" src="{{ '/admin/goals/goals.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
