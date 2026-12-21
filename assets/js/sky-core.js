@@ -43,7 +43,7 @@ export function catalogMap(list) {
 export const starOrder = c => (c.order && c.order.length ? c.order : c.stars.map(s => s.id));
 
 export function normGoals(list) {
-  return (list || []).filter(Boolean).map(g => ({
+  return (list || []).filter(Boolean).map(normRepeat).map(g => ({
     ...g,
     id: g.id ? String(g.id) : '',
     title: g.title || '(제목 없음)',
@@ -54,11 +54,37 @@ export function normGoals(list) {
     due: normDate(g.due),       // 마감일
     days: [...new Set((Array.isArray(g.days) ? g.days : []).map(normDate).filter(Boolean))].sort(),      // 진행하는 날 (예: 화·목·금)
     days_done: [...new Set((Array.isArray(g.days_done) ? g.days_done : []).map(normDate).filter(Boolean))].sort(), // 그중 끝낸 날
-    constellation: g.constellation || '',
-    star: g.star || '',
+    constellation: g.repeat ? '' : g.constellation || '',
+    star: g.repeat ? '' : g.star || '',
+    day_stars: g.repeat ? (Array.isArray(g.day_stars) ? g.day_stars : [])
+      .map(x => ({ date: normDate(x && x.date), constellation: (x && x.constellation) || '', star: (x && x.star) || '' }))
+      .filter(x => x.date && x.star && g.days_done.includes(x.date)) : [],
     tags: [...new Set((Array.isArray(g.tags) ? g.tags : String(g.tags || '').split(','))
       .map(t => String(t).trim().replace(/^#/, '')).filter(Boolean))],
   }));
+}
+
+// 반복 목표(진행하는 날이 있음): 모든 날을 체크하면 달성, 달성일 = 마지막으로 체크한 날
+function normRepeat(g) {
+  const list = v => [...new Set((Array.isArray(v) ? v : []).map(normDate).filter(Boolean))].sort();
+  const days = list(g.days), dd = list(g.days_done).filter(d => days.includes(d));
+  if (!days.length) return { ...g, days, days_done: dd, repeat: false };
+  const all = days.every(d => dd.includes(d));
+  return { ...g, days, days_done: dd, repeat: true, done: all, achieved_at: all ? dd.at(-1) : '' };
+}
+
+// 별 한 개 = 달성 하나. 일반 목표는 목표 하나, 반복 목표는 체크한 날 하루.
+export function starUnits(goals) {
+  const out = [];
+  for (const g of goals) {
+    if (!g.repeat) { if (g.done) out.push(g); continue; }
+    for (const d of g.days_done) {
+      const s = g.day_stars.find(x => x.date === d);
+      out.push({ ...g, title: `${g.title} (${+d.slice(5, 7)}/${+d.slice(8)} · ${g.days.indexOf(d) + 1}회차)`, done: true,
+        achieved_at: d, constellation: s ? s.constellation : '', star: s ? s.star : '', goal: g, day: d });
+    }
+  }
+  return out;
 }
 
 /* ---------- 별 배정 (scripts/assign_stars.py와 같은 규칙) ---------- */
@@ -80,7 +106,8 @@ export function assignStars(catalog, queue, goals) {
 }
 
 /* ---------- 점등 상태 계산 (저장된 짝을 읽기만 함) ---------- */
-export function computeSky(catalog, queue, goals) {
+export function computeSky(catalog, queue, allGoals) {
+  const goals = starUnits(allGoals);
   const owner = {};
   for (const g of goals) if (g.done && g.star) owner[`${g.constellation}/${g.star}`] = g;
   let currentFound = false;
@@ -329,7 +356,7 @@ export const goalDue = g => g.due || (goalPeriod(g) || [])[1] || '';
 
 // 캘린더에 올릴 날짜: 진행하는 날을 골랐으면 그 날들, 아니면 마감일 하루 (끝낸 목표는 마감일이 없으면 달성일)
 export function goalDates(g) {
-  if (g.days && g.days.length) return g.days.map(d => ({ date: d, kind: 'day', done: g.done || (g.days_done || []).includes(d) }));
+  if (g.days && g.days.length) return g.days.map(d => ({ date: d, kind: 'day', done: (g.days_done || []).includes(d) }));
   const due = goalDue(g) || (g.done ? g.achieved_at : '');
   return due ? [{ date: due, kind: 'due', done: g.done }] : [];
 }

@@ -217,7 +217,7 @@ function renderCalendar() {
     const allDone = here.length && here.every(e => e.done);
     const cls = ['day', iso === todayISO ? 'today' : '', allDone ? 'done-day' : '', iso === calDay ? 'picked' : '', iso < todayISO ? 'past' : ''].filter(Boolean).join(' ');
     html += `<button type="button" class="${cls}" data-day="${iso}" aria-label="${m}월 ${d}일, 마감 ${here.length}개"><span class="n">${d}</span>`
-      + here.slice(0, 3).map(e => `<span class="ev${e.done ? ' done' : ''}${e.kind === 'day' ? ' rep' : ''}" style="--c:${tagColor(mainTag(e.g))}">${e.done ? (e.kind === 'day' && !e.g.done ? '✓ ' : '★ ') : ''}${esc(goalName(e.g))}</span>`).join('')
+      + here.slice(0, 3).map(e => `<span class="ev${e.done ? ' done' : ''}${e.kind === 'day' ? ' rep' : ''}" style="--c:${tagColor(mainTag(e.g))}">${e.done ? '★ ' : ''}${esc(goalName(e.g))}</span>`).join('')
       + (here.length > 3 ? `<span class="more">+${here.length - 3}</span>` : '') + '</button>';
   }
   const tail = (7 - (first + days) % 7) % 7;
@@ -233,7 +233,7 @@ function renderDay() {
   const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   box.innerHTML = `<p class="cal-day-title">${m}월 ${d}일 (${dow})${calDay === todayISO ? ' · 오늘' : ''}</p>`
     + (here.length ? `<ul>${here.map(e => `<li class="${e.done ? 'done' : ''}"><i style="background:${tagColor(mainTag(e.g))}"></i>`
-      + `<span>${esc(e.g.title)}</span><em>${e.kind === 'day' ? `${e.g.days.indexOf(e.due) + 1}/${e.g.days.length}회${e.done ? ' ✓' : ''}` : e.g.done ? `${md(e.g.achieved_at)} 달성` : dday(e.due)}</em></li>`).join('')}</ul>`
+      + `<span>${esc(e.g.title)}</span><em>${e.kind === 'day' ? `${e.g.days.indexOf(e.due) + 1}/${e.g.days.length}회차${e.done ? ' ★ 달성' : ''}` : e.g.done ? `${md(e.g.achieved_at)} 달성` : dday(e.due)}</em></li>`).join('')}</ul>`
       : `<p class="cal-none">이날 할 목표가 없어요.</p>`);
 }
 document.getElementById('cal-months').addEventListener('click', e => {
@@ -248,7 +248,7 @@ document.getElementById('cal-grid').addEventListener('click', e => {
 });
 const tagSet = new Set(goals.map(mainTag));
 const TAG_ORDER_L = ['자격증', '프로젝트', '영어', '취업준비'];
-document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성한 목표</span>';
+document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성 (별 하나)</span>';
 
 /* ---------- 목표 카드: 태그별 → 이름별 ---------- */
 const filter = { status: 'all', tag: '', q: '' };
@@ -284,7 +284,7 @@ function renderCards() {
         + (link ? `<a class="gc-link" href="${esc(link)}" target="_blank" rel="noopener">▸ 기록 보기</a>` : '')
         + `<ul>${shown.map(g => { const due = goalDue(g); return `<li class="${g.done ? 'done' : ''}"><span class="chk" aria-hidden="true"></span>`
           + `<span class="gi">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(goalItem(g))}</a>` : esc(goalItem(g))}<span class="sr-only">${g.done ? ' (달성)' : ''}</span></span>`
-          + `<em${!g.done && due && due < todayISO ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? `${g.days_done.length}/${g.days.length}회 · ~${md(g.days.at(-1))}` : due ? `~${md(due)}` : ''}</em></li>`; }).join('')}</ul></article>`);
+          + `<em${!g.done && due && due < todayISO ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? `★ ${g.days_done.length}/${g.days.length}회 · ~${md(g.days.at(-1))}` : due ? `~${md(due)}` : ''}</em></li>`; }).join('')}</ul></article>`);
     }
     if (!cards.length) continue;
     const dn = list.filter(g => g.done).length;

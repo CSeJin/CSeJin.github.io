@@ -50,3 +50,21 @@ def star_order(c):
 
 def catalog_map(doc):
     return {c["id"]: c for c in (doc.get("constellations") or []) if c and c.get("id")}
+
+
+def date_list(v):
+    return sorted({norm_date(x) for x in (v or []) if norm_date(x)}) if isinstance(v, list) else []
+
+
+def is_repeat(g):
+    """진행하는 날(days)이 있는 반복 목표인지."""
+    return bool(date_list(g.get("days")))
+
+
+def day_star_list(g):
+    """반복 목표가 회차마다 받은 별: [(날짜, 별자리, 별)]."""
+    out = []
+    for x in g.get("day_stars") or []:
+        if isinstance(x, dict) and norm_date(x.get("date")) and x.get("star"):
+            out.append((norm_date(x.get("date")), x.get("constellation"), x.get("star")))
+    return out

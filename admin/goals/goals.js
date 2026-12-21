@@ -107,9 +107,18 @@ async function reload() {
 }
 function withKey(g) {
   const tags = Array.isArray(g.tags) ? g.tags : String(g.tags || '').split(',');
-  return { ...g, tags: tags.map(t => String(t).trim()).filter(Boolean), achieved_at: normDate(g.achieved_at), start: normDate(g.start), due: normDate(g.due),
+  return derive({ ...g, tags: tags.map(t => String(t).trim()).filter(Boolean), achieved_at: normDate(g.achieved_at), start: normDate(g.start), due: normDate(g.due),
     days: dateList(g.days), days_done: dateList(g.days_done),
-    done: g.done === true || g.done === 'true' || !!normDate(g.achieved_at), _key: g.id ? `id:${g.id}` : `k:${++keySeq}` };
+    done: g.done === true || g.done === 'true' || !!normDate(g.achieved_at), _key: g.id ? `id:${g.id}` : `k:${++keySeq}` });
+}
+// 반복 목표(진행하는 날이 있음)는 날마다 달성: 모든 날을 체크하면 목표 전체가 달성, 달성일 = 마지막으로 체크한 날
+function derive(g) {
+  g.days_done = g.days_done.filter(d => g.days.includes(d));
+  if (g.days.length) {
+    const all = g.days.every(d => g.days_done.includes(d));
+    g.done = all; g.achieved_at = all ? g.days_done.at(-1) : '';
+  }
+  return g;
 }
 
 /* ---------- 목록 ---------- */
@@ -179,6 +188,11 @@ function renderEditor() {
   $('f-link').value = g.link || '';
   $('f-done').checked = isDone(g);
   $('f-date').value = g.achieved_at || '';
+  const rep = g.days.length > 0;
+  $('f-done').disabled = rep; $('f-date').disabled = rep;
+  $('done-hint').textContent = rep
+    ? `진행하는 날이 있는 목표는 하루씩 달성해요. 아래 '회차 체크'에서 그날을 체크하고 저장하면 별이 하나씩 켜지고, ${g.days.length}일을 모두 체크하면 목표 전체가 달성돼요.`
+    : '달성일을 적거나 완료를 켜고 저장하면, 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄면 돼요(달성일도 함께 지워져요).';
   $('f-start').value = g.start || '';
   $('f-due').value = g.due || '';
   renderSpan();
@@ -186,7 +200,11 @@ function renderEditor() {
   renderPlan();
   $('done-text').textContent = isDone(g) ? '달성' : '진행 중';
   renderChips();
-  $('m-star').textContent = g.star ? `★ ${starName(g.constellation, g.star)}` : isDone(g) ? '저장하면 다음 빈 별이 배정돼요' : '달성하면 배정돼요';
+  if (rep) {
+    const got = (Array.isArray(g.day_stars) ? g.day_stars : []).filter(x => x && g.days_done.includes(normDate(x.date)) && x.star).length;
+    const wait = g.days_done.length - got;
+    $('m-star').textContent = `★ ${got}개 켜짐 (회차마다 하나)${wait > 0 ? ` · ${wait}개는 저장하면 배정돼요` : ''}`;
+  } else $('m-star').textContent = g.star ? `★ ${starName(g.constellation, g.star)}` : isDone(g) ? '저장하면 다음 빈 별이 배정돼요' : '달성하면 배정돼요';
   $('m-created').textContent = normDate(g.created) || '-';
   $('m-id').textContent = g.id || '저장할 때 정해져요';
   $('dirty-note').textContent = changed.has(g._key) ? '저장하지 않은 변경이 있어요' : '';
@@ -252,8 +270,14 @@ function renderPlan() {
     h += `<button type="button" data-d="${iso}" class="${on ? 'on' : ''}${dn ? ' dn' : ''}${inRange ? ' rng' : ''}${iso === g.due ? ' due' : ''}${iso === today() ? ' td' : ''}" aria-label="${m}월 ${d}일 ${st}">${d}</button>`;
   }
   $('mini-grid').innerHTML = h;
+  $('checks-box').hidden = !g.days.length;
+  $('checks').innerHTML = g.days.map((d, i) => {
+    const dn = g.days_done.includes(d), w = WK[new Date(d + 'T00:00:00Z').getUTCDay()];
+    return `<li><button type="button" data-chk="${d}" class="${dn ? 'dn' : ''}${d === today() ? ' td' : ''}${d < today() ? ' past' : ''}" aria-pressed="${dn}" title="${i + 1}회차">`
+      + `<i>${dn ? '✓' : ''}</i>${+d.slice(5, 7)}/${+d.slice(8)} ${w}</button></li>`;
+  }).join('');
   $('plan-sum').textContent = g.days.length
-    ? `일정 ${g.days.length}일 · 완료 ${g.days_done.length}일 · ${g.days[0].slice(5)} ~ ${g.days.at(-1).slice(5)}  (날짜를 한 번 누르면 일정, 두 번 완료, 세 번 지우기)`
+    ? `일정 ${g.days.length}일 · 완료 ${g.days_done.length}일 · ${g.days[0].slice(5)} ~ ${g.days.at(-1).slice(5)}  (달력에서 날짜를 누르면 일정에 넣거나 빼요)`
     : '요일을 고르고 "채우기"를 누르거나, 달력에서 날짜를 눌러 골라요.';
 }
 $('wk').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (!b) return; const i = +b.dataset.wk; wkSel.has(i) ? wkSel.delete(i) : wkSel.add(i); renderPlan(); });
@@ -264,21 +288,26 @@ $('fill').addEventListener('click', () => {
   const out = [];
   for (let t = Date.parse(g.start); t <= Date.parse(g.due); t += 864e5) { const d = new Date(t); if (wkSel.has(d.getUTCDay())) out.push(d.toISOString().slice(0, 10)); }
   g.days = [...new Set([...g.days, ...out])].sort();
-  touch(); renderPlan();
+  derive(g); touch(); renderEditor();
   toast(`${out.length}일을 일정에 넣었어요.`);
 });
 $('clear-days').addEventListener('click', () => {
   const g = cur(); if (!g.days.length) return;
   if (!confirm('진행하는 날을 모두 지울까요?')) return;
-  g.days = []; g.days_done = []; touch(); renderPlan();
+  g.days = []; g.days_done = []; g.done = false; g.achieved_at = ''; touch(); renderEditor();
 });
 $('mini-grid').addEventListener('click', e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   const g = cur(), d = b.dataset.d;
-  if (!g.days.includes(d)) g.days = [...g.days, d].sort();
-  else if (!g.days_done.includes(d)) g.days_done = [...g.days_done, d].sort();
+  if (!g.days.includes(d)) g.days = [...g.days, d].sort(); // 달력: 일정 넣기/빼기만. 달성은 '회차 체크'에서
   else { g.days = g.days.filter(x => x !== d); g.days_done = g.days_done.filter(x => x !== d); }
-  touch(); renderPlan();
+  derive(g); touch(); renderEditor();
+});
+$('checks').addEventListener('click', e => {
+  const b = e.target.closest('[data-chk]'); if (!b) return;
+  const g = cur(), d = b.dataset.chk;
+  g.days_done = g.days_done.includes(d) ? g.days_done.filter(x => x !== d) : [...g.days_done, d].sort();
+  derive(g); touch(); renderEditor();
 });
 const shiftMonth = k => { let [y, m] = miniMonth.split('-').map(Number); m += k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } miniMonth = `${y}-${String(m).padStart(2, '0')}`; renderPlan(); };
 $('mini-prev').addEventListener('click', () => shiftMonth(-1));
@@ -340,7 +369,7 @@ function clean(g) {
   out.title = (out.title || '').trim();
   out.done = !!(out.done || out.achieved_at);
   out.achieved_at = out.achieved_at || '';
-  if (!out.days?.length) { delete out.days; delete out.days_done; } else if (!out.days_done?.length) out.days_done = [];
+  if (!out.days?.length) { delete out.days; delete out.days_done; delete out.day_stars; } else if (!out.days_done?.length) out.days_done = [];
   return out;
 }
 $('save').addEventListener('click', async () => {
@@ -359,7 +388,12 @@ $('save').addEventListener('click', async () => {
       } else {
         const i = list.findIndex(x => x.id === g.id);
         const src = clean(g);
-        if (i >= 0) { for (const k of EDITABLE) list[i][k] = src[k]; if (!src.done) { list[i].constellation = ''; list[i].star = ''; } }
+        if (i >= 0) {
+          for (const k of EDITABLE) { if (src[k] === undefined) delete list[i][k]; else list[i][k] = src[k]; }
+          if (!src.done || src.days?.length) { list[i].constellation = ''; list[i].star = ''; } // 반복 목표는 회차별 별만 가짐
+          if (!src.days?.length) delete list[i].day_stars; // 체크를 푼 날의 별은 반납
+          else if (Array.isArray(list[i].day_stars)) list[i].day_stars = list[i].day_stars.filter(x => x && src.days_done.includes(normDate(x.date)));
+        }
         else fresh.push(src); // 그사이 다른 곳에서 지워진 경우 다시 추가
       }
     }

@@ -40,12 +40,21 @@ collections:
               - { label: 시작일 (선택), name: start, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "관리용이에요. 사이트에는 보이지 않아요." }
               - { label: 마감일, name: due, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "사이트 캘린더에는 이 날짜만 표시돼요." }
               - { label: 진행하는 날, name: days, widget: list, required: false, hint: "목표 관리(/admin/goals/)의 달력으로 고르는 게 편해요. YYYY-MM-DD" }
-              - { label: 끝낸 날, name: days_done, widget: list, required: false, hint: "진행하는 날 중 끝낸 날. YYYY-MM-DD" }
+              - { label: 끝낸 날, name: days_done, widget: list, required: false, hint: "진행하는 날 중 끝낸 날. 하루마다 별이 하나씩 켜져요. YYYY-MM-DD" }
               - { label: 만든 날, name: created, widget: datetime, type: date, format: YYYY-MM-DD, required: false, default: "{{now}}" }
               - { label: 링크 (선택), name: link, widget: string, required: false, hint: "예: 티스토리 회고 글 주소" }
               - { label: id, name: id, widget: string, required: false, hint: "비워 두면 자동으로 g-2026-004 처럼 채워져요. 한 번 정해지면 바꾸지 마세요." }
               - { label: 별자리 (자동), name: constellation, widget: string, required: false, hint: "자동으로 채워져요. 비워 두세요." }
               - { label: 별 (자동), name: star, widget: string, required: false, hint: "자동으로 채워져요. 한 번 정해진 별은 바뀌지 않아요." }
+              - label: 회차별 별 (자동)
+                name: day_stars
+                widget: list
+                required: false
+                hint: "진행하는 날이 있는 목표가 하루씩 받은 별이에요. 자동으로 채워져요."
+                fields:
+                  - { label: 날짜, name: date, widget: string }
+                  - { label: 별자리, name: constellation, widget: string }
+                  - { label: 별, name: star, widget: string }
 
   # ---------- 하늘 설정: 별자리 진행 순서 ----------
   - name: sky

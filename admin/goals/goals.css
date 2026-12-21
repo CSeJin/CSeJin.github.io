@@ -139,3 +139,17 @@ button{cursor:pointer}
 .mini-grid button.due{box-shadow:inset 0 0 0 1.5px #d8b85a}
 .mini-grid button.on{background:var(--navy);color:var(--gold)}
 .mini-grid button.dn{background:#e6c873;color:#1e1a3a;text-decoration:line-through}
+
+/* 회차 체크 (반복 목표) */
+.plan-body{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.checks{flex:1 1 220px;min-width:220px;max-width:380px;margin-top:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.checks-title{margin:0 0 8px;font-weight:700;color:var(--navy);font-size:14px}
+.checks-title small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:2px}
+.checks-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;max-height:262px;overflow:auto}
+.checks-list button{width:100%;display:flex;align-items:center;gap:6px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.7);font-size:13px;color:var(--ink);cursor:pointer}
+.checks-list button i{width:16px;height:16px;flex:none;border-radius:5px;border:1.5px solid var(--navy);display:grid;place-items:center;font-style:normal;font-size:11px;line-height:1}
+.checks-list button.dn{background:#fff6d6;border-color:#e3c86a}
+.checks-list button.dn i{background:#d8b85a;border-color:#d8b85a;color:#fff}
+.checks-list button.td{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.checks-list button.past:not(.dn){color:var(--mute)}
+.switch input:disabled+span{opacity:.45}

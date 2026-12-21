@@ -2,7 +2,7 @@
 import re
 import sys
 
-from sky_data import catalog_map, is_done, load, norm_date, star_order
+from sky_data import catalog_map, date_list, day_star_list, is_done, is_repeat, load, norm_date, star_order
 
 ID = re.compile(r"^[a-z0-9-]+$")
 
@@ -83,13 +83,20 @@ def check():
             errors.append(f"목표 {gid}: 태그는 글자 목록이어야 해요 (예: 건강, 공부).")
         if is_done(g) and not norm_date(g.get("achieved_at")):
             errors.append(f"목표 {gid}: 완료인데 달성일이 없어요.")
-        if g.get("star"):
-            cid, sid = g.get("constellation"), g.get("star")
+        if not set(date_list(g.get("days_done"))) <= set(date_list(g.get("days"))):
+            errors.append(f"목표 {gid}: 끝낸 날(days_done)에 진행하는 날(days)이 아닌 날짜가 있어요.")
+        ds = g.get("day_stars")
+        if ds is not None and not (isinstance(ds, list) and all(isinstance(x, dict) and norm_date(x.get("date")) and x.get("star") for x in ds)):
+            errors.append(f"목표 {gid}: day_stars는 date/constellation/star 목록이어야 해요.")
+        owned = [(g.get("constellation"), g.get("star"), "")] if g.get("star") else []
+        if is_repeat(g):
+            owned += [(c, s, f" ({d} 회차)") for d, c, s in day_star_list(g)]
+        for cid, sid, what in owned:
             if cid not in catalog or sid not in star_order(catalog[cid]):
-                errors.append(f"목표 {gid}: 별 {cid}/{sid}가 도감에 없어요.")
+                errors.append(f"목표 {gid}{what}: 별 {cid}/{sid}가 도감에 없어요.")
             if (cid, sid) in seen_star:
-                errors.append(f"목표 {gid}: 별 {cid}/{sid}를 목표 {seen_star[(cid, sid)]}도 가지고 있어요.")
-            seen_star[(cid, sid)] = gid
+                errors.append(f"목표 {gid}{what}: 별 {cid}/{sid}를 {seen_star[(cid, sid)]}도 가지고 있어요.")
+            seen_star[(cid, sid)] = f"목표 {gid}{what}"
     return errors
 
 
