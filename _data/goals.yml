@@ -16,6 +16,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-024
+    day_stars:
+      - date: '2026-12-22'
+        constellation: scorpius
+        star: paikauhale
   - title: '인턴 준비: 이력서, 자소서 업데이트'
     note: ''
     tags:
@@ -89,6 +93,10 @@ goals:
       - '2026-12-23'
     days_done:
       - '2026-12-22'
+    day_stars:
+      - date: '2026-12-22'
+        constellation: scorpius
+        star: antares
   - title: '언교원 영어회화: 수강 및 복습'
     note: ''
     tags:
