@@ -59,6 +59,10 @@ goals:
       - '2027-01-28'
     days_done:
       - '2026-12-22'
+    day_stars:
+      - date: '2026-12-22'
+        constellation: scorpius
+        star: fang
   - title: 'github blog: 별자리 테마로 개편'
     note: ''
     tags:
