@@ -102,6 +102,10 @@ goals:
       - '2026-12-31'
     days_done:
       - '2026-12-22'
+    day_stars:
+      - date: '2026-12-22'
+        constellation: scorpius
+        star: alniyat
   - title: 'SAA: 요점 1회독 끝내기'
     note: ''
     tags:
