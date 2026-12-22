@@ -1,4 +1,30 @@
 goals:
+  - title: 'PDM Ontology: 데모 개선 및 촬영'
+    note: ''
+    tags:
+      - 프로젝트
+    done: false
+    achieved_at: ''
+    start: ''
+    due: ''
+    created: '2026-12-23'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-022
+  - title: 'PDM Ontology: 집계 조회 API 구현 및 테스트'
+    note: ''
+    tags:
+      - 프로젝트
+    done: false
+    achieved_at: ''
+    start: ''
+    due: ''
+    created: '2026-12-23'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-023
   - title: '정처기: 응시 접수'
     note: ''
     tags:
