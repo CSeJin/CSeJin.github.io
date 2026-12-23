@@ -181,6 +181,14 @@ body.sky{--wrap:min(1451px,calc(100% - 48px));--cards-h:40px;--cards-bottom:107p
 .gcard .gi a{color:inherit;text-underline-offset:3px}
 .gcard li em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;padding-top:2px}
 .gcard li em.late{color:#b4232c;font-weight:600}
+/* 메모: 마우스를 올리면 말풍선, 누르면 항목 아래에 펼침 */
+.note-btn{position:relative;display:inline-block;margin-left:6px;padding:0 7px;height:19px;border:1px solid rgba(45,42,107,.28);border-radius:999px;background:rgba(255,255,255,.55);color:var(--navy);font:inherit;font-size:11px;font-weight:700;line-height:17px;vertical-align:1px;text-decoration:none}
+.note-btn:hover,.note-btn[aria-expanded="true"]{background:var(--navy);color:#ffe9a8;border-color:var(--navy)}
+.note-btn::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);z-index:3;width:max-content;max-width:240px;padding:7px 10px;border-radius:9px;background:#2d2a6b;color:#fff;font-size:12px;font-weight:500;line-height:1.45;white-space:pre-wrap;text-align:left;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .12s}
+@media (hover:hover){.note-btn:hover:not([aria-expanded="true"])::after{opacity:1}}
+.gnote{grid-column:2/-1;margin:2px 0 0;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.6);color:#3c3a58;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gcard li.done .gnote{text-decoration:none}
+.cal-day .dnote{display:block;margin-top:1px;font-size:12px;color:var(--mute)}
 .goal-none{color:rgba(255,255,255,.8)}
 
 /* ---------- 별자리 상세 모달: 흰색 60% 유리 ---------- */
