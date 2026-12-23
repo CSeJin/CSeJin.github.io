@@ -8,7 +8,6 @@ goals:
     start: ''
     due: ''
     days:
-      - '2026-12-24'
       - '2026-12-25'
     days_done: []
     created: '2026-12-23'
@@ -60,8 +59,8 @@ goals:
     due: ''
     created: '2026-12-23'
     link: ''
-    constellation: 'scorpius'
-    star: 'xamidimura'
+    constellation: scorpius
+    star: xamidimura
     id: g-2026-022
   - title: 'PDM Ontology: 집계 조회 API 구현 및 테스트'
     note: ''
@@ -73,8 +72,8 @@ goals:
     due: ''
     created: '2026-12-23'
     link: ''
-    constellation: 'scorpius'
-    star: 'sargas'
+    constellation: scorpius
+    star: sargas
     id: g-2026-023
   - title: '정처기: 응시 접수'
     note: ''
@@ -166,7 +165,7 @@ goals:
     star: acrab
     start: ''
     due: ''
-  - title: 'PCCP: 파이썬 문법 + 자료구조 정리 끝내기'
+  - title: 'PCCP: 파이썬 문법 + 자료구조 정리'
     note: ''
     tags:
       - 자격증
@@ -178,7 +177,7 @@ goals:
     constellation: ''
     star: ''
     start: '2026-12-22'
-    due: '2027-12-31'
+    due: '2026-12-27'
     days:
       - '2026-12-22'
       - '2026-12-23'
@@ -186,10 +185,6 @@ goals:
       - '2026-12-25'
       - '2026-12-26'
       - '2026-12-27'
-      - '2026-12-28'
-      - '2026-12-29'
-      - '2026-12-30'
-      - '2026-12-31'
     days_done:
       - '2026-12-22'
     day_stars:
@@ -267,7 +262,7 @@ goals:
     star: ''
     start: '2027-01-23'
     due: '2027-01-31'
-  - title: 'watchingAPI: 판정 로직 첫 버전'
+  - title: 'watchingAPI: 판정 로직 ver.1 구축'
     note: ''
     tags:
       - 프로젝트
@@ -279,7 +274,7 @@ goals:
     constellation: ''
     star: ''
     start: '2027-01-23'
-    due: '2027-01-31'
+    due: '2027-01-23'
   - title: '정처기: 기출 2회분 합격선 이상'
     note: ''
     tags:
@@ -293,7 +288,7 @@ goals:
     star: ''
     start: '2027-02-08'
     due: '2027-02-14'
-  - title: 'watchingAPI: 판정 결과 1주치 확인하고 오탐 정리'
+  - title: 'watchingAPI: 판정 결과 1주치 확인 및 오탐 정리'
     note: ''
     tags:
       - 프로젝트
@@ -304,8 +299,8 @@ goals:
     id: g-2026-009
     constellation: ''
     star: ''
-    start: '2027-02-08'
-    due: '2027-02-14'
+    start: '2027-01-30'
+    due: '2027-01-31'
   - title: 'OPIc: 질문 유형별 답변 스크립트 5개'
     note: ''
     tags:
