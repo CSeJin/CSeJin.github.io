@@ -54,8 +54,8 @@ goals:
     note: ''
     tags:
       - 프로젝트
-    done: false
-    achieved_at: ''
+    done: true
+    achieved_at: '2026-12-23'
     start: ''
     due: ''
     created: '2026-12-23'
@@ -67,8 +67,8 @@ goals:
     note: ''
     tags:
       - 프로젝트
-    done: false
-    achieved_at: ''
+    done: true
+    achieved_at: '2026-12-23'
     start: ''
     due: ''
     created: '2026-12-23'
