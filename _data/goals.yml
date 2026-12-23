@@ -114,6 +114,9 @@ goals:
       - date: '2026-12-22'
         constellation: scorpius
         star: antares
+      - date: '2026-12-23'
+        constellation: scorpius
+        star: larawag
   - title: '언교원 영어회화: 수강 및 복습'
     note: ''
     tags:
