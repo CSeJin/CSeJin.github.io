@@ -33,6 +33,25 @@ constellations:
       - { a: shaula, b: lesath }
     order: [acrab, dschubba, fang, alniyat, antares, paikauhale, larawag, xamidimura, sargas, girtab, shaula, lesath]
 
+  # W자 다섯 별. 감마(γ)별은 IAU 공식 이름이 없어 흔히 쓰는 '나비(Navi)'로 적었어요.
+  # 좌표는 실제 적경·적위로 잡았어요 (동쪽이 왼쪽, 카프가 오른쪽 끝).
+  - id: cassiopeia
+    name: 카시오페이아자리
+    name_en: Cassiopeia
+    span: 0.28
+    stars:
+      - { id: caph, name: 카프, name_en: Caph, x: 0.92, y: 0.56, mag: 2.3 }
+      - { id: schedar, name: 셰다르, name_en: Schedar, x: 0.67, y: 0.72, mag: 2.2 }
+      - { id: navi, name: 나비, name_en: Navi, x: 0.54, y: 0.46, mag: 2.2 }
+      - { id: ruchbah, name: 루크바, name_en: Ruchbah, x: 0.31, y: 0.49, mag: 2.7 }
+      - { id: segin, name: 세긴, name_en: Segin, x: 0.08, y: 0.28, mag: 3.4 }
+    edges:
+      - { a: caph, b: schedar }
+      - { a: schedar, b: navi }
+      - { a: navi, b: ruchbah }
+      - { a: ruchbah, b: segin }
+    order: [caph, schedar, navi, ruchbah, segin]
+
   - id: orion
     name: 오리온자리
     name_en: Orion
