@@ -1,4 +1,21 @@
 goals:
+  - title: 'SAA: 핵심 복습'
+    note: ''
+    tags:
+      - 자격증
+    done: false
+    achieved_at: ''
+    start: '2027-01-21'
+    due: '2027-01-22'
+    days:
+      - '2027-01-21'
+      - '2027-01-22'
+    days_done: []
+    created: '2026-12-24'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-027
   - title: 'Pillmate: 2단계 평가셋 구축'
     note: ''
     tags:
@@ -165,7 +182,7 @@ goals:
     star: acrab
     start: ''
     due: ''
-  - title: 'PCCP: 파이썬 문법 + 자료구조 정리'
+  - title: 'PCCP: 파이썬 기초 복습'
     note: ''
     tags:
       - 자격증
@@ -187,11 +204,12 @@ goals:
       - '2026-12-27'
     days_done:
       - '2026-12-22'
+      - '2026-12-23'
     day_stars:
       - date: '2026-12-22'
         constellation: scorpius
         star: alniyat
-  - title: 'SAA: 요점 1회독 끝내기'
+  - title: 'SAA: 요점 1회독'
     note: ''
     tags:
       - 자격증
@@ -204,7 +222,7 @@ goals:
     star: ''
     start: '2026-12-28'
     due: '2027-01-03'
-  - title: 'SAA: 모의고사 75% 이상'
+  - title: 'SAA: 모의고사 공부'
     note: ''
     tags:
       - 자격증
@@ -215,10 +233,10 @@ goals:
     id: g-2026-003
     constellation: ''
     star: ''
-    start: '2027-01-11'
-    due: '2027-01-17'
+    start: '2027-01-14'
+    due: '2027-01-20'
   - title: 'SAA: 응시'
-    note: 시험
+    note: SRTC 402호
     tags:
       - 자격증
     done: false
@@ -228,8 +246,11 @@ goals:
     id: g-2026-004
     constellation: ''
     star: ''
-    start: ''
-    due: '2027-01-22'
+    start: '2027-01-23'
+    due: '2027-01-23'
+    days:
+      - '2027-01-23'
+    days_done: []
   - title: 'PCCP: lv3 스터디'
     note: ''
     tags:
@@ -275,7 +296,7 @@ goals:
     star: ''
     start: '2027-01-23'
     due: '2027-01-23'
-  - title: '정처기: 기출 2회분 합격선 이상'
+  - title: '정처기: 필기 공부'
     note: ''
     tags:
       - 자격증
@@ -288,6 +309,15 @@ goals:
     star: ''
     start: '2027-02-08'
     due: '2027-02-14'
+    days:
+      - '2027-02-08'
+      - '2027-02-09'
+      - '2027-02-10'
+      - '2027-02-11'
+      - '2027-02-12'
+      - '2027-02-13'
+      - '2027-02-14'
+    days_done: []
   - title: 'watchingAPI: 판정 결과 1주치 확인 및 오탐 정리'
     note: ''
     tags:
@@ -353,6 +383,9 @@ goals:
     star: ''
     start: ''
     due: '2027-02-21'
+    days:
+      - '2027-02-21'
+    days_done: []
   - title: 'CKA: 모의 시험 합격선 이상'
     note: ''
     tags:
