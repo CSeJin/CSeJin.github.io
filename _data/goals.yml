@@ -1,7 +1,8 @@
 goals:
   - title: 'Pillmate: 2단계 평가셋 구축'
     note: ''
-    tags: []
+    tags:
+      - 프로젝트
     done: false
     achieved_at: ''
     start: ''
@@ -11,7 +12,7 @@ goals:
       - '2026-12-25'
     days_done: []
     created: '2026-12-23'
-    link: ''
+    link: https://github.com/CSeJin/Pillmate
     constellation: ''
     star: ''
     id: g-2026-026
