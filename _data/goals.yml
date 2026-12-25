@@ -217,6 +217,9 @@ goals:
       - date: '2026-12-23'
         constellation: scorpius
         star: girtab
+      - date: '2026-12-24'
+        constellation: scorpius
+        star: lesath
   - title: 'SAA: 요점 1회독'
     note: ''
     tags:
