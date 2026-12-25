@@ -21,6 +21,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-029
+    day_stars:
+      - date: '2026-12-26'
+        constellation: cassiopeia
+        star: segin
   - title: 'Pillmate: 1단계 후속'
     note: ㅇㄴ 너무 많아요~~ 밤새부라쓰요💀
     tags:
@@ -364,6 +368,10 @@ goals:
       - '2026-12-27'
     days_done:
       - '2026-12-26'
+    day_stars:
+      - date: '2026-12-26'
+        constellation: cassiopeia
+        star: ruchbah
   - title: '정처기: 필기 공부'
     note: ''
     tags:
