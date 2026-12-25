@@ -16,6 +16,10 @@ goals:
       - '2026-12-25'
     days_done:
       - '2026-12-25'
+    day_stars:
+      - date: '2026-12-25'
+        constellation: cassiopeia
+        star: navi
   - title: 'SAA: 핵심 복습'
     note: ''
     tags:
