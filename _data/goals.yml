@@ -1,10 +1,10 @@
 goals:
   - title: 'Pillmate: 1단계 후속'
-    note: ''
+    note: ㅇㄴ 너무 많아요~~ 밤새부라쓰요💀
     tags:
       - 프로젝트
-    done: false
-    achieved_at: ''
+    done: true
+    achieved_at: '2026-12-25'
     start: ''
     due: ''
     created: '2026-12-25'
@@ -12,6 +12,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-028
+    days:
+      - '2026-12-25'
+    days_done:
+      - '2026-12-25'
   - title: 'SAA: 핵심 복습'
     note: ''
     tags:
