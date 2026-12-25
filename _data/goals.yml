@@ -14,7 +14,8 @@ goals:
       - '2026-12-29'
       - '2026-12-30'
       - '2026-12-31'
-    days_done: []
+    days_done:
+      - '2026-12-26'
     created: '2026-12-26'
     link: ''
     constellation: ''
@@ -356,8 +357,13 @@ goals:
     id: g-2026-007
     constellation: ''
     star: ''
-    start: '2027-01-23'
-    due: '2027-01-23'
+    start: '2026-12-26'
+    due: '2026-12-27'
+    days:
+      - '2026-12-26'
+      - '2026-12-27'
+    days_done:
+      - '2026-12-26'
   - title: '정처기: 필기 공부'
     note: ''
     tags:
