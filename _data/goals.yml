@@ -46,6 +46,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-026
+    day_stars:
+      - date: '2026-12-25'
+        constellation: cassiopeia
+        star: schedar
   - title: 'watchingAPI: 데이터 수집 중간점검'
     note: ''
     tags:
