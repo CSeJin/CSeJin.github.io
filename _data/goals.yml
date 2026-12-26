@@ -277,6 +277,9 @@ goals:
       - date: '2026-12-25'
         constellation: cassiopeia
         star: caph
+      - date: '2026-12-26'
+        constellation: orion
+        star: betelgeuse
   - title: 'SAA: 요점 1회독'
     note: ''
     tags:
