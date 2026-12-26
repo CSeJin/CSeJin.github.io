@@ -26,6 +26,9 @@ goals:
       - date: '2026-12-26'
         constellation: cassiopeia
         star: segin
+      - date: '2026-12-27'
+        constellation: orion
+        star: meissa
   - title: 'Pillmate: 1단계 후속'
     note: ㅇㄴ 너무 많아요~~ 밤새부라쓰요💀
     tags:
