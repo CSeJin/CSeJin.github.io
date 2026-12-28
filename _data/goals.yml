@@ -9,8 +9,8 @@ goals:
     due: ''
     created: '2026-12-28'
     link: ''
-    constellation: 'orion'
-    star: 'alnitak'
+    constellation: orion
+    star: alnitak
     id: g-2026-031
   - title: 'Pillmate: 4단계 - 병용주의 범위 확장'
     note: ''
@@ -310,6 +310,7 @@ goals:
       - '2026-12-24'
       - '2026-12-25'
       - '2026-12-26'
+      - '2026-12-28'
     day_stars:
       - date: '2026-12-22'
         constellation: scorpius
