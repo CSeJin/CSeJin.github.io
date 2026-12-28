@@ -9,8 +9,8 @@ goals:
     due: ''
     created: '2026-12-28'
     link: ''
-    constellation: ''
-    star: ''
+    constellation: 'orion'
+    star: 'alnitak'
     id: g-2026-031
   - title: 'Pillmate: 4단계 - 병용주의 범위 확장'
     note: ''
@@ -32,6 +32,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-030
+    day_stars:
+      - date: '2026-12-28'
+        constellation: orion
+        star: alnilam
   - title: 'Pillmate: 3단계 진행'
     note: ''
     tags:
