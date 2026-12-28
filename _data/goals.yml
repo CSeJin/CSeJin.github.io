@@ -1,19 +1,34 @@
 goals:
-  - title: 'Pillmate: 3단계 진행'
+  - title: 'Pillmate: 4단계 - 병용주의 범위 확장'
     note: ''
     tags:
       - 프로젝트
     done: false
     achieved_at: ''
-    start: '2026-12-26'
+    start: '2026-12-29'
     due: '2026-12-31'
+    days:
+      - '2026-12-29'
+      - '2026-12-30'
+      - '2026-12-31'
+    days_done: []
+    created: '2026-12-28'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-030
+  - title: 'Pillmate: 3단계 진행'
+    note: ''
+    tags:
+      - 프로젝트
+    done: true
+    achieved_at: '2026-12-28'
+    start: '2026-12-26'
+    due: '2026-12-28'
     days:
       - '2026-12-26'
       - '2026-12-27'
       - '2026-12-28'
-      - '2026-12-29'
-      - '2026-12-30'
-      - '2026-12-31'
     days_done:
       - '2026-12-26'
       - '2026-12-27'
