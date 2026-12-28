@@ -46,6 +46,15 @@ collections:
               - { label: id, name: id, widget: string, required: false, hint: "비워 두면 자동으로 g-2026-004 처럼 채워져요. 한 번 정해지면 바꾸지 마세요." }
               - { label: 별자리 (자동), name: constellation, widget: string, required: false, hint: "자동으로 채워져요. 비워 두세요." }
               - { label: 별 (자동), name: star, widget: string, required: false, hint: "자동으로 채워져요. 한 번 정해진 별은 바뀌지 않아요." }
+              - label: 회차 상태·메모
+                name: day_info
+                widget: list
+                required: false
+                hint: "진행하는 날마다 상태와 메모. 상태는 missed(못함, 횟수에 남고 별 없음) 또는 canceled(취소, 횟수에서 빠짐). 목표 관리 화면에서 고치는 게 편해요."
+                fields:
+                  - { label: 날짜, name: date, widget: string, hint: "YYYY-MM-DD" }
+                  - { label: 상태, name: status, widget: select, required: false, options: [{ label: 못함, value: missed }, { label: 취소, value: canceled }] }
+                  - { label: 메모, name: note, widget: string, required: false }
               - label: 회차별 별 (자동)
                 name: day_stars
                 widget: list

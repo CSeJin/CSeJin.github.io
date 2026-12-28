@@ -121,8 +121,19 @@ layout: null
               <div class="mini-grid" id="mini-grid"></div>
             </div>
             <div class="checks" id="checks-box" hidden>
-              <p class="checks-title">회차 체크 <small>체크한 날마다 별이 하나씩 켜져요</small></p>
+              <p class="checks-title">회차 체크 <small>네모를 누르면 바로 완료, 날짜를 누르면 상태·메모를 적어요</small></p>
               <ul class="checks-list" id="checks"></ul>
+              <div class="day-edit" id="day-edit" hidden>
+                <p class="day-edit-title" id="day-edit-title"></p>
+                <div class="day-st" id="day-st" role="group" aria-label="이날 상태">
+                  <button type="button" data-st="">예정</button>
+                  <button type="button" data-st="done">완료 ★</button>
+                  <button type="button" data-st="missed">못함</button>
+                  <button type="button" data-st="canceled">취소</button>
+                </div>
+                <textarea id="day-note" rows="2" placeholder="이날 메모 (예: 휴강, 3과 발표)"></textarea>
+                <p class="hint" id="day-hint"></p>
+              </div>
             </div>
           </div>
           <p class="hint" id="plan-sum"></p>

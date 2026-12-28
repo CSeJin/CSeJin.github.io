@@ -8,6 +8,8 @@
 5. 달성일이 적혀 있으면 '완료'를 켜지 않았어도 완료로 본다 (달성일이 기준).
    완료를 취소하려면 관리자 화면에서 달성일을 지우고 완료도 끈다.
 6. 진행하는 날(days)이 있는 반복 목표는 체크한 날(days_done)마다 별을 하나씩 받는다 (day_stars).
+   회차 상태(day_info)가 '못함'이나 '취소'인 날은 체크가 있어도 별을 주지 않는다.
+   취소한 날은 횟수에서 빠지고, 남은 날을 모두 체크하면 달성이다.
    체크를 푼 날의 별은 반납한다. 모든 날을 체크하면 목표 전체가 달성(달성일 = 마지막 날)이 되고,
    목표 자체에는 따로 별을 주지 않는다.
 바뀐 것이 있으면 파일을 쓰고, GITHUB_OUTPUT에 changed=true를 남긴다.
@@ -18,7 +20,7 @@ import sys
 from ruamel.yaml.comments import CommentedMap
 from ruamel.yaml.scalarstring import SingleQuotedScalarString as Q
 
-from sky_data import (catalog_map, date_list, day_star_list, dump, is_done, is_repeat, load,
+from sky_data import (active_days, catalog_map, date_list, done_days, day_star_list, dump, is_done, is_repeat, load,
                       norm_date, star_order, today)
 
 
@@ -36,8 +38,8 @@ def assign(catalog, queue, goals, now):
             used.add(g["id"])
             log.append(f"id 채움: {g['id']} ({g.get('title')})")
         if is_repeat(g):
-            days, dd = date_list(g.get("days")), date_list(g.get("days_done"))
-            all_done = set(days) <= set(dd)
+            days, dd = active_days(g), done_days(g)
+            all_done = bool(days) and set(days) <= set(dd)
             want = (all_done, max(dd) if all_done else "")
             if (is_done(g), norm_date(g.get("achieved_at"))) != want:
                 g["done"], g["achieved_at"] = want[0], Q(want[1]) if want[1] else ""
@@ -64,7 +66,7 @@ def assign(catalog, queue, goals, now):
         if g.get("star") or g.get("constellation"):
             log.append(f"별 반납(반복 목표는 회차별로 받음): {g['id']} ({g.get('constellation')}/{g.get('star')})")
             g["constellation"], g["star"] = "", ""
-        dd = set(date_list(g.get("days_done")))
+        dd = set(done_days(g))
         keep = [x for x in (g.get("day_stars") or []) if isinstance(x, dict) and norm_date(x.get("date")) in dd and x.get("star")]
         for x in g.get("day_stars") or []:
             if x not in keep:
@@ -89,7 +91,7 @@ def assign(catalog, queue, goals, now):
     for g in goals:
         if is_repeat(g):
             have = {d for d, _, _ in day_star_list(g)}
-            pending += [(d, str(g["id"]), g, d) for d in date_list(g.get("days_done")) if d not in have]
+            pending += [(d, str(g["id"]), g, d) for d in done_days(g) if d not in have]
     pending.sort(key=lambda t: (t[0], t[1]))
     for (_, _, g, day), (cid, sid) in zip(pending, free):
         if day is None:

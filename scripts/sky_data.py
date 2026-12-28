@@ -68,3 +68,27 @@ def day_star_list(g):
         if isinstance(x, dict) and norm_date(x.get("date")) and x.get("star"):
             out.append((norm_date(x.get("date")), x.get("constellation"), x.get("star")))
     return out
+
+
+DAY_STATUS = {"missed": "못함", "canceled": "취소"}
+
+
+def day_status(g):
+    """반복 목표의 회차 상태: {날짜: 'missed' | 'canceled'}. 메모만 있는 날은 넣지 않는다."""
+    out = {}
+    for x in g.get("day_info") or []:
+        if isinstance(x, dict) and norm_date(x.get("date")) and x.get("status") in DAY_STATUS:
+            out.setdefault(norm_date(x.get("date")), x.get("status"))
+    return out
+
+
+def done_days(g):
+    """실제로 끝낸 날: days_done 중 진행하는 날이고, 못함·취소가 아닌 날."""
+    days, st = set(date_list(g.get("days"))), day_status(g)
+    return [d for d in date_list(g.get("days_done")) if d in days and d not in st]
+
+
+def active_days(g):
+    """횟수에 들어가는 날: 취소하지 않은 진행하는 날."""
+    st = day_status(g)
+    return [d for d in date_list(g.get("days")) if st.get(d) != "canceled"]

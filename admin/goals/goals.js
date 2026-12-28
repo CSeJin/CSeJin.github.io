@@ -6,7 +6,8 @@ const BRANCH = 'master';
 const PATH = '_data/goals.yml';
 const API = `https://api.github.com/repos/${REPO}`;
 const TOKEN_KEY = 'goals-admin.token';
-const EDITABLE = ['title', 'note', 'tags', 'done', 'achieved_at', 'link', 'start', 'due', 'days', 'days_done'];
+const EDITABLE = ['title', 'note', 'tags', 'done', 'achieved_at', 'link', 'start', 'due', 'days', 'days_done', 'day_info'];
+const DAY_STATUS = { missed: '못함', canceled: '취소' };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -108,14 +109,34 @@ async function reload() {
 function withKey(g) {
   const tags = Array.isArray(g.tags) ? g.tags : String(g.tags || '').split(',');
   return derive({ ...g, tags: tags.map(t => String(t).trim()).filter(Boolean), achieved_at: normDate(g.achieved_at), start: normDate(g.start), due: normDate(g.due),
-    days: dateList(g.days), days_done: dateList(g.days_done),
+    days: dateList(g.days), days_done: dateList(g.days_done), day_info: infoList(g.day_info),
     done: g.done === true || g.done === 'true' || !!normDate(g.achieved_at), _key: g.id ? `id:${g.id}` : `k:${++keySeq}` });
 }
-// 반복 목표(진행하는 날이 있음)는 날마다 달성: 모든 날을 체크하면 목표 전체가 달성, 달성일 = 마지막으로 체크한 날
+// 회차별 상태·메모: [{date, status: '' | 'missed' | 'canceled', note}]
+function infoList(v) {
+  const out = [];
+  for (const x of Array.isArray(v) ? v : []) {
+    const date = normDate(x && x.date);
+    if (!date || out.some(y => y.date === date)) continue;
+    out.push({ date, status: DAY_STATUS[x.status] ? x.status : '', note: String((x && x.note) || '') });
+  }
+  return out.sort((a, b) => a.date < b.date ? -1 : 1);
+}
+const dayInfo = (g, d) => g.day_info.find(x => x.date === d) || { date: d, status: '', note: '' };
+function setInfo(g, d, patch) {
+  const x = { ...dayInfo(g, d), ...patch };
+  g.day_info = g.day_info.filter(y => y.date !== d);
+  if (x.status || x.note.trim()) g.day_info = [...g.day_info, x].sort((a, b) => a.date < b.date ? -1 : 1);
+}
+const activeDays = g => g.days.filter(d => dayInfo(g, d).status !== 'canceled');
+// 반복 목표(진행하는 날이 있음)는 날마다 달성: 취소하지 않은 날을 모두 체크하면 목표 전체가 달성, 달성일 = 마지막으로 체크한 날
+// 못함·취소한 날은 완료가 될 수 없음
 function derive(g) {
-  g.days_done = g.days_done.filter(d => g.days.includes(d));
+  g.day_info = g.day_info.filter(x => g.days.includes(x.date));
+  g.days_done = g.days_done.filter(d => g.days.includes(d) && !dayInfo(g, d).status);
   if (g.days.length) {
-    const all = g.days.every(d => g.days_done.includes(d));
+    const act = activeDays(g);
+    const all = act.length > 0 && act.every(d => g.days_done.includes(d));
     g.done = all; g.achieved_at = all ? g.days_done.at(-1) : '';
   }
   return g;
@@ -196,7 +217,7 @@ function renderEditor() {
   $('f-start').value = g.start || '';
   $('f-due').value = g.due || '';
   renderSpan();
-  if (!miniMonth || miniFor !== g._key) { miniMonth = (g.days[0] || g.start || g.due || today()).slice(0, 7); miniFor = g._key; }
+  if (!miniMonth || miniFor !== g._key) { miniMonth = (g.days[0] || g.start || g.due || today()).slice(0, 7); miniFor = g._key; selDay = ''; }
   renderPlan();
   $('done-text').textContent = isDone(g) ? '달성' : '진행 중';
   renderChips();
@@ -250,7 +271,7 @@ function renderSpan() {
   $('span-text').textContent = t;
 }
 /* 진행하는 날: 요일 고르기 + 미니 달력 (한 번 누르면 일정, 두 번 완료, 세 번 지우기) */
-let miniMonth = '', miniFor = null;
+let miniMonth = '', miniFor = null, selDay = '';
 const wkSel = new Set();
 const WK = '일월화수목금토';
 const isoOf = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -264,20 +285,24 @@ function renderPlan() {
   for (let i = 0; i < first; i++) h += '<span></span>';
   for (let d = 1; d <= n; d++) {
     const iso = isoOf(y, m, d);
-    const on = g.days.includes(iso), dn = g.days_done.includes(iso);
+    const on = g.days.includes(iso), dn = g.days_done.includes(iso), ds = on ? dayInfo(g, iso).status : '';
     const inRange = g.start && g.due && g.start <= iso && iso <= g.due;
-    const st = dn ? '완료' : on ? '일정' : '없음';
-    h += `<button type="button" data-d="${iso}" class="${on ? 'on' : ''}${dn ? ' dn' : ''}${inRange ? ' rng' : ''}${iso === g.due ? ' due' : ''}${iso === today() ? ' td' : ''}" aria-label="${m}월 ${d}일 ${st}">${d}</button>`;
+    const st = dn ? '완료' : ds ? DAY_STATUS[ds] : on ? '일정' : '없음';
+    h += `<button type="button" data-d="${iso}" class="${on ? 'on' : ''}${dn ? ' dn' : ''}${ds === 'missed' ? ' ms' : ds === 'canceled' ? ' cx' : ''}${inRange ? ' rng' : ''}${iso === g.due ? ' due' : ''}${iso === today() ? ' td' : ''}" aria-label="${m}월 ${d}일 ${st}">${d}</button>`;
   }
   $('mini-grid').innerHTML = h;
   $('checks-box').hidden = !g.days.length;
-  $('checks').innerHTML = g.days.map((d, i) => {
-    const dn = g.days_done.includes(d), w = WK[new Date(d + 'T00:00:00Z').getUTCDay()];
-    return `<li><button type="button" data-chk="${d}" class="${dn ? 'dn' : ''}${d === today() ? ' td' : ''}${d < today() ? ' past' : ''}" aria-pressed="${dn}" title="${i + 1}회차">`
-      + `<i>${dn ? '✓' : ''}</i>${+d.slice(5, 7)}/${+d.slice(8)} ${w}</button></li>`;
+  const act = activeDays(g);
+  if (selDay && !g.days.includes(selDay)) selDay = '';
+  $('checks').innerHTML = g.days.map(d => {
+    const dn = g.days_done.includes(d), w = WK[new Date(d + 'T00:00:00Z').getUTCDay()], inf = dayInfo(g, d);
+    const n = act.indexOf(d) + 1, st = dn ? '완료' : inf.status ? DAY_STATUS[inf.status] : '예정';
+    return `<li><button type="button" data-chk="${d}" class="${dn ? 'dn' : ''}${inf.status === 'missed' ? ' ms' : inf.status === 'canceled' ? ' cx' : ''}${d === selDay ? ' sel' : ''}${d === today() ? ' td' : ''}${d < today() ? ' past' : ''}" aria-pressed="${dn}" title="${n ? n + '회차' : '취소한 날'} · ${st}${inf.note ? ' · ' + esc(inf.note) : ''}">`
+      + `<i data-tick>${dn ? '✓' : inf.status === 'missed' ? '✕' : inf.status === 'canceled' ? '–' : ''}</i>${+d.slice(5, 7)}/${+d.slice(8)} ${w}${inf.note ? '<b aria-label="메모 있음">✎</b>' : ''}</button></li>`;
   }).join('');
+  renderDayEdit(g);
   $('plan-sum').textContent = g.days.length
-    ? `일정 ${g.days.length}일 · 완료 ${g.days_done.length}일 · ${g.days[0].slice(5)} ~ ${g.days.at(-1).slice(5)}  (달력에서 날짜를 누르면 일정에 넣거나 빼요)`
+    ? `일정 ${activeDays(g).length}일 · 완료 ${g.days_done.length}일${g.day_info.filter(x => x.status === 'missed').length ? ` · 못함 ${g.day_info.filter(x => x.status === 'missed').length}일` : ''}${g.days.length - activeDays(g).length ? ` · 취소 ${g.days.length - activeDays(g).length}일` : ''} · ${g.days[0].slice(5)} ~ ${g.days.at(-1).slice(5)}  (달력에서 날짜를 누르면 일정에 넣거나 빼요)`
     : '요일을 고르고 "채우기"를 누르거나, 달력에서 날짜를 눌러 골라요.';
 }
 $('wk').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (!b) return; const i = +b.dataset.wk; wkSel.has(i) ? wkSel.delete(i) : wkSel.add(i); renderPlan(); });
@@ -303,12 +328,40 @@ $('mini-grid').addEventListener('click', e => {
   else { g.days = g.days.filter(x => x !== d); g.days_done = g.days_done.filter(x => x !== d); }
   derive(g); touch(); renderEditor();
 });
+function renderDayEdit(g) {
+  const box = $('day-edit');
+  box.hidden = !selDay;
+  if (!selDay) return;
+  const inf = dayInfo(g, selDay), dn = g.days_done.includes(selDay), n = activeDays(g).indexOf(selDay) + 1;
+  const [, m, d] = selDay.split('-').map(Number);
+  $('day-edit-title').textContent = `${m}/${d} (${WK[new Date(selDay + 'T00:00:00Z').getUTCDay()]}) · ${n ? n + '회차' : '취소한 날'}`;
+  const st = dn ? 'done' : inf.status;
+  $('day-st').querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === st));
+  if (document.activeElement !== $('day-note')) $('day-note').value = inf.note;
+  $('day-hint').textContent = { done: '이날 별이 하나 켜져요.', missed: '못한 날: 횟수에는 남고 별은 켜지지 않아요. 사이트 달력에 ✕로 보여요.',
+    canceled: '취소한 날: 전체 횟수에서 빠져요. 사이트 달력에 줄 그은 칸으로 보여요.', '': '아직 하지 않은 날이에요.' }[st];
+}
 $('checks').addEventListener('click', e => {
   const b = e.target.closest('[data-chk]'); if (!b) return;
   const g = cur(), d = b.dataset.chk;
-  g.days_done = g.days_done.includes(d) ? g.days_done.filter(x => x !== d) : [...g.days_done, d].sort();
+  if (e.target.closest('[data-tick]')) { // 네모: 완료 바로 켜고 끄기
+    if (g.days_done.includes(d)) g.days_done = g.days_done.filter(x => x !== d);
+    else { setInfo(g, d, { status: '' }); g.days_done = [...g.days_done, d].sort(); }
+    derive(g); touch();
+  }
+  selDay = selDay === d && !e.target.closest('[data-tick]') ? '' : d;
+  renderEditor();
+});
+$('day-st').addEventListener('click', e => {
+  const b = e.target.closest('[data-st]'); if (!b || !selDay) return;
+  const g = cur(), st = b.dataset.st;
+  g.days_done = g.days_done.filter(x => x !== selDay);
+  setInfo(g, selDay, { status: st === 'done' ? '' : st });
+  if (st === 'done') g.days_done = [...g.days_done, selDay].sort();
   derive(g); touch(); renderEditor();
 });
+$('day-note').addEventListener('input', e => { const g = cur(); if (!selDay) return; setInfo(g, selDay, { note: e.target.value }); touch(); });
+$('day-note').addEventListener('change', () => renderPlan());
 const shiftMonth = k => { let [y, m] = miniMonth.split('-').map(Number); m += k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } miniMonth = `${y}-${String(m).padStart(2, '0')}`; renderPlan(); };
 $('mini-prev').addEventListener('click', () => shiftMonth(-1));
 $('mini-next').addEventListener('click', () => shiftMonth(1));
@@ -369,7 +422,13 @@ function clean(g) {
   out.title = (out.title || '').trim();
   out.done = !!(out.done || out.achieved_at);
   out.achieved_at = out.achieved_at || '';
-  if (!out.days?.length) { delete out.days; delete out.days_done; delete out.day_stars; } else if (!out.days_done?.length) out.days_done = [];
+  if (!out.days?.length) { delete out.days; delete out.days_done; delete out.day_stars; delete out.day_info; }
+  else {
+    if (!out.days_done?.length) out.days_done = [];
+    out.day_info = (out.day_info || []).map(x => ({ date: x.date, ...(x.status ? { status: x.status } : {}), ...(x.note.trim() ? { note: x.note.trim() } : {}) }))
+      .filter(x => x.status || x.note);
+    if (!out.day_info.length) delete out.day_info;
+  }
   return out;
 }
 $('save').addEventListener('click', async () => {

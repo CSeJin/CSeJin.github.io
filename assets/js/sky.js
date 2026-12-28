@@ -1,5 +1,5 @@
 // 메인 페이지: 밤하늘 그리기, 별 말풍선, 별자리 팝오버·상세 모달, 진행 상황과 목표 목록
-import { catalogMap, normGoals, computeSky, buildSkySVG, buildMoonSVG, buildShapeSVG, goalName, goalItem, goalDue, goalDates, tagColor } from 'sky-core';
+import { catalogMap, normGoals, computeSky, buildSkySVG, buildMoonSVG, buildShapeSVG, goalName, goalItem, goalDue, goalDates, tagColor, repeatStats, DAY_STATUS } from 'sky-core';
 
 const raw = JSON.parse(document.getElementById('sky-data').textContent);
 const catalog = catalogMap(raw.constellations);
@@ -191,7 +191,9 @@ function renderProgress() {
 const todayISO = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const mainTag = g => g.tags[0] || '기타';
 // 진행하는 날을 고른 목표는 그 날들에, 나머지는 마감일 하루에 표시
-const events = goals.flatMap(g => goalDates(g).map(d => ({ g, due: d.date, kind: d.kind, done: d.done })));
+const events = goals.flatMap(g => goalDates(g).map(d => ({ g, due: d.date, kind: d.kind, done: d.done, status: d.status || '', note: d.note || '' })));
+const evNote = e => e.note || e.g.note || '';
+const evMark = e => e.done ? '★ ' : e.status === 'missed' ? '✕ ' : e.status === 'canceled' ? '취소 · ' : '';
 const md = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
 const dday = iso => { const n = Math.round((Date.parse(iso) - Date.parse(todayISO)) / 864e5); return n > 0 ? `D-${n}` : n === 0 ? '오늘 마감' : `마감 ${-n}일 지남`; };
 // 보여 줄 달: 일정이 있는 달 + 이번 달
@@ -202,6 +204,16 @@ let calMonth = todayISO.slice(0, 7);
 let calDay = todayISO;
 const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+function repeatLabel(g) {
+  const st = repeatStats(g);
+  return `★ ${st.done}/${st.total}회${st.missed ? ` · 못함 ${st.missed}` : ''} · ~${md(st.last)}`;
+}
+function dayLabel(e) {
+  if (e.kind !== 'day') return e.g.done ? `${md(e.g.achieved_at)} 달성` : dday(e.due);
+  const st = repeatStats(e.g);
+  if (e.status === 'canceled') return '취소한 날';
+  return `${st.nth(e.due)}/${st.total}회차${e.done ? ' ★ 달성' : e.status === 'missed' ? ' · 못함' : ''}`;
+}
 function renderCalendar() {
   const [y, m] = calMonth.split('-').map(Number);
   document.getElementById('cal-months').innerHTML = months.map(k =>
@@ -217,7 +229,7 @@ function renderCalendar() {
     const allDone = here.length && here.every(e => e.done);
     const cls = ['day', iso === todayISO ? 'today' : '', allDone ? 'done-day' : '', iso === calDay ? 'picked' : '', iso < todayISO ? 'past' : ''].filter(Boolean).join(' ');
     html += `<button type="button" class="${cls}" data-day="${iso}" aria-label="${m}월 ${d}일, 마감 ${here.length}개"><span class="n">${d}</span>`
-      + here.slice(0, 3).map(e => `<span class="ev${e.done ? ' done' : ''}${e.kind === 'day' ? ' rep' : ''}" title="${esc(e.g.title + (e.g.note ? ' · ' + e.g.note : ''))}" style="--c:${tagColor(mainTag(e.g))}">${e.done ? '★ ' : ''}${esc(goalName(e.g))}</span>`).join('')
+      + here.slice(0, 3).map(e => `<span class="ev${e.done ? ' done' : ''}${e.kind === 'day' ? ' rep' : ''}${e.status ? ' ' + e.status : ''}" title="${esc(e.g.title + (e.status ? ` (${DAY_STATUS[e.status]})` : '') + (evNote(e) ? ' · ' + evNote(e) : ''))}" style="--c:${tagColor(mainTag(e.g))}">${evMark(e)}${esc(goalName(e.g))}</span>`).join('')
       + (here.length > 3 ? `<span class="more">+${here.length - 3}</span>` : '') + '</button>';
   }
   const tail = (7 - (first + days) % 7) % 7;
@@ -232,8 +244,8 @@ function renderDay() {
   const [y, m, d] = calDay.split('-').map(Number);
   const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   box.innerHTML = `<p class="cal-day-title">${m}월 ${d}일 (${dow})${calDay === todayISO ? ' · 오늘' : ''}</p>`
-    + (here.length ? `<ul>${here.map(e => `<li class="${e.done ? 'done' : ''}"><i style="background:${tagColor(mainTag(e.g))}"></i>`
-      + `<span>${esc(e.g.title)}${e.g.note ? `<small class="dnote">${esc(e.g.note)}</small>` : ''}</span><em>${e.kind === 'day' ? `${e.g.days.indexOf(e.due) + 1}/${e.g.days.length}회차${e.done ? ' ★ 달성' : ''}` : e.g.done ? `${md(e.g.achieved_at)} 달성` : dday(e.due)}</em></li>`).join('')}</ul>`
+    + (here.length ? `<ul>${here.map(e => `<li class="${e.done ? 'done' : ''}${e.status ? ' ' + e.status : ''}"><i style="background:${tagColor(mainTag(e.g))}"></i>`
+      + `<span>${esc(e.g.title)}${evNote(e) ? `<small class="dnote">${esc(evNote(e))}</small>` : ''}</span><em>${dayLabel(e)}</em></li>`).join('')}</ul>`
       : `<p class="cal-none">이날 할 목표가 없어요.</p>`);
 }
 document.getElementById('cal-months').addEventListener('click', e => {
@@ -248,7 +260,7 @@ document.getElementById('cal-grid').addEventListener('click', e => {
 });
 const tagSet = new Set(goals.map(mainTag));
 const TAG_ORDER_L = ['자격증', '프로젝트', '영어', '취업준비'];
-document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성 (별 하나)</span>';
+document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성 (별 하나)</span><span>✕ 못함</span><span class="lg-cancel">취소</span>';
 
 /* ---------- 목표 카드: 태그별 → 이름별 ---------- */
 const filter = { status: 'all', tag: '', q: '' };
@@ -285,7 +297,7 @@ function renderCards() {
         + `<ul>${shown.map(g => { const due = goalDue(g); return `<li class="${g.done ? 'done' : ''}"><span class="chk" aria-hidden="true"></span>`
           + `<span class="gi">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(goalItem(g))}</a>` : esc(goalItem(g))}<span class="sr-only">${g.done ? ' (달성)' : ''}</span>`
           + (g.note ? `<button type="button" class="note-btn" data-note aria-expanded="false" aria-label="메모 보기" data-tip="${esc(g.note)}">메모</button>` : '') + `</span>`
-          + `<em${!g.done && due && due < todayISO ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? `★ ${g.days_done.length}/${g.days.length}회 · ~${md(g.days.at(-1))}` : due ? `~${md(due)}` : ''}</em>`
+          + `<em${!g.done && due && due < todayISO ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? repeatLabel(g) : due ? `~${md(due)}` : ''}</em>`
           + (g.note ? `<p class="gnote" hidden>${esc(g.note)}</p>` : '') + `</li>`; }).join('')}</ul></article>`);
     }
     if (!cards.length) continue;

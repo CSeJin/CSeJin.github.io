@@ -153,3 +153,23 @@ button{cursor:pointer}
 .checks-list button.td{box-shadow:inset 0 0 0 1.5px var(--navy)}
 .checks-list button.past:not(.dn){color:var(--mute)}
 .switch input:disabled+span{opacity:.45}
+
+/* 회차 상태: 못함 · 취소, 회차 메모 */
+.checks-list button.ms{background:#fbe3e5;border-color:#e3a2a9;color:#a3202c}
+.checks-list button.ms i{border-color:#c9545f;color:#c9545f}
+.checks-list button.cx{background:rgba(255,255,255,.35);color:var(--mute);text-decoration:line-through}
+.checks-list button.cx i{border-color:#9a98b0;color:#9a98b0}
+.checks-list button.sel{outline:2px solid var(--navy);outline-offset:1px}
+.checks-list button b{margin-left:auto;font-size:11px;color:var(--navy);font-weight:700}
+.day-edit{margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.day-edit-title{margin:0 0 8px;font-weight:700;color:var(--navy);font-size:14px}
+.day-st{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.day-st button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--ink);cursor:pointer}
+.day-st button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.day-st button[data-st="done"][aria-pressed="true"]{background:#d8b85a;border-color:#d8b85a}
+.day-st button[data-st="missed"][aria-pressed="true"]{background:#c9545f;border-color:#c9545f}
+.day-st button[data-st="canceled"][aria-pressed="true"]{background:#8d8aa6;border-color:#8d8aa6}
+.day-edit textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fff}
+.day-edit .hint{margin:6px 0 0}
+.mini-grid button.on.ms{background:#fbe3e5;color:#a3202c;box-shadow:inset 0 0 0 1.5px #c9545f}
+.mini-grid button.on.cx{background:#d9d7e6;color:#6d6a88;text-decoration:line-through}

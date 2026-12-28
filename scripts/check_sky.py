@@ -2,7 +2,7 @@
 import re
 import sys
 
-from sky_data import catalog_map, date_list, day_star_list, is_done, is_repeat, load, norm_date, star_order
+from sky_data import DAY_STATUS, catalog_map, date_list, day_star_list, is_done, is_repeat, load, norm_date, star_order
 
 ID = re.compile(r"^[a-z0-9-]+$")
 
@@ -85,6 +85,18 @@ def check():
             errors.append(f"목표 {gid}: 완료인데 달성일이 없어요.")
         if not set(date_list(g.get("days_done"))) <= set(date_list(g.get("days"))):
             errors.append(f"목표 {gid}: 끝낸 날(days_done)에 진행하는 날(days)이 아닌 날짜가 있어요.")
+        di = g.get("day_info")
+        if di is not None:
+            ok = isinstance(di, list) and all(isinstance(x, dict) and norm_date(x.get("date")) for x in di)
+            if not ok:
+                errors.append(f"목표 {gid}: day_info는 date/status/note 목록이어야 해요.")
+            else:
+                days = set(date_list(g.get("days")))
+                for x in di:
+                    if x.get("status") not in (None, "", *DAY_STATUS):
+                        errors.append(f"목표 {gid}: {norm_date(x.get('date'))}의 상태는 missed(못함) 또는 canceled(취소)여야 해요.")
+                    if norm_date(x.get("date")) not in days:
+                        errors.append(f"목표 {gid}: day_info의 {norm_date(x.get('date'))}은 진행하는 날이 아니에요.")
         ds = g.get("day_stars")
         if ds is not None and not (isinstance(ds, list) and all(isinstance(x, dict) and norm_date(x.get("date")) and x.get("star") for x in ds)):
             errors.append(f"목표 {gid}: day_stars는 date/constellation/star 목록이어야 해요.")

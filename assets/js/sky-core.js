@@ -52,8 +52,7 @@ export function normGoals(list) {
     created: normDate(g.created),
     start: normDate(g.start),   // 관리자 화면에서만 쓰는 시작일
     due: normDate(g.due),       // 마감일
-    days: [...new Set((Array.isArray(g.days) ? g.days : []).map(normDate).filter(Boolean))].sort(),      // 진행하는 날 (예: 화·목·금)
-    days_done: [...new Set((Array.isArray(g.days_done) ? g.days_done : []).map(normDate).filter(Boolean))].sort(), // 그중 끝낸 날
+    // days(진행하는 날), days_done(그중 끝낸 날), day_info(회차별 상태·메모)는 normRepeat에서 정리됨
     constellation: g.repeat ? '' : g.constellation || '',
     star: g.repeat ? '' : g.star || '',
     day_stars: g.repeat ? (Array.isArray(g.day_stars) ? g.day_stars : [])
@@ -64,13 +63,34 @@ export function normGoals(list) {
   }));
 }
 
-// 반복 목표(진행하는 날이 있음): 모든 날을 체크하면 달성, 달성일 = 마지막으로 체크한 날
+// 회차 상태: 못함(missed)은 횟수에 남고 별 없음, 취소(canceled)는 횟수에서 빠짐
+export const DAY_STATUS = { missed: '못함', canceled: '취소' };
+// 반복 목표(진행하는 날이 있음): 취소하지 않은 날을 모두 체크하면 달성, 달성일 = 마지막으로 체크한 날
 function normRepeat(g) {
   const list = v => [...new Set((Array.isArray(v) ? v : []).map(normDate).filter(Boolean))].sort();
-  const days = list(g.days), dd = list(g.days_done).filter(d => days.includes(d));
-  if (!days.length) return { ...g, days, days_done: dd, repeat: false };
-  const all = days.every(d => dd.includes(d));
-  return { ...g, days, days_done: dd, repeat: true, done: all, achieved_at: all ? dd.at(-1) : '' };
+  const days = list(g.days);
+  const info = [];
+  for (const x of Array.isArray(g.day_info) ? g.day_info : []) {
+    const date = normDate(x && x.date);
+    if (!date || !days.includes(date) || info.some(y => y.date === date)) continue;
+    const status = DAY_STATUS[x.status] ? x.status : '', note = String((x && x.note) || '').trim();
+    if (status || note) info.push({ date, status, note });
+  }
+  info.sort((a, b) => a.date < b.date ? -1 : 1);
+  const off = new Set(info.filter(x => x.status).map(x => x.date));
+  const dd = list(g.days_done).filter(d => days.includes(d) && !off.has(d));
+  if (!days.length) return { ...g, days, days_done: dd, day_info: [], repeat: false };
+  const active = days.filter(d => !info.some(x => x.date === d && x.status === 'canceled'));
+  const all = active.length > 0 && active.every(d => dd.includes(d));
+  return { ...g, days, days_done: dd, day_info: info, repeat: true, done: all, achieved_at: all ? dd.at(-1) : '' };
+}
+
+export const dayInfo = (g, d) => (g.day_info || []).find(x => x.date === d) || { date: d, status: '', note: '' };
+// 반복 목표 집계: 횟수(취소 제외), 끝낸 날, 못한 날, 회차 번호(취소 날은 0)
+export function repeatStats(g) {
+  const active = g.days.filter(d => dayInfo(g, d).status !== 'canceled');
+  return { total: active.length, done: g.days_done.length, missed: g.days.filter(d => dayInfo(g, d).status === 'missed').length,
+    canceled: g.days.length - active.length, nth: d => active.indexOf(d) + 1, last: active.at(-1) || g.days.at(-1) };
 }
 
 // 별 한 개 = 달성 하나. 일반 목표는 목표 하나, 반복 목표는 체크한 날 하루.
@@ -78,10 +98,11 @@ export function starUnits(goals) {
   const out = [];
   for (const g of goals) {
     if (!g.repeat) { if (g.done) out.push(g); continue; }
+    const st = repeatStats(g);
     for (const d of g.days_done) {
       const s = g.day_stars.find(x => x.date === d);
-      out.push({ ...g, title: `${g.title} (${+d.slice(5, 7)}/${+d.slice(8)} · ${g.days.indexOf(d) + 1}회차)`, done: true,
-        achieved_at: d, constellation: s ? s.constellation : '', star: s ? s.star : '', goal: g, day: d });
+      out.push({ ...g, title: `${g.title} (${+d.slice(5, 7)}/${+d.slice(8)} · ${st.nth(d)}회차)`, done: true,
+        achieved_at: d, note: dayInfo(g, d).note || g.note, constellation: s ? s.constellation : '', star: s ? s.star : '', goal: g, day: d });
     }
   }
   return out;
@@ -356,7 +377,8 @@ export const goalDue = g => g.due || (goalPeriod(g) || [])[1] || '';
 
 // 캘린더에 올릴 날짜: 진행하는 날을 골랐으면 그 날들, 아니면 마감일 하루 (끝낸 목표는 마감일이 없으면 달성일)
 export function goalDates(g) {
-  if (g.days && g.days.length) return g.days.map(d => ({ date: d, kind: 'day', done: (g.days_done || []).includes(d) }));
+  if (g.days && g.days.length) return g.days.map(d => { const i = dayInfo(g, d);
+    return { date: d, kind: 'day', done: (g.days_done || []).includes(d), status: i.status, note: i.note }; });
   const due = goalDue(g) || (g.done ? g.achieved_at : '');
   return due ? [{ date: due, kind: 'due', done: g.done }] : [];
 }
