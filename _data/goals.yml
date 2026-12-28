@@ -17,6 +17,7 @@ goals:
     days_done:
       - '2026-12-26'
       - '2026-12-27'
+      - '2026-12-28'
     created: '2026-12-26'
     link: ''
     constellation: ''
@@ -29,6 +30,9 @@ goals:
       - date: '2026-12-27'
         constellation: orion
         star: meissa
+    day_info:
+      - date: '2026-12-28'
+        note: 검색 품질 올리는 거 너무 빡세요~!
   - title: 'Pillmate: 1단계 후속'
     note: ㅇㄴ 너무 많아요~~ 밤새부라쓰요💀
     tags:
@@ -262,6 +266,7 @@ goals:
       - '2026-12-25'
       - '2026-12-26'
       - '2026-12-27'
+      - '2026-12-28'
     days_done:
       - '2026-12-22'
       - '2026-12-23'
@@ -284,6 +289,10 @@ goals:
       - date: '2026-12-26'
         constellation: orion
         star: betelgeuse
+    day_info:
+      - date: '2026-12-27'
+        status: missed
+        note: 밤샜는데 눈와서 신나게 놀고 바로 집와서 기절해버렸읍니다.
   - title: 'SAA: 요점 1회독'
     note: ''
     tags:
