@@ -193,7 +193,8 @@ body.sky{--wrap:min(1451px,calc(100% - 48px));--cards-h:40px;--cards-bottom:107p
 @media (hover:hover){.note-btn:hover:not([aria-expanded="true"])::after{opacity:1}}
 .gnote{grid-column:2/-1;margin:2px 0 0;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.6);color:#3c3a58;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .gcard li.done .gnote{text-decoration:none}
-.cal-day .dnote{display:block;margin-top:1px;font-size:12px;color:var(--mute)}
+.cal-day .gnote{grid-column:2/-1;margin:2px 0 0}
+.cal-day li.done .note-btn,.cal-day li.canceled .note-btn{text-decoration:none}
 .goal-none{color:rgba(255,255,255,.8)}
 
 /* ---------- 별자리 상세 모달: 흰색 60% 유리 ---------- */

@@ -204,9 +204,19 @@ let calMonth = todayISO.slice(0, 7);
 let calDay = todayISO;
 const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+// 메모 버튼: 마우스를 올리면 말풍선, 누르면 바로 아래에 펼침 (목표 카드·달력 날짜 목록 공통)
+const noteBtn = note => `<button type="button" class="note-btn" data-note aria-expanded="false" aria-label="메모 보기" data-tip="${esc(note)}">메모</button>`;
+function toggleNote(e) {
+  const b = e.target.closest('[data-note]'); if (!b) return;
+  const note = b.closest('li').querySelector('.gnote');
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? '메모 닫기' : '메모 보기');
+  note.hidden = !open;
+}
+document.getElementById('cal-day').addEventListener('click', toggleNote);
 function repeatLabel(g) {
   const st = repeatStats(g);
-  return `★ ${st.done}/${st.total}회${st.missed ? ` · 못함 ${st.missed}` : ''} · ~${md(st.last)}`;
+  return `★ ${st.done}/${st.total}회 · ~${md(st.last)}`;
 }
 function dayLabel(e) {
   if (e.kind !== 'day') return e.g.done ? `${md(e.g.achieved_at)} 달성` : dday(e.due);
@@ -245,7 +255,7 @@ function renderDay() {
   const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   box.innerHTML = `<p class="cal-day-title">${m}월 ${d}일 (${dow})${calDay === todayISO ? ' · 오늘' : ''}</p>`
     + (here.length ? `<ul>${here.map(e => `<li class="${e.done ? 'done' : ''}${e.status ? ' ' + e.status : ''}"><i style="background:${tagColor(mainTag(e.g))}"></i>`
-      + `<span>${esc(e.g.title)}${evNote(e) ? `<small class="dnote">${esc(evNote(e))}</small>` : ''}</span><em>${dayLabel(e)}</em></li>`).join('')}</ul>`
+      + `<span>${esc(e.g.title)}${evNote(e) ? noteBtn(evNote(e)) : ''}</span><em>${dayLabel(e)}</em>${evNote(e) ? `<p class="gnote" hidden>${esc(evNote(e))}</p>` : ''}</li>`).join('')}</ul>`
       : `<p class="cal-none">이날 할 목표가 없어요.</p>`);
 }
 document.getElementById('cal-months').addEventListener('click', e => {
@@ -260,7 +270,7 @@ document.getElementById('cal-grid').addEventListener('click', e => {
 });
 const tagSet = new Set(goals.map(mainTag));
 const TAG_ORDER_L = ['자격증', '프로젝트', '영어', '취업준비'];
-document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성 (별 하나)</span><span>✕ 못함</span><span class="lg-cancel">취소</span>';
+document.getElementById('cal-legend').innerHTML = [...tagSet].sort((a, b) => ((TAG_ORDER_L.indexOf(a) + 1) || 99) - ((TAG_ORDER_L.indexOf(b) + 1) || 99)).map(t => `<span><i style="background:${tagColor(t)}"></i>#${esc(t)}</span>`).join('') + '<span>★ 달성</span><span>✕ 못함</span><span class="lg-cancel">취소</span>';
 
 /* ---------- 목표 카드: 태그별 → 이름별 ---------- */
 const filter = { status: 'all', tag: '', q: '' };
@@ -296,7 +306,7 @@ function renderCards() {
         + (link ? `<a class="gc-link" href="${esc(link)}" target="_blank" rel="noopener">▸ 기록 보기</a>` : '')
         + `<ul>${shown.map(g => { const due = goalDue(g); return `<li class="${g.done ? 'done' : ''}"><span class="chk" aria-hidden="true"></span>`
           + `<span class="gi">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(goalItem(g))}</a>` : esc(goalItem(g))}<span class="sr-only">${g.done ? ' (달성)' : ''}</span>`
-          + (g.note ? `<button type="button" class="note-btn" data-note aria-expanded="false" aria-label="메모 보기" data-tip="${esc(g.note)}">메모</button>` : '') + `</span>`
+          + (g.note ? noteBtn(g.note) : '') + `</span>`
           + `<em${!g.done && due && due < todayISO ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? repeatLabel(g) : due ? `~${md(due)}` : ''}</em>`
           + (g.note ? `<p class="gnote" hidden>${esc(g.note)}</p>` : '') + `</li>`; }).join('')}</ul></article>`);
     }
@@ -315,13 +325,7 @@ document.getElementById('goal-filter').addEventListener('click', e => {
   if ('tag' in b.dataset) filter.tag = filter.tag === b.dataset.tag ? '' : b.dataset.tag;
   renderFilter(); renderCards();
 });
-document.getElementById('goal-groups').addEventListener('click', e => {
-  const b = e.target.closest('[data-note]'); if (!b) return;
-  const note = b.closest('li').querySelector('.gnote');
-  const open = b.getAttribute('aria-expanded') !== 'true';
-  b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? '메모 닫기' : '메모 보기');
-  note.hidden = !open;
-});
+document.getElementById('goal-groups').addEventListener('click', toggleNote);
 document.getElementById('goal-q').addEventListener('input', e => { filter.q = e.target.value; renderCards(); });
 
 renderProgress();
