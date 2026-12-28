@@ -30,6 +30,9 @@ goals:
       - date: '2026-12-27'
         constellation: orion
         star: meissa
+      - date: '2026-12-28'
+        constellation: orion
+        star: mintaka
     day_info:
       - date: '2026-12-28'
         note: 검색 품질 올리는 거 너무 빡세요~!
