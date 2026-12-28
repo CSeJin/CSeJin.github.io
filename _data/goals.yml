@@ -362,8 +362,8 @@ goals:
     note: ''
     tags:
       - 프로젝트
-    done: false
-    achieved_at: ''
+    done: true
+    achieved_at: '2026-12-27'
     created: '2026-12-21'
     link: ''
     id: g-2026-007
@@ -376,6 +376,7 @@ goals:
       - '2026-12-27'
     days_done:
       - '2026-12-26'
+      - '2026-12-27'
     day_stars:
       - date: '2026-12-26'
         constellation: cassiopeia
