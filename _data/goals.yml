@@ -381,6 +381,9 @@ goals:
       - date: '2026-12-26'
         constellation: cassiopeia
         star: ruchbah
+      - date: '2026-12-27'
+        constellation: orion
+        star: bellatrix
   - title: '정처기: 필기 공부'
     note: ''
     tags:
