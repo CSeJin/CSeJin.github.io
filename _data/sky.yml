@@ -6,4 +6,7 @@ queue:                 # 진행 순서. 앞 별자리를 다 켜면 다음 별�
   - cassiopeia
   - orion
   - pegasus
+  - gemini
+  - libra
+  - andromeda
 pins: []               # 선택: 자리를 손으로 고정. 예) - { id: orion, x: 0.72, y: 0.22 }

@@ -100,3 +100,64 @@ constellations:
       - { a: biham, b: enif }
       - { a: scheat, b: matar }
     order: [markab, scheat, alpheratz, algenib, homam, biham, enif, matar]
+
+  # 두 형제의 머리 카스토르·폴룩스에서 발끝까지 두 줄. 좌표는 실제 적경·적위로 잡았어요.
+  - id: gemini
+    name: 쌍둥이자리
+    name_en: Gemini
+    span: 0.32
+    stars:
+      - { id: castor, name: 카스토르, name_en: Castor, x: 0.19, y: 0.18, mag: 1.6 }
+      - { id: pollux, name: 폴룩스, name_en: Pollux, x: 0.08, y: 0.33, mag: 1.1 }
+      - { id: mebsuta, name: 메브수타, name_en: Mebsuta, x: 0.64, y: 0.47, mag: 3.1 }
+      - { id: wasat, name: 와사트, name_en: Wasat, x: 0.30, y: 0.59, mag: 3.5 }
+      - { id: tejat, name: 테자트, name_en: Tejat, x: 0.84, y: 0.57, mag: 2.9 }
+      - { id: mekbuda, name: 메크부다, name_en: Mekbuda, x: 0.45, y: 0.65, mag: 3.8 }
+      - { id: propus, name: 프로푸스, name_en: Propus, x: 0.92, y: 0.56, mag: 3.3 }
+      - { id: alhena, name: 알헤나, name_en: Alhena, x: 0.71, y: 0.82, mag: 1.9 }
+    edges:
+      - { a: castor, b: pollux }
+      - { a: castor, b: mebsuta }
+      - { a: mebsuta, b: tejat }
+      - { a: tejat, b: propus }
+      - { a: pollux, b: wasat }
+      - { a: wasat, b: mekbuda }
+      - { a: mekbuda, b: alhena }
+    order: [castor, pollux, mebsuta, wasat, tejat, mekbuda, propus, alhena]
+
+  # 저울 접시 네 별. 좌표는 실제 적경·적위로 잡았어요.
+  - id: libra
+    name: 천칭자리
+    name_en: Libra
+    span: 0.26
+    stars:
+      - { id: zubeneschamali, name: 주벤에샤말리, name_en: Zubeneschamali, x: 0.45, y: 0.08, mag: 2.6 }
+      - { id: zubenelgenubi, name: 주벤엘게누비, name_en: Zubenelgenubi, x: 0.78, y: 0.43, mag: 2.8 }
+      - { id: zubenelhakrabi, name: 주벤엘하크라비, name_en: Zubenelhakrabi, x: 0.22, y: 0.37, mag: 3.9 }
+      - { id: brachium, name: 브라키움, name_en: Brachium, x: 0.61, y: 0.92, mag: 3.3 }
+    edges:
+      - { a: zubeneschamali, b: zubenelgenubi }
+      - { a: zubeneschamali, b: zubenelhakrabi }
+      - { a: zubenelhakrabi, b: zubenelgenubi }
+      - { a: zubenelgenubi, b: brachium }
+    order: [zubeneschamali, zubenelgenubi, zubenelhakrabi, brachium]
+
+  # 알페라츠는 페가수스자리에도 있어요(같은 별을 두 별자리가 함께 씀). 델타·뮤·뉴는 IAU 공식 이름이 없어 그리스 문자로 적었어요.
+  - id: andromeda
+    name: 안드로메다자리
+    name_en: Andromeda
+    span: 0.32
+    stars:
+      - { id: alpheratz, name: 알페라츠, name_en: Alpheratz, x: 0.92, y: 0.75, mag: 2.1 }
+      - { id: delta, name: 델타, name_en: Delta Andromedae, x: 0.67, y: 0.70, mag: 3.3 }
+      - { id: mirach, name: 미라크, name_en: Mirach, x: 0.44, y: 0.53, mag: 2.1 }
+      - { id: almach, name: 알마크, name_en: Almach, x: 0.08, y: 0.25, mag: 2.1 }
+      - { id: mu, name: 뮤, name_en: Mu Andromedae, x: 0.53, y: 0.43, mag: 3.9 }
+      - { id: nu, name: 뉴, name_en: Nu Andromedae, x: 0.58, y: 0.34, mag: 4.5 }
+    edges:
+      - { a: alpheratz, b: delta }
+      - { a: delta, b: mirach }
+      - { a: mirach, b: almach }
+      - { a: mirach, b: mu }
+      - { a: mu, b: nu }
+    order: [alpheratz, delta, mirach, almach, mu, nu]
