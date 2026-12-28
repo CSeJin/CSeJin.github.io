@@ -1,4 +1,51 @@
 goals:
+  - title: 'PCCP: 1주차: 배열, 해시, 스택'
+    note: ''
+    tags:
+      - 자격증
+    done: false
+    achieved_at: ''
+    start: '2026-12-29'
+    due: '2027-01-03'
+    days:
+      - '2026-12-29'
+      - '2026-12-30'
+      - '2026-12-31'
+      - '2027-01-01'
+      - '2027-01-02'
+      - '2027-01-03'
+    days_done: []
+    created: '2026-12-29'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-032
+  - title: '인턴 준비: 난사하기'
+    note: ''
+    tags:
+      - 취업준비
+    done: false
+    achieved_at: ''
+    start: ''
+    due: ''
+    created: '2026-12-29'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-033
+  - title: '인턴 준비: 링크드인 업데이트'
+    note: ''
+    tags:
+      - 취업준비
+    done: false
+    achieved_at: ''
+    start: ''
+    due: ''
+    created: '2026-12-29'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2026-034
   - title: 'watchingAPI: cloudFlare page 생성 및 서울열린데이터광장 데이터 추가'
     note: ''
     tags:
@@ -334,8 +381,8 @@ goals:
       - date: '2026-12-27'
         status: missed
         note: 밤샜는데 눈와서 신나게 놀고 바로 집와서 기절해버렸읍니다.
-  - title: 'SAA: 요점 1회독'
-    note: ''
+  - title: 'SAA: 강의 및 개념별 문제 풀기'
+    note: 합격.. 가능하겄쥬,,? 모르것슈.. 이 계획이 맞는지....
     tags:
       - 자격증
     done: false
@@ -345,8 +392,31 @@ goals:
     id: g-2026-002
     constellation: ''
     star: ''
-    start: '2026-12-28'
-    due: '2027-01-03'
+    start: '2026-12-29'
+    due: '2027-01-18'
+    days:
+      - '2026-12-29'
+      - '2026-12-30'
+      - '2026-12-31'
+      - '2027-01-01'
+      - '2027-01-02'
+      - '2027-01-03'
+      - '2027-01-04'
+      - '2027-01-05'
+      - '2027-01-06'
+      - '2027-01-07'
+      - '2027-01-08'
+      - '2027-01-09'
+      - '2027-01-10'
+      - '2027-01-11'
+      - '2027-01-12'
+      - '2027-01-13'
+      - '2027-01-14'
+      - '2027-01-15'
+      - '2027-01-16'
+      - '2027-01-17'
+      - '2027-01-18'
+    days_done: []
   - title: 'SAA: 모의고사 공부'
     note: ''
     tags:
