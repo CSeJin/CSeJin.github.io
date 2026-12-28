@@ -327,6 +327,9 @@ goals:
       - date: '2026-12-26'
         constellation: orion
         star: betelgeuse
+      - date: '2026-12-28'
+        constellation: orion
+        star: saiph
     day_info:
       - date: '2026-12-27'
         status: missed
