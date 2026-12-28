@@ -214,6 +214,14 @@ function toggleNote(e) {
   note.hidden = !open;
 }
 document.getElementById('cal-day').addEventListener('click', toggleNote);
+// 빨간 표시(기한 지남): 일반 목표는 마감일이 지났는데 미달성.
+// 반복 목표는 마지막 진행일이 지났고, 체크도 '못함'도 아닌 날이 남아 있을 때만 (못한 날은 빨갛게 하지 않음)
+function isLate(g, due) {
+  if (g.done) return false;
+  if (!g.days.length) return !!due && due < todayISO;
+  const st = repeatStats(g);
+  return st.last < todayISO && g.days.some(d => !g.days_done.includes(d) && !(g.day_info || []).some(x => x.date === d && x.status));
+}
 function repeatLabel(g) {
   const st = repeatStats(g);
   return `★ ${st.done}/${st.total}회 · ~${md(st.last)}`;
@@ -307,7 +315,7 @@ function renderCards() {
         + `<ul>${shown.map(g => { const due = goalDue(g); return `<li class="${g.done ? 'done' : ''}"><span class="chk" aria-hidden="true"></span>`
           + `<span class="gi">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(goalItem(g))}</a>` : esc(goalItem(g))}<span class="sr-only">${g.done ? ' (달성)' : ''}</span>`
           + (g.note ? noteBtn(g.note) : '') + `</span>`
-          + `<em${!g.done && due && due < todayISO ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? repeatLabel(g) : due ? `~${md(due)}` : ''}</em>`
+          + `<em${isLate(g, due) ? ' class="late"' : ''}>${g.done ? `${md(g.achieved_at)} ✓` : g.days.length ? repeatLabel(g) : due ? `~${md(due)}` : ''}</em>`
           + (g.note ? `<p class="gnote" hidden>${esc(g.note)}</p>` : '') + `</li>`; }).join('')}</ul></article>`);
     }
     if (!cards.length) continue;
