@@ -250,14 +250,28 @@ export function visibleConstellations(state, { max = Infinity } = {}) {
   return shown.filter(c => keep.has(c.id));
 }
 
-// opts: {w, h, state, skyCfg, now, moon(bool), bgStars(bool), fresh(Set "c/s"), interactive(bool), max, top}
+// 하늘 나누기: 하늘에 나온 별자리(완성 + 진행 중)를 대기열 순서로 한 하늘에 per개씩
+export function skyPages(state, per = 5) {
+  const shown = state.constellations.filter(c => c.status !== 'queued');
+  const pages = [];
+  for (let i = 0; i < shown.length; i += per) pages.push(shown.slice(i, i + per));
+  return pages.length ? pages : [[]];
+}
+
+// opts: {w, h, state, skyCfg, now, moon(bool), bgStars(bool), fresh(Set "c/s"), interactive(bool), max, top,
+//        bands: [[별자리…], …] 여러 하늘을 위에서 아래로 이어 그림 (한 하늘 높이 = h / bands.length, 달은 맨 아래 하늘에만)}
 export function buildSkySVG(o) {
   const { w, h, state, skyCfg = {}, now = new Date(), moon = true, bgStars = true, fresh = new Set(), interactive = true, max = Infinity, top = 0.70 } = o;
-  const shown = visibleConstellations(state, { max });
+  const bands = o.bands || [visibleConstellations(state, { max })];
+  const bh = h / bands.length;
+  const shown = bands.flat();
   const pins = Object.fromEntries((skyCfg.pins || []).filter(p => p && p.id).map(p => [p.id, { x: Number(p.x), y: Number(p.y) }]));
-  const place = placeConstellations(shown.map(c => ({ id: c.id, span: c.span, pin: pins[c.id] })), { w, h },
-    { seed: skyCfg.seed || 'sky', gap: Number(skyCfg.gap) || 24, top });
-  const P = Object.fromEntries(place.map(p => [p.id, p]));
+  const P = {}, bandOf = {};
+  bands.forEach((list, i) => {
+    const place = placeConstellations(list.map(c => ({ id: c.id, span: c.span, pin: bands.length === 1 ? pins[c.id] : null })), { w, h: bh },
+      { seed: skyCfg.seed || 'sky', gap: Number(skyCfg.gap) || 24, top });
+    for (const p of place) { P[p.id] = { ...p, cy: p.cy + i * bh }; bandOf[p.id] = i; }
+  });
   const out = [];
   out.push(`<svg class="sky-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(w)} ${f1(h)}" width="${f1(w)}" height="${f1(h)}" role="group" aria-label="밤하늘: 목표를 달성할 때마다 별이 켜지는 별자리">`);
   out.push(`<defs><radialGradient id="sg-glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>`
@@ -304,7 +318,7 @@ export function buildSkySVG(o) {
         + '</g>');
     }
     const ys = Object.values(xy).map(v => v[1]);
-    const ly = Math.min(h * top - 4, Math.max(...ys) + 26);
+    const ly = Math.min(bandOf[c.id] * bh + bh * top - 4, Math.max(...ys) + 26);
     const tag = c.status === 'complete' ? esc(c.name) : `${esc(c.name)} · ${c.lit}/${c.total}`;
     out.push(`<text class="cname" x="${f1(p.cx)}" y="${f1(ly)}" text-anchor="middle">${tag}</text>`);
     out.push('</g>');

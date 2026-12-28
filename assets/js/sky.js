@@ -1,5 +1,5 @@
 // 메인 페이지: 밤하늘 그리기, 별 말풍선, 별자리 팝오버·상세 모달, 진행 상황과 목표 목록
-import { catalogMap, normGoals, computeSky, buildSkySVG, buildMoonSVG, buildShapeSVG, goalName, goalItem, goalDue, goalDates, tagColor, repeatStats, DAY_STATUS } from 'sky-core';
+import { catalogMap, normGoals, computeSky, skyPages, buildSkySVG, buildMoonSVG, buildShapeSVG, goalName, goalItem, goalDue, goalDates, tagColor, repeatStats, DAY_STATUS } from 'sky-core';
 
 const raw = JSON.parse(document.getElementById('sky-data').textContent);
 const catalog = catalogMap(raw.constellations);
@@ -26,17 +26,62 @@ try {
 } catch { /* 저장소를 못 쓰는 브라우저: 애니메이션 없이 그림 */ }
 
 /* ---------- 하늘 그리기 ---------- */
+// 한 하늘에 별자리 5개. 처음에는 진행 중 별자리가 있는 마지막 하늘을 보여 줌
+const PER_SKY = 5;
+const pages = skyPages(state, PER_SKY);
+let page = pages.length - 1;
+let full = false; // 전체 하늘 보기
 let size = { w: 0, h: 0 };
 let tipFor = null; // 말풍선이 열려 있는 별('별자리/별') 또는 별자리 id
-function draw() {
+function draw(force) {
   const r = skyBox.getBoundingClientRect();
   const w = Math.round(r.width), h = Math.round(r.height);
-  if (!w || !h || (w === size.w && h === size.h)) return;
+  if (!w || !h || (force !== true && w === size.w && h === size.h)) return;
   size = { w, h };
   closeTip();
-  skyBox.innerHTML = buildSkySVG({ w, h, state, skyCfg, fresh, max: w < 600 ? 4 : 10 });
+  skyBox.innerHTML = buildSkySVG({ w, h, state, skyCfg, fresh, bands: full ? pages : [pages[page]] });
   fresh = new Set(); // 반짝임은 처음 한 번만
 }
+const $id = id => document.getElementById(id);
+function renderSkyNav() {
+  const many = pages.length > 1;
+  $id('sky-prev').hidden = $id('sky-next').hidden = !many || full;
+  $id('sky-prev').disabled = page === 0;
+  $id('sky-next').disabled = page === pages.length - 1;
+  $id('sky-page').textContent = many ? `하늘 ${page + 1} / ${pages.length}` : '';
+  $id('sky-tools').hidden = full;
+  $id('sky-exit').hidden = !full;
+}
+function goPage(i) {
+  if (full || i < 0 || i >= pages.length || i === page) return;
+  page = i; renderSkyNav(); draw(true);
+  skyBox.classList.remove('flip'); void skyBox.offsetWidth; skyBox.classList.add('flip');
+}
+function setFull(on) {
+  full = on;
+  document.body.classList.toggle('sky-full', on);
+  document.documentElement.style.setProperty('--pages', pages.length);
+  renderSkyNav();
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => draw(true));
+  if (on) $id('sky-exit').focus(); else $id('sky-all').focus();
+}
+$id('sky-prev').addEventListener('click', () => goPage(page - 1));
+$id('sky-next').addEventListener('click', () => goPage(page + 1));
+$id('sky-all').addEventListener('click', () => setFull(true));
+$id('sky-exit').addEventListener('click', () => setFull(false));
+document.addEventListener('keydown', e => {
+  if (dlg.open || e.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (e.key === 'Escape' && full) setFull(false);
+  if (!full && e.key === 'ArrowLeft') goPage(page - 1);
+  if (!full && e.key === 'ArrowRight') goPage(page + 1);
+});
+// 별자리 상세 창 등에서 다른 하늘의 별자리를 부르면 그 하늘로 넘김
+function showPageOf(cid) {
+  const i = pages.findIndex(list => list.some(c => c.id === cid));
+  if (i >= 0 && i !== page && !full) goPage(i);
+}
+renderSkyNav();
 new ResizeObserver(draw).observe(skyBox);
 draw();
 setInterval(() => { // 달 위치만 1분마다 갱신
@@ -116,6 +161,7 @@ document.addEventListener('click', e => {
 function openModal(cid, starId, push) {
   const c = byId[cid];
   if (!c) return;
+  showPageOf(cid);
   closeTip();
   const idx = state.constellations.indexOf(c);
   const prev = state.constellations[idx - 1], next = state.constellations[idx + 1];

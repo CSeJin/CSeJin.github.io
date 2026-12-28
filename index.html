@@ -30,6 +30,14 @@ extra_css: /assets/css/sky.css
 <div class="sky-stage">
   <div id="sky" class="sky-canvas"></div>
   <div id="sky-tip" class="sky-tip" role="dialog" aria-live="polite" hidden></div>
+  <!-- 하늘 넘기기: 한 하늘에 별자리 5개. 별자리가 5개를 넘으면 화살표가 생김 -->
+  <button type="button" class="sky-arrow prev" id="sky-prev" aria-label="이전 하늘" hidden>‹</button>
+  <button type="button" class="sky-arrow next" id="sky-next" aria-label="다음 하늘" hidden>›</button>
+  <div class="sky-tools" id="sky-tools">
+    <span class="sky-page" id="sky-page" aria-live="polite"></span>
+    <button type="button" class="sky-all" id="sky-all">전체 하늘 보기</button>
+  </div>
+  <button type="button" class="sky-exit" id="sky-exit" hidden>← 돌아가기</button>
   {{ decor }}
 </div>
 
