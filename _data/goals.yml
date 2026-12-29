@@ -310,6 +310,7 @@ goals:
     days_done:
       - '2026-12-22'
       - '2026-12-24'
+      - '2026-12-29'
     day_stars:
       - date: '2026-12-22'
         constellation: scorpius
