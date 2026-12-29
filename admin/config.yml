@@ -75,7 +75,7 @@ collections:
         fields:
           - { label: 별자리 대기열 (진행 순서), name: queue, widget: list, hint: "별자리 도감의 id를 순서대로. 예: scorpius, orion, pegasus" }
           - { label: 배치 시드, name: seed, widget: string, hint: "바꾸면 모든 별자리의 자리가 다시 섞여요." }
-          - { label: 별자리 사이 최소 간격(px), name: gap, widget: number, value_type: int, default: 24 }
+          - { label: 별자리 사이 최소 간격(px), name: gap, widget: number, value_type: int, default: 72, hint: "화면 너비 1440px 기준이에요. 넓은 화면에서는 더 넓어져요." }
           - label: 자리 고정 (선택)
             name: pins
             widget: list

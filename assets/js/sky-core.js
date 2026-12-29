@@ -251,6 +251,9 @@ export function visibleConstellations(state, { max = Infinity } = {}) {
   return shown.filter(c => keep.has(c.id));
 }
 
+// 별자리 사이 최소 간격(px): sky.yml의 gap을 화면 너비 1440px 기준으로 늘리고 줄임 (0.45배~1.6배)
+export const skyGap = (skyCfg, w) => (Number(skyCfg.gap) || 24) * Math.min(1.6, Math.max(0.45, w / 1440));
+
 // 하늘 나누기: 하늘에 나온 별자리(완성 + 진행 중)를 대기열 순서로 한 하늘에 per개씩
 export function skyPages(state, per = 5) {
   const shown = state.constellations.filter(c => c.status !== 'queued');
@@ -270,7 +273,7 @@ export function buildSkySVG(o) {
   const P = {}, bandOf = {};
   bands.forEach((list, i) => {
     const place = placeConstellations(list.map(c => ({ id: c.id, span: c.span, pin: bands.length === 1 ? pins[c.id] : null })), { w, h: bh },
-      { seed: skyCfg.seed || 'sky', gap: Number(skyCfg.gap) || 24, top });
+      { seed: skyCfg.seed || 'sky', gap: skyGap(skyCfg, w), top });
     for (const p of place) { P[p.id] = { ...p, cy: p.cy + i * bh }; bandOf[p.id] = i; }
   });
   const out = [];

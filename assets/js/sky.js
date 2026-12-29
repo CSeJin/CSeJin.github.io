@@ -356,7 +356,7 @@ function renderCards() {
       cards.push(`<article class="gcard${dn === all.length ? ' complete' : ''}">`
         + `<div class="gc-head"><span class="gc-icon" style="background:${tagColor(t)}" aria-hidden="true">${dn === all.length ? '★' : '✦'}</span>`
         + `<div><h4>${esc(n)}</h4><p>별 ${dn}/${all.length}${exam ? ` · ${md(goalDue(exam))} 시험` : ''}</p></div></div>`
-        + `<div class="gc-segs" aria-hidden="true">${all.map(g => `<i${g.done ? ' class="on"' : ''}></i>`).join('')}</div>`
+        + `<div class="gc-segs" aria-hidden="true">${all.map((g, i) => `<i${i < dn ? ' class="on"' : ''}></i>`).join('')}</div>`
         + (link ? `<a class="gc-link" href="${esc(link)}" target="_blank" rel="noopener">▸ 기록 보기</a>` : '')
         + `<ul>${shown.map(g => { const due = goalDue(g); return `<li class="${g.done ? 'done' : ''}"><span class="chk" aria-hidden="true"></span>`
           + `<span class="gi">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(goalItem(g))}</a>` : esc(goalItem(g))}<span class="sr-only">${g.done ? ' (달성)' : ''}</span>`
