@@ -65,7 +65,8 @@ export function normGoals(list) {
 
 // 회차 상태: 못함(missed)은 횟수에 남고 별 없음, 취소(canceled)는 횟수에서 빠짐
 export const DAY_STATUS = { missed: '못함', canceled: '취소' };
-// 반복 목표(진행하는 날이 있음): 취소하지 않은 날을 모두 체크하면 달성, 달성일 = 마지막으로 체크한 날
+// 반복 목표(진행하는 날이 있음): 모든 날에 상태(완료·못함·취소)가 있으면 목표 완료. 못한 날이 있어도 완료.
+// 달성일 = 취소하지 않은 마지막 날. 모든 날을 취소했으면 완료가 아님
 function normRepeat(g) {
   const list = v => [...new Set((Array.isArray(v) ? v : []).map(normDate).filter(Boolean))].sort();
   const days = list(g.days);
@@ -81,8 +82,8 @@ function normRepeat(g) {
   const dd = list(g.days_done).filter(d => days.includes(d) && !off.has(d));
   if (!days.length) return { ...g, days, days_done: dd, day_info: [], repeat: false };
   const active = days.filter(d => !info.some(x => x.date === d && x.status === 'canceled'));
-  const all = active.length > 0 && active.every(d => dd.includes(d));
-  return { ...g, days, days_done: dd, day_info: info, repeat: true, done: all, achieved_at: all ? dd.at(-1) : '' };
+  const all = active.length > 0 && days.every(d => dd.includes(d) || off.has(d));
+  return { ...g, days, days_done: dd, day_info: info, repeat: true, done: all, achieved_at: all ? active.at(-1) : '' };
 }
 
 export const dayInfo = (g, d) => (g.day_info || []).find(x => x.date === d) || { date: d, status: '', note: '' };

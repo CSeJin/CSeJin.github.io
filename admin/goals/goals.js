@@ -129,15 +129,15 @@ function setInfo(g, d, patch) {
   if (x.status || x.note.trim()) g.day_info = [...g.day_info, x].sort((a, b) => a.date < b.date ? -1 : 1);
 }
 const activeDays = g => g.days.filter(d => dayInfo(g, d).status !== 'canceled');
-// 반복 목표(진행하는 날이 있음)는 날마다 달성: 취소하지 않은 날을 모두 체크하면 목표 전체가 달성, 달성일 = 마지막으로 체크한 날
+// 반복 목표(진행하는 날이 있음)는 날마다 달성: 모든 날에 상태(완료·못함·취소)가 있으면 목표 완료(못한 날이 있어도), 달성일 = 취소하지 않은 마지막 날
 // 못함·취소한 날은 완료가 될 수 없음
 function derive(g) {
   g.day_info = g.day_info.filter(x => g.days.includes(x.date));
   g.days_done = g.days_done.filter(d => g.days.includes(d) && !dayInfo(g, d).status);
   if (g.days.length) {
     const act = activeDays(g);
-    const all = act.length > 0 && act.every(d => g.days_done.includes(d));
-    g.done = all; g.achieved_at = all ? g.days_done.at(-1) : '';
+    const all = act.length > 0 && g.days.every(d => g.days_done.includes(d) || dayInfo(g, d).status);
+    g.done = all; g.achieved_at = all ? act.at(-1) : '';
   }
   return g;
 }
@@ -212,7 +212,7 @@ function renderEditor() {
   const rep = g.days.length > 0;
   $('f-done').disabled = rep; $('f-date').disabled = rep;
   $('done-hint').textContent = rep
-    ? `진행하는 날이 있는 목표는 하루씩 달성해요. 아래 '회차 체크'에서 그날을 체크하고 저장하면 별이 하나씩 켜지고, ${g.days.length}일을 모두 체크하면 목표 전체가 달성돼요.`
+    ? `진행하는 날이 있는 목표는 하루씩 달성해요. 아래 '회차 체크'에서 그날을 체크하고 저장하면 별이 하나씩 켜지고, 모든 날에 완료·못함·취소 중 하나를 정하면 목표 전체가 완료돼요(못한 날이 있어도 돼요).`
     : '달성일을 적거나 완료를 켜고 저장하면, 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄면 돼요(달성일도 함께 지워져요).';
   $('f-start').value = g.start || '';
   $('f-due').value = g.due || '';
