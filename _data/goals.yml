@@ -465,6 +465,10 @@ goals:
       - date: '2026-12-29'
         status: missed
         note: claude 2배 이벤트 기간 안에 졸프 끝내야 해서 그렇게 됐슴다
+    day_stars:
+      - date: '2026-12-30'
+        constellation: pegasus
+        star: biham
   - title: 'SAA: 모의고사 공부'
     note: ''
     tags:
