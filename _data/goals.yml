@@ -459,7 +459,12 @@ goals:
       - '2027-01-16'
       - '2027-01-17'
       - '2027-01-18'
-    days_done: []
+    days_done:
+      - '2026-12-30'
+    day_info:
+      - date: '2026-12-29'
+        status: missed
+        note: claude 2배 이벤트 기간 안에 졸프 끝내야 해서 그렇게 됐슴다
   - title: 'SAA: 모의고사 공부'
     note: ''
     tags:
