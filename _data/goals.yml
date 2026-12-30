@@ -18,6 +18,10 @@ goals:
     constellation: ''
     star: ''
     id: g-2026-035
+    day_stars:
+      - date: '2026-12-30'
+        constellation: pegasus
+        star: algenib
   - title: 'PCCP: 1주차: 배열, 해시, 스택'
     note: ''
     tags:
