@@ -13,6 +13,7 @@ goals:
       - '2027-01-01'
     days_done:
       - '2026-12-30'
+      - '2026-12-31'
     created: '2026-12-30'
     link: ''
     constellation: ''
