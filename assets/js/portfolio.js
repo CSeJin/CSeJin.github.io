@@ -3,6 +3,7 @@
 // 2) [data-count]   화면에 들어오면 0부터 숫자가 굴러 올라감 (지금 디자인에서는 안 씀)
 // 3) 예전 팝업 주소  #p-<slug>로 들어오면 상세 페이지로 이동
 // 4) 상단 메뉴      스크롤하면 그림자가 생기고, 지금 보고 있는 섹션의 메뉴·눈금 목차가 표시됨
+// 5) 프로필 카드    화면 세로 가운데에 고정
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
@@ -84,4 +85,13 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   update();
+
+  // 5) 프로필 카드를 화면 세로 가운데에 고정: 카드 높이의 절반을 CSS 변수로 넘김
+  const side = document.querySelector('.pf-side');
+  const card = side && side.querySelector('.pf-card');
+  if (card) {
+    const measure = () => side.style.setProperty('--card-half', card.offsetHeight / 2 + 'px');
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(card); else addEventListener('resize', measure);
+  }
 }

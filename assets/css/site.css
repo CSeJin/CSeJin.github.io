@@ -75,8 +75,9 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
 @media (prefers-reduced-motion:no-preference){.pf-ruler a::before{transition:width .15s ease-out}}
 
 /* 고정 요소: 왼쪽 프로필 카드 */
-.pf-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:64px;align-items:start;padding-top:28px}
-.pf-side{position:sticky;top:calc(var(--top-h) + 24px)}
+.pf-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:64px;align-items:start}
+/* 카드는 메뉴바 아래 화면의 세로 가운데에 고정. --card-half(카드 높이의 절반)는 portfolio.js가 재서 넣음 */
+.pf-side{position:sticky;top:max(calc(var(--top-h) + 16px),calc((100svh + var(--top-h)) / 2 - var(--card-half,200px)))}
 .pf-card{border:1px solid #d9d6ec;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(20,20,90,.08)}
 .pf-face{background:var(--lav);padding:34px 20px 30px;text-align:center;color:var(--navy)}
 .pf-avatar{position:relative;width:148px;height:148px;margin:0 auto 22px;border-radius:50%;background:#eceafb;border:1px solid #a9a5d6;display:grid;place-items:center;overflow:hidden}
@@ -95,7 +96,8 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
 .pf-icons svg{width:17px;height:17px;fill:var(--navy)}
 
 /* 첫 화면 */
-.pf-hero{padding:10px 0 64px}
+/* 첫 화면: 메뉴바 아래 한 화면을 다 쓰고 글을 세로 가운데에 두어 여백을 넉넉하게 (카드와 같은 높이 중심) */
+.pf-hero{min-height:calc(100svh - var(--top-h));display:flex;flex-direction:column;justify-content:center;padding:48px 0}
 .pf-eyebrow{margin:0 0 10px;font-size:clamp(19px,2vw,26px);font-weight:500;color:#4b4880}
 .pf-hero h1{margin:0;font-size:clamp(34px,4.2vw,52px);line-height:1.28;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .pf-points{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:12px}
@@ -311,10 +313,10 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
   .pf-top .w{justify-content:center}
   .pf-top nav{gap:0 22px}
   .pf-top nav a{font-size:13px}
-  .pf-layout{grid-template-columns:1fr;gap:28px;padding-top:20px}
+  .pf-layout{grid-template-columns:1fr;gap:28px;padding-top:40px}
   .pf-side{position:static;max-width:320px;width:100%;margin:0 auto}
   .pf-avatar{width:120px;height:120px}
-  .pf-hero{padding:0 0 40px}
+  .pf-hero{min-height:0;padding:16px 0 40px}
   .pf-points li{font-size:15px}
   .pr-top{flex-direction:column;gap:2px}
   .pr-line{grid-template-columns:1fr;gap:2px}
