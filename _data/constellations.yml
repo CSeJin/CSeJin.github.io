@@ -101,29 +101,46 @@ constellations:
       - { a: scheat, b: matar }
     order: [markab, scheat, alpheratz, algenib, homam, biham, enif, matar]
 
-  # 두 형제의 머리 카스토르·폴룩스에서 발끝까지 두 줄. 좌표는 실제 적경·적위로 잡았어요.
+  # IAU 표준 선 모양(별 16, 선 15). 이름 없는 별은 그리스 문자. 좌표는 실제 적경·적위로 잡았어요.
   - id: gemini
     name: 쌍둥이자리
     name_en: Gemini
-    span: 0.32
+    span: 0.38
     stars:
-      - { id: castor, name: 카스토르, name_en: Castor, x: 0.19, y: 0.18, mag: 1.6 }
-      - { id: pollux, name: 폴룩스, name_en: Pollux, x: 0.08, y: 0.33, mag: 1.1 }
-      - { id: mebsuta, name: 메브수타, name_en: Mebsuta, x: 0.64, y: 0.47, mag: 3.1 }
-      - { id: wasat, name: 와사트, name_en: Wasat, x: 0.30, y: 0.59, mag: 3.5 }
-      - { id: tejat, name: 테자트, name_en: Tejat, x: 0.84, y: 0.57, mag: 2.9 }
-      - { id: mekbuda, name: 메크부다, name_en: Mekbuda, x: 0.45, y: 0.65, mag: 3.8 }
-      - { id: propus, name: 프로푸스, name_en: Propus, x: 0.92, y: 0.56, mag: 3.3 }
-      - { id: alhena, name: 알헤나, name_en: Alhena, x: 0.71, y: 0.82, mag: 1.9 }
+      - { id: castor, name: 카스토르, name_en: Castor, x: 0.20, y: 0.16, mag: 1.6 }
+      - { id: tau, name: 타우, name_en: Tau Gem, x: 0.40, y: 0.23, mag: 4.4 }
+      - { id: theta, name: 세타, name_en: Theta Gem, x: 0.55, y: 0.08, mag: 3.6 }
+      - { id: iota, name: 이오타, name_en: Iota Gem, x: 0.27, y: 0.32, mag: 3.8 }
+      - { id: upsilon, name: 웁실론, name_en: Upsilon Gem, x: 0.17, y: 0.35, mag: 4.1 }
+      - { id: pollux, name: 폴룩스, name_en: Pollux, x: 0.09, y: 0.30, mag: 1.1 }
+      - { id: kappa, name: 카파, name_en: Kappa Gem, x: 0.09, y: 0.45, mag: 3.6 }
+      - { id: mebsuta, name: 메브수타, name_en: Mebsuta, x: 0.64, y: 0.43, mag: 3.0 }
+      - { id: tejat, name: 테자트, name_en: Tejat, x: 0.83, y: 0.52, mag: 2.9 }
+      - { id: propus, name: 프로푸스, name_en: Propus, x: 0.91, y: 0.52, mag: 3.3 }
+      - { id: nu, name: 뉴, name_en: Nu Gem, x: 0.78, y: 0.62, mag: 4.1 }
+      - { id: wasat, name: 와사트, name_en: Wasat, x: 0.31, y: 0.56, mag: 3.5 }
+      - { id: mekbuda, name: 메크부다, name_en: Mekbuda, x: 0.46, y: 0.61, mag: 3.8 }
+      - { id: alhena, name: 알헤나, name_en: Alhena, x: 0.71, y: 0.78, mag: 1.9 }
+      - { id: lambda, name: 람다, name_en: Lambda Gem, x: 0.32, y: 0.77, mag: 3.6 }
+      - { id: alzirr, name: 알지르, name_en: Alzirr, x: 0.64, y: 0.92, mag: 3.4 }
     edges:
-      - { a: castor, b: pollux }
-      - { a: castor, b: mebsuta }
-      - { a: mebsuta, b: tejat }
-      - { a: tejat, b: propus }
-      - { a: pollux, b: wasat }
+      - { a: castor, b: tau }
+      - { a: theta, b: tau }
+      - { a: tau, b: iota }
+      - { a: iota, b: upsilon }
+      - { a: upsilon, b: pollux }
+      - { a: upsilon, b: kappa }
+      - { a: upsilon, b: wasat }
       - { a: wasat, b: mekbuda }
       - { a: mekbuda, b: alhena }
-    order: [castor, pollux, mebsuta, wasat, tejat, mekbuda, propus, alhena]
+      - { a: wasat, b: lambda }
+      - { a: lambda, b: alzirr }
+      - { a: tau, b: mebsuta }
+      - { a: mebsuta, b: tejat }
+      - { a: tejat, b: propus }
+      - { a: mebsuta, b: nu }
+    order: [castor, tau, theta, iota, upsilon, pollux, kappa, mebsuta, tejat, propus, nu, wasat, mekbuda, alhena, lambda, alzirr]
+
 
   # 저울 접시 네 별. 좌표는 실제 적경·적위로 잡았어요.
   - id: libra
@@ -149,11 +166,11 @@ constellations:
     span: 0.32
     stars:
       - { id: alpheratz, name: 알페라츠, name_en: Alpheratz, x: 0.92, y: 0.75, mag: 2.1 }
-      - { id: delta, name: 델타, name_en: Delta Andromedae, x: 0.67, y: 0.70, mag: 3.3 }
+      - { id: delta, name: 델타, name_en: Delta And, x: 0.67, y: 0.70, mag: 3.3 }
       - { id: mirach, name: 미라크, name_en: Mirach, x: 0.44, y: 0.53, mag: 2.1 }
       - { id: almach, name: 알마크, name_en: Almach, x: 0.08, y: 0.25, mag: 2.1 }
-      - { id: mu, name: 뮤, name_en: Mu Andromedae, x: 0.53, y: 0.43, mag: 3.9 }
-      - { id: nu, name: 뉴, name_en: Nu Andromedae, x: 0.58, y: 0.34, mag: 4.5 }
+      - { id: mu, name: 뮤, name_en: Mu And, x: 0.53, y: 0.43, mag: 3.9 }
+      - { id: nu, name: 뉴, name_en: Nu And, x: 0.58, y: 0.34, mag: 4.5 }
     edges:
       - { a: alpheratz, b: delta }
       - { a: delta, b: mirach }
