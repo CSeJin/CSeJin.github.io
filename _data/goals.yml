@@ -55,7 +55,7 @@ goals:
     day_info:
       - date: '2026-12-31'
         note: SAA를 희생해서 오늘 다 끝냈슴미다
-  - title: 'PCCP: 1주차: 배열, 해시, 스택'
+  - title: 'PCCP: 1주차: python 기초 문법'
     note: ''
     tags:
       - 자격증
@@ -73,6 +73,7 @@ goals:
     days_done:
       - '2026-12-29'
       - '2026-12-30'
+      - '2026-12-31'
     created: '2026-12-29'
     link: ''
     constellation: ''
