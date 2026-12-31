@@ -1,4 +1,17 @@
 goals:
+  - title: 'github blog: 포트폴리오 페이지 디자인 개선'
+    note: ''
+    tags:
+      - 취업준비
+    done: true
+    achieved_at: '2027-01-01'
+    start: ''
+    due: ''
+    created: '2027-01-01'
+    link: ''
+    constellation: ''
+    star: ''
+    id: g-2027-001
   - title: 'Pillmate: 6단계 운영 자동화'
     note: 데이터 언제 재수집하고 자동화 테스트하냐... 시간과 정신의 방 on
     tags:
