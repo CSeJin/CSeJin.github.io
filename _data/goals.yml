@@ -1,4 +1,27 @@
 goals:
+  - title: 'Pillmate: 6단계 운영 자동화'
+    note: 데이터 언제 재수집하고 자동화 테스트하냐... 시간과 정신의 방 on
+    tags:
+      - 프로젝트
+    done: false
+    achieved_at: ''
+    start: '2026-12-31'
+    due: '2027-01-03'
+    days:
+      - '2026-12-31'
+      - '2027-01-01'
+      - '2027-01-02'
+      - '2027-01-03'
+    days_done:
+      - '2026-12-31'
+    created: '2026-12-31'
+    link: ''
+    constellation: ''
+    star: ''
+    day_info:
+      - date: '2026-12-31'
+        note: 오늘은 재수집만 함
+    id: g-2026-036
   - title: 'Pillmate: 5단계 - FE 구축'
     note: ''
     tags:
