@@ -125,12 +125,13 @@ collections:
                   - { label: 별 id, name: b, widget: string }
               - { label: 점등 순서 (별 id), name: order, widget: list, required: false, hint: "비워 두면 별 목록 순서. 선을 따라가도록 적으면 별이 켜질 때마다 선이 이어져요." }
 
-  # ---------- 프로젝트: 카드 + 팝업 본문 ----------
-  # 카드에 보이는 순서: 대표 이미지 | 제목 · 기간 → 팀 배지 → 한 줄 설명 → 역할(2줄) → 핵심 성과 → 내 파트 기술
+  # ---------- 프로젝트: 포트폴리오 카드 + 상세 페이지(/projects/주소/) ----------
+  # 카드: 대표 이미지 | 제목 · 기간 → 팀 배지 → 한 줄 설명 → 역할(2줄) → 핵심 성과 → 내 파트 기술
+  # 상세: 팀 배지 · 제목 · 정보 4칸 · 소개 · 링크 · 전체 기술 | 시연 영상 / 발표 자료 → 섹션들 → 다음 프로젝트
   - name: projects
     label: 프로젝트
     label_singular: 프로젝트
-    description: "포트폴리오 Projects 카드와, 카드를 눌렀을 때 뜨는 팝업 본문이에요. 카드는 '대표 이미지 | 제목 → 팀 배지 → 한 줄 설명 → 역할 → 핵심 성과 → 내 파트 기술' 순서로 보여요."
+    description: "포트폴리오 Projects 카드와, 카드를 누르면 열리는 상세 페이지(/projects/주소/)예요. 위쪽 칸은 카드, '상세 페이지' 표시가 붙은 칸은 상세 페이지에 보여요."
     folder: _projects
     create: true
     delete: true
@@ -141,23 +142,117 @@ collections:
     summary: "{{order}}. {{title}}{{published | ternary('', ' (비공개)')}}"
     sortable_fields: [order, title]
     fields:
-      - { label: 제목, name: title, widget: string }
-      - { label: 파일 이름 (영문 소문자와 -), name: slug, widget: string, pattern: ['^[a-z0-9-]+$', '영문 소문자, 숫자, -만 쓸 수 있어요'], hint: "예: pillmate. 주소가 /portfolio/#p-pillmate 가 돼요" }
+      # --- 기본 ---
+      - { label: 제목, name: title, widget: string, hint: "카드 대표 이미지가 없을 때는 ':' 앞부분이 빈 칸에 들어가요." }
+      - { label: 파일 이름 (영문 소문자와 -), name: slug, widget: string, pattern: ['^[a-z0-9-]+$', '영문 소문자, 숫자, -만 쓸 수 있어요'], hint: "예: pillmate. 상세 페이지 주소가 /projects/pillmate/ 가 돼요. 한 번 정하면 바꾸지 마세요." }
       - { label: 공개, name: published, widget: boolean, default: true, hint: "끄면 사이트에 나오지 않아요 (초안)" }
-      - { label: 순서 (작을수록 앞), name: order, widget: number, value_type: int, default: 1 }
-      - { label: 대표 이미지, name: thumb, widget: image, required: false, hint: "카드 왼쪽에 보여요. 비워 두면 제목이 들어간 빈 칸이 보여요. 가로가 긴 사진(약 3:2)이 잘 맞아요." }
-      - { label: 기간, name: period, widget: string, hint: "예: 2026.04 – 2026.12. 제목 오른쪽에 보여요." }
-      - { label: 팀 배지 (카드에 보임), name: badge, widget: string, required: false, hint: "제목 바로 아래 배지. 예: 5인 팀 프로젝트, 개인 프로젝트" }
-      - { label: 한 줄 설명 (카드에 보임), name: summary, widget: text }
-      - { label: 역할 (카드에 보임), name: roles, widget: list, required: false, max: 2, hint: "2줄까지. '~구축', '~개선'처럼 끝맺으면 깔끔해요. 예: 로컬 실험 환경 및 장애 주입기 구축" }
-      - { label: 핵심 성과 한 줄 (카드에 보임), name: highlight, widget: string, required: false, hint: "**숫자**처럼 별 두 개로 감싸면 남색 굵은 글씨가 돼요. 예: 성분 연결률 **99.3%** 달성" }
-      - { label: 내 파트 기술 (카드에 보임), name: my_stack, widget: list, required: false, hint: "쉼표로 구분: Python, Airflow. 비워 두면 아래 '전체 기술'이 카드에 보여요." }
-      - { label: 팀 (팝업·상세에 보임), name: team, widget: string, required: false, hint: "예: 3인 협업 (졸업 프로젝트). 팝업 위쪽에 기간과 함께 보여요." }
-      - { label: 전체 기술 (팝업에 보임), name: stack, widget: list, hint: "쉼표로 구분: Python, Airflow" }
-      - { label: 내 역할 자세히 (상세 페이지), name: role, widget: text, required: false, hint: "/projects/주소/ 상세 페이지에 보여요. 카드에는 위의 '역할'이 보여요." }
-      - { label: 성과 목록 (상세 페이지), name: results, widget: list, required: false }
-      - { label: GitHub 주소, name: github, widget: string, required: false }
-      - { label: 본문 (팝업에 보임), name: body, widget: markdown, required: false }
+      - { label: 순서 (작을수록 앞), name: order, widget: number, value_type: int, default: 1, hint: "상세 페이지 맨 아래 '다음 프로젝트'도 이 순서를 따라요." }
+      - { label: 기간, name: period, widget: string, hint: "예: 2026.04 – 2026.12" }
+      - { label: 팀 배지, name: badge, widget: string, required: false, hint: "카드와 상세 페이지 제목 위. 예: 5인 팀 프로젝트, 개인 프로젝트" }
+      # --- 카드 ---
+      - { label: "카드: 대표 이미지", name: thumb, widget: image, required: false, hint: "비워 두면 시연 영상의 YouTube 썸네일을, 그것도 없으면 제목이 든 빈 칸을 보여 줘요. 약 3:2 비율이 잘 맞아요." }
+      - { label: "카드: 한 줄 설명", name: summary, widget: text, hint: "상세 페이지 '소개'를 비워 두면 여기 글이 대신 들어가요." }
+      - { label: "카드: 역할", name: roles, widget: list, required: false, max: 2, hint: "2줄까지. '~구축', '~개선'처럼 끝맺으면 깔끔해요." }
+      - { label: "카드: 핵심 성과 한 줄", name: highlight, widget: string, required: false, hint: "**숫자**처럼 별 두 개로 감싸면 남색 굵은 글씨가 돼요." }
+      - { label: "카드: 내 파트 기술", name: my_stack, widget: list, required: false, hint: "쉼표로 구분. 비워 두면 '전체 기술'이 카드에 보여요." }
+      # --- 상세 페이지: 위쪽 ---
+      - { label: "상세 페이지: 인원", name: team, widget: string, required: false, hint: "정보 4칸 중 둘째. 예: 5인 협업, 1인 개발" }
+      - { label: "상세 페이지: 주제", name: topic, widget: string, required: false, hint: "정보 4칸 중 셋째. 예: 장애 주입 · 자동 판정" }
+      - { label: "상세 페이지: 소속·성격", name: context, widget: string, required: false, hint: "정보 4칸 중 넷째. 예: 졸업 프로젝트, AWS SBG 컨테이너 미니 프로젝트" }
+      - { label: "상세 페이지: 소개", name: intro, widget: text, required: false, hint: "제목 아래 문단. **굵게**를 쓸 수 있어요. 비워 두면 '카드: 한 줄 설명'이 들어가요." }
+      - { label: "상세 페이지: 전체 기술", name: stack, widget: list, hint: "쉼표로 구분: Python, Airflow" }
+      - { label: "상세 페이지: GitHub 주소", name: github, widget: string, required: false, hint: "소개 아래 'GitHub 저장소 ↗' 링크" }
+      - label: "상세 페이지: 링크 더 보기"
+        name: links
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        hint: "GitHub 옆에 이어서 보여요. 예: 기술 블로그 글, 배포 사이트"
+        fields:
+          - { label: 글자, name: label, widget: string }
+          - { label: 주소, name: url, widget: string }
+      # --- 상세 페이지: 영상 / 발표 자료 ---
+      - { label: "시연 영상: YouTube 주소", name: video, widget: string, required: false, hint: "youtu.be/..., youtube.com/watch?v=... 아무 형식이나 붙여 넣으면 돼요. 영상과 발표 자료가 둘 다 있으면 탭으로 바꿔 볼 수 있어요." }
+      - { label: "시연 영상: 설명", name: video_caption, widget: string, required: false, hint: "영상 아래 한 줄" }
+      - { label: "발표 자료: 파일 올리기 (PDF 권장)", name: slides_file, widget: file, required: false, hint: "PDF는 페이지 안에서 바로 넘겨 볼 수 있어요. PPTX도 되지만 Microsoft 오피스 뷰어로 열려 조금 느려요. 아래 주소보다 이 파일이 먼저 쓰여요." }
+      - { label: "발표 자료: 주소", name: slides_url, widget: string, required: false, hint: "Google Slides는 '공유 → 링크가 있는 모든 사용자'로 바꾼 뒤 주소를 붙여 넣어요. PDF·PPTX 파일 주소도 돼요." }
+      - { label: "발표 자료: 설명", name: slides_caption, widget: string, required: false }
+      # --- 상세 페이지: 섹션 ---
+      - label: "상세 페이지: 섹션"
+        name: sections
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.label}} {{fields.title}}"
+        hint: "섹션마다 왼쪽에 제목, 오른쪽에 블록이 위에서부터 쌓여요. 비워 두면 아래 '본문'의 ## 제목마다 섹션으로 나눠 보여 줘요."
+        fields:
+          - { label: 작은 라벨 (영문), name: label, widget: string, required: false, hint: "제목 위 작은 글씨. 예: PROBLEM, APPROACH, VERIFICATION, TROUBLESHOOTING, LIMITS" }
+          - { label: 제목, name: title, widget: text, hint: "줄을 바꾸면 화면에서도 줄이 바뀌어요. 두 줄 정도가 보기 좋아요." }
+          - label: 블록
+            name: blocks
+            widget: list
+            typeKey: type
+            types:
+              - label: 글 (표·목록·코드 가능)
+                name: text
+                summary: "{{fields.body | truncate(40)}}"
+                fields:
+                  - { label: 글, name: body, widget: markdown, hint: "표를 넣으면 맨 오른쪽 칸이 결과 칸으로 강조돼요." }
+              - label: 라벨 목록 (왼쪽 굵은 이름 + 설명)
+                name: rows
+                fields:
+                  - label: 줄
+                    name: items
+                    widget: list
+                    summary: "{{fields.key}}"
+                    fields:
+                      - { label: 이름, name: key, widget: string, hint: "예: 멱등성" }
+                      - { label: 설명, name: text, widget: text, hint: "`코드`, **굵게**를 쓸 수 있어요." }
+              - label: 흐름 (단계 → 단계)
+                name: flow
+                fields:
+                  - { label: 단계, name: steps, widget: list, hint: "쉼표로 구분: PRECHECK, INJECTING, JUDGING" }
+                  - { label: 마지막 단계 남색 강조, name: highlight_last, widget: boolean, default: true }
+              - label: 판정 상자 (번호 + 결과)
+                name: checks
+                fields:
+                  - { label: 상자 제목, name: title, widget: string, required: false, hint: "예: 판정 순서, 검증기 단위 테스트" }
+                  - label: 줄
+                    name: items
+                    widget: list
+                    summary: "{{fields.text}} → {{fields.result}}"
+                    fields:
+                      - { label: 내용, name: text, widget: string }
+                      - { label: 결과 (오른쪽), name: result, widget: string }
+                      - { label: 결과 색, name: tone, widget: select, default: next, options: [{ label: 빨강 (실패·거부), value: fail }, { label: 노랑 (보류), value: hold }, { label: 초록 (통과·허용), value: ok }, { label: 남색 (기본), value: next }] }
+              - label: 비교 카드 (두 칸)
+                name: compare
+                fields:
+                  - { label: 두 칸 사이 화살표, name: arrow, widget: boolean, default: false, hint: "켜면 '결과 → 원인'처럼, 끄면 '현재 구현 | 앞으로'처럼 나란히" }
+                  - label: 칸
+                    name: items
+                    widget: list
+                    max: 3
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: 라벨, name: label, widget: string, hint: "예: 한 번의 실험 결과, 현재 구현" }
+                      - { label: 큰 글씨 (선택), name: value, widget: string, required: false, hint: "예: 중복 2,702건. 비우면 라벨이 작은 배지로 보여요." }
+                      - { label: 설명 (선택), name: text, widget: text, required: false }
+                      - { label: 모양, name: tone, widget: select, default: next, options: [{ label: 빨강 (문제), value: bad }, { label: 연보라 (원인·해결), value: soft }, { label: 남색 배지 (현재), value: now }, { label: 기본, value: next }] }
+              - label: 링크 줄
+                name: links
+                fields:
+                  - label: 링크
+                    name: items
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: 글자, name: label, widget: string, hint: "예: 장애 시나리오 YAML" }
+                      - { label: 주소, name: url, widget: string }
+      # --- 그 밖 ---
+      - { label: 본문 (섹션이 없을 때 보임), name: body, widget: markdown, required: false, hint: "## 제목마다 한 섹션이 돼요. '섹션'을 채우면 이 본문 대신 섹션이 보여요." }
+      - { label: 내 역할 자세히 (메모), name: role, widget: text, required: false, hint: "지금 화면에는 안 보여요." }
+      - { label: 성과 목록 (메모), name: results, widget: list, required: false, hint: "지금 화면에는 안 보여요." }
 
   # ---------- 내 정보: 프로필 카드, 첫 화면, What I did, Awards ----------
   - name: profile

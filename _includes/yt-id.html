@@ -1,0 +1,5 @@
+{% comment %}
+  YouTube 주소에서 영상 id만 꺼내 yt_id 변수에 담아요.
+  예: https://youtu.be/ID, https://www.youtube.com/watch?v=ID, /shorts/ID, /embed/ID, 또는 id 11자리만
+  사용: {% include yt-id.html url=page.video %} 다음에 {{ yt_id }}
+{% endcomment %}{% assign yt_id = "" %}{% assign yt_u = include.url | default: "" | strip %}{% if yt_u contains "youtu.be/" %}{% assign yt_id = yt_u | split: "youtu.be/" | last | split: "?" | first %}{% elsif yt_u contains "/shorts/" %}{% assign yt_id = yt_u | split: "/shorts/" | last | split: "?" | first %}{% elsif yt_u contains "/embed/" %}{% assign yt_id = yt_u | split: "/embed/" | last | split: "?" | first %}{% elsif yt_u contains "v=" %}{% assign yt_id = yt_u | split: "v=" | last | split: "&" | first %}{% elsif yt_u.size == 11 %}{% assign yt_id = yt_u %}{% endif %}

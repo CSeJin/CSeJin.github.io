@@ -4,7 +4,7 @@ published: true
 title: "Pillmate: Agentic RAG 기반 일반의약품 복약 추천"
 order: 3
 period: 2026.04 – 2026.12
-team: DE / AI / WEB 3개 파트 협업 (졸업 프로젝트)
+team: DE / AI / WEB 3개 파트 협업
 summary: 증상과 복용 중인 약을 말하면, 같이 먹어도 되는지 근거 문장과 출처와 함께 알려주는 일반의약품 복약 챗봇
 role: DE 파트 전반(수집·정제, S3 데이터레이크, Neo4j 약물 그래프, 병용 주의 추출 ETL, Airflow 파이프라인·배포 자동화), AI 파트 일부
 stack: [Python, Airflow, AWS S3, Neo4j, PostgreSQL, Docker]
@@ -20,6 +20,11 @@ roles:
 highlight: 병용 주의 관계 **11,284개** 추가(DUR 대비 약 9배), 성분 연결률 **99.3%** 달성
 my_stack: [Python, Airflow, AWS S3, Neo4j, Docker]
 thumb: ''
+# ---------- 상세 페이지 (섹션을 비워 두면 본문의 ## 제목마다 섹션으로 나뉘어요) ----------
+context: 졸업 프로젝트
+video: ''
+slides_url: ''
+slides_file: ''
 ---
 
 ## 증상

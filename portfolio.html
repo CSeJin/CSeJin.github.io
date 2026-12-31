@@ -61,7 +61,7 @@ hide_footer: true
       {% endif %}
     </section>
 
-    <!-- 프로젝트: 카드를 누르면 팝업으로 본문이 열림 -->
+    <!-- 프로젝트: 카드를 누르면 상세 페이지(/projects/주소/)로 이동 -->
     <section class="pf-screen" id="projects">
       <div class="pf-sec-h" data-reveal><h2><em>Projects</em></h2></div>
       <div class="pf-projects">
@@ -71,8 +71,9 @@ hide_footer: true
         {% assign period = pr.period | strip %}
         {% if pr.summary %}{% assign blurb = pr.summary %}{% else %}{% assign blurb = pr.content | strip_html | strip_newlines | truncate: 110 %}{% endif %}
         {% if pr.my_stack and pr.my_stack.size > 0 %}{% assign tags = pr.my_stack %}{% else %}{% assign tags = pr.stack %}{% endif %}
-        <button type="button" class="pr" data-reveal data-open="pm" data-slug="{{ pr.slug }}" data-title="{{ pr.title | escape }}" data-meta="{{ period | escape }}{% if pr.team %} · {{ pr.team | escape }}{% endif %}" data-stack="{{ pr.stack | join: '|' | escape }}">
-          <span class="pr-thumb">{% if pr.thumb and pr.thumb != "" %}<img src="{{ pr.thumb | relative_url }}" alt="" loading="lazy">{% else %}<span class="pr-ph">{{ pr.title | split: ':' | first }}</span>{% endif %}</span>
+        {% include yt-id.html url=pr.video %}
+        <a class="pr" data-reveal data-slug="{{ pr.slug }}" href="{{ pr.url | relative_url }}">
+          <span class="pr-thumb">{% if pr.thumb and pr.thumb != "" %}<img src="{{ pr.thumb | relative_url }}" alt="" loading="lazy">{% elsif yt_id != "" %}<img src="https://i.ytimg.com/vi/{{ yt_id }}/hqdefault.jpg" alt="" loading="lazy">{% else %}<span class="pr-ph">{{ pr.title | split: ':' | first }}</span>{% endif %}</span>
           <span class="pr-body">
             <span class="pr-top"><h3>{{ pr.title }}</h3><span class="pr-period">{{ period }}</span></span>
             {% if pr.badge %}<span class="pr-badge">{{ pr.badge }}</span>{% endif %}
@@ -88,12 +89,9 @@ hide_footer: true
               <span class="pr-more">자세히 보기 →</span>
             </span>
           </span>
-        </button>
+        </a>
         {% endfor %}
       </div>
-      {% comment %} 팝업에 넣을 본문 (관리자 화면에서 쓴 마크다운을 Jekyll이 HTML로 바꾼 것) {% endcomment %}
-      {% for pr in projects %}<template id="pt-{{ pr.slug }}">{{ pr.content }}</template>
-      {% endfor %}
     </section>
 
     <!-- 학력 → 대외활동 → 자격증 -->
@@ -133,16 +131,5 @@ hide_footer: true
     </footer>
   </main>
 </div>
-
-<!-- 프로젝트 팝업: 카드를 누르면 해당 프로젝트의 본문을 채워 넣음 -->
-<dialog class="pm" id="pm" aria-labelledby="pm-title">
-  <div class="pm-head">
-    <div><div class="meta" id="pm-meta"></div><h2 id="pm-title"></h2><div class="pm-tags" id="pm-tags"></div></div>
-    <button type="button" class="pm-x" data-close aria-label="닫기">×</button>
-  </div>
-  <div class="pm-body">
-    <article class="prose" id="pm-content"></article>
-  </div>
-</dialog>
 
 <script src="{{ '/assets/js/portfolio.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

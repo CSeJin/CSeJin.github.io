@@ -4,7 +4,7 @@ published: true
 title: "KU Smart Walking Tour: 서버리스 아키텍처 리팩터링"
 order: 2
 period: 2026.10 – 2026.12
-team: 3인 협업 (소프트웨어 아키텍처 텀 프로젝트)
+team: 3인 협업
 summary: 운영 중인 도보 관광 서비스의 AWS 서버리스 백엔드를, API는 그대로 둔 채 유지보수성과 데이터 정합성 중심으로 리팩터링
 role: 데이터 정합성(걷기 기록 중복, 가입·탈퇴 중 실패), 외부 의존 격리와 가용성, 품질 시나리오 검증과 dev 실측
 stack: [Node.js, AWS Lambda, API Gateway, DynamoDB, Cognito, SST, Jest]
@@ -20,6 +20,11 @@ roles:
 highlight: 재전송 시 걷기 거리 **1회 반영** 보장, 날씨 요청 실패 **11/40 → 0/40** 감소
 my_stack: [Node.js, AWS Lambda, DynamoDB, Cognito, Jest]
 thumb: ''
+# ---------- 상세 페이지 (섹션을 비워 두면 본문의 ## 제목마다 섹션으로 나뉘어요) ----------
+context: 소프트웨어 아키텍처 텀 프로젝트
+video: ''
+slides_url: ''
+slides_file: ''
 ---
 
 ## 증상

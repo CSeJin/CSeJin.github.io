@@ -1,7 +1,7 @@
 // 포트폴리오 동작 (라이브러리 없이)
 // 1) [data-reveal]  화면에 들어오면 아래에서 위로 떠오름
 // 2) [data-count]   화면에 들어오면 0부터 숫자가 굴러 올라감 (지금 디자인에서는 안 씀)
-// 3) [data-open]    프로젝트 카드를 누르면 팝업(dialog)이 열림
+// 3) 예전 팝업 주소  #p-<slug>로 들어오면 상세 페이지로 이동
 // 4) 상단 메뉴      스크롤하면 그림자가 생기고, 지금 보고 있는 섹션의 메뉴·눈금 목차가 표시됨
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,48 +42,11 @@
     count.observe(el);
   });
 
-  // 3) 프로젝트 팝업: 카드의 slug로 <template id="pt-slug">의 본문을 꺼내 채움
-  //    주소 끝에 #p-<slug>를 붙여 두므로, 그 주소로 들어오면 바로 열림
-  const pm = document.getElementById('pm');
-  if (pm) {
-    const $ = (id) => document.getElementById(id);
-    let opener = null;
-    const open = (btn, push) => {
-      opener = btn;
-      $('pm-title').textContent = btn.dataset.title || '';
-      $('pm-meta').textContent = btn.dataset.meta || '';
-      const tags = $('pm-tags');
-      tags.replaceChildren(...(btn.dataset.stack || '').split('|').filter(Boolean).map((t) => {
-        const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; return s;
-      }));
-      const tpl = document.getElementById('pt-' + btn.dataset.slug);
-      const box = $('pm-content');
-      box.replaceChildren();
-      if (tpl && tpl.content.childNodes.length && tpl.innerHTML.trim()) box.append(tpl.content.cloneNode(true));
-      else { const p = document.createElement('p'); p.className = 'pm-empty'; p.textContent = '아직 정리 중인 프로젝트예요.'; box.append(p); }
-      box.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
-      box.querySelectorAll('img').forEach((img) => { img.loading = 'lazy'; });
-      if (!pm.open) pm.showModal();
-      document.documentElement.classList.add('pm-open');
-      pm.querySelector('.pm-body').scrollTop = 0;
-      if (push) history.replaceState(null, '', '#p-' + btn.dataset.slug);
-    };
-    const cards = [...document.querySelectorAll('[data-open="pm"]')];
-    cards.forEach((btn) => btn.addEventListener('click', () => open(btn, true)));
-    pm.addEventListener('close', () => {
-      document.documentElement.classList.remove('pm-open');
-      if (location.hash.startsWith('#p-')) history.replaceState(null, '', location.pathname + location.search);
-      opener && opener.focus();
-    });
-    pm.querySelector('[data-close]').addEventListener('click', () => pm.close());
-    pm.addEventListener('click', (e) => { if (e.target === pm) pm.close(); });
-    const fromHash = () => {
-      const slug = decodeURIComponent(location.hash.slice(3));
-      const btn = location.hash.startsWith('#p-') && cards.find((b) => b.dataset.slug === slug);
-      if (btn) open(btn, false);
-    };
-    addEventListener('hashchange', fromHash);
-    fromHash();
+  // 3) 예전 팝업 주소(#p-<slug>)로 들어오면 그 프로젝트의 상세 페이지로 보냄
+  if (location.hash.startsWith('#p-')) {
+    const slug = decodeURIComponent(location.hash.slice(3));
+    const card = [...document.querySelectorAll('.pr[data-slug]')].find((a) => a.dataset.slug === slug);
+    if (card) location.replace(card.href);
   }
 
   // 4) 상단 메뉴 + 오른쪽 눈금 목차 + 모바일 진행 막대

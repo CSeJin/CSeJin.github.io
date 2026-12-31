@@ -10,7 +10,7 @@ collections:
 
 defaults:
   - scope: { path: "", type: projects }
-    values: { layout: project }
+    values: { layout: project, body_class: "pf pd-page", hide_nav: true, hide_footer: true }
 
 exclude:
   - README.md
