@@ -13,6 +13,13 @@ results:
   - 서버 종료 중 주문 실패 0건
   - 증권사 지연·단절에서 중복 체결 0건
   - 순서 역전 8회에도 평균 매입가 오류 0건
+badge: 5인 팀 프로젝트
+roles:
+  - 로컬 실험 환경 및 장애 주입기 구축
+  - 네트워크 장애 시나리오 설계 및 실험 사전 점검·리허설 운영
+highlight: 장애 5종 주입 시 **주문 실패·중복 체결 0건** 자동 판정 달성
+my_stack: [Kubernetes, minikube, Chaos Mesh, Docker, Python]
+thumb: ''
 ---
 
 ## 증상

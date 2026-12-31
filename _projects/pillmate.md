@@ -13,6 +13,13 @@ results:
   - 병용 주의 관계 11,284개 추가 (DUR만 쓸 때의 약 9배)
   - 일반의약품 성분 연결률 99.3%
   - 검증을 통과한 그래프만 서비스에 반영
+badge: 팀 프로젝트 · DE / AI / WEB
+roles:
+  - 공공 의약품 데이터 수집·정제 및 S3 데이터레이크 구축
+  - Neo4j 약물 그래프 설계 및 Airflow 파이프라인 구축
+highlight: 병용 주의 관계 **11,284개** 추가(DUR 대비 약 9배), 성분 연결률 **99.3%** 달성
+my_stack: [Python, Airflow, AWS S3, Neo4j, Docker]
+thumb: ''
 ---
 
 ## 증상
