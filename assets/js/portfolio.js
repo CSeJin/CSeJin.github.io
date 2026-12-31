@@ -4,6 +4,7 @@
 // 3) 예전 팝업 주소  #p-<slug>로 들어오면 상세 페이지로 이동
 // 4) 상단 메뉴      스크롤하면 그림자가 생기고, 지금 보고 있는 섹션의 메뉴·눈금 목차가 표시됨
 // 5) 프로필 카드    화면 세로 가운데에 고정
+// 6) 목록 이미지    누르면 크게 보기
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
@@ -85,6 +86,18 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   update();
+
+  // 6) 목록 이미지 크게 보기: [data-zoom] 버튼을 누르면 이미지 팝업
+  const zoom = document.getElementById('pf-zoom');
+  if (zoom) {
+    const img = zoom.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach((btn) => btn.addEventListener('click', () => {
+      img.src = btn.dataset.zoom; img.alt = btn.getAttribute('aria-label') || '';
+      zoom.showModal();
+    }));
+    zoom.querySelector('[data-close]').addEventListener('click', () => zoom.close());
+    zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
+  }
 
   // 5) 프로필 카드를 화면 세로 가운데에 고정: 카드 높이의 절반을 CSS 변수로 넘김
   const side = document.querySelector('.pf-side');
