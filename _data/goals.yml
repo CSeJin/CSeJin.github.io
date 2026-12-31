@@ -22,6 +22,10 @@ goals:
       - date: '2026-12-31'
         note: 오늘은 재수집만 함
     id: g-2026-036
+    day_stars:
+      - date: '2026-12-31'
+        constellation: pegasus
+        star: matar
   - title: 'Pillmate: 5단계 - FE 구축'
     note: ''
     tags:
