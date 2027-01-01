@@ -48,6 +48,9 @@ goals:
       - date: '2027-01-01'
         constellation: gemini
         star: theta
+      - date: '2027-01-02'
+        constellation: gemini
+        star: upsilon
   - title: 'Pillmate: 5단계 - FE 구축'
     note: ''
     tags:
