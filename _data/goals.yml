@@ -107,6 +107,9 @@ goals:
       - date: '2026-12-31'
         constellation: gemini
         star: castor
+      - date: '2027-01-01'
+        constellation: gemini
+        star: iota
   - title: '인턴 준비: 난사하기'
     note: ''
     tags:
