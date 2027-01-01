@@ -87,13 +87,13 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
 .pf-name small{font:500 14px Outfit,sans-serif;color:#4b4880;margin-left:6px}
 .pf-name small::before{content:"|";margin-right:6px;color:var(--accent)}
 .pf-role{display:block;margin-top:16px;padding-top:16px;border-top:1px solid rgba(20,20,90,.18);font:800 15px Outfit,sans-serif;letter-spacing:.04em}
-.pf-follow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px}
-.pf-mail{display:flex;align-items:center;gap:7px;min-height:44px;font-size:13px;font-weight:600;color:#33335a;text-decoration:none}
-.pf-mail:hover{color:var(--navy)}
+.pf-follow{display:flex;justify-content:center;align-items:center;padding:12px 16px}
 .pf-icons{display:flex;gap:8px}
 .pf-icons a{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;border:1px solid #d9d6ec}
 .pf-icons a:hover{border-color:var(--navy)}
 .pf-icons svg{width:17px;height:17px;fill:var(--navy)}
+/* 이메일 아이콘은 선으로 그린 그림이라 채우기 대신 선 색 */
+.pf-icons .pf-mail svg{fill:none;stroke:var(--navy);stroke-width:2}
 
 /* 첫 화면 */
 /* 첫 화면: 메뉴바 아래 한 화면을 다 쓰고 글을 세로 가운데에 두어 여백을 넉넉하게 (카드와 같은 높이 중심) */
