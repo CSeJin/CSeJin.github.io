@@ -21,7 +21,7 @@ layout: default
 
 <main class="w pd">
   <section class="pd-hero{% unless has_media %} solo{% endunless %}">
-    {% comment %} 제목 영역과 소개 영역을 나눠, 영상 카드의 윗선을 소개 문단에 맞춤 (제목이 길어 줄이 늘어도 같음) {% endcomment %}
+    {% comment %} 제목 영역과 소개 영역을 나눠 둠: 넓은 화면에서는 영상 카드가 둘을 합친 높이의 가운데에, 모바일에서는 제목 → 소개 → 영상 순서 {% endcomment %}
     <div class="pd-head">
       {% if page.badge %}<span class="pr-badge">{{ page.badge }}</span>{% endif %}
       <h1><em>{{ page.title }}</em></h1>
