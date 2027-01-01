@@ -211,8 +211,12 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
 .pd-page .w{max-width:1188px}
 .pd-back{font-size:15px;font-weight:600;color:var(--navy);text-decoration:none}
 .pd-back:hover{text-decoration:underline}
-.pd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;padding:56px 0 60px;border-bottom:1px solid var(--line2)}
-.pd-hero.solo{grid-template-columns:minmax(0,760px)}
+/* 위쪽: 1행 왼쪽 = 배지·제목·정보 / 2행 = 소개(왼쪽) + 영상 카드(오른쪽). 영상 윗선이 소개 문단과 맞음 */
+.pd-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);grid-template-areas:"head ." "info media";column-gap:56px;padding:56px 0 60px;border-bottom:1px solid var(--line2)}
+.pd-hero.solo{grid-template-columns:minmax(0,760px);grid-template-areas:"head" "info"}
+.pd-head{grid-area:head}
+.pd-info{grid-area:info}
+.pd-hero>.pd-media{grid-area:media}
 .pd-hero h1{margin:4px 0 22px;font:800 clamp(34px,4vw,48px)/1.15 Outfit,Pretendard,sans-serif;letter-spacing:-.01em;color:var(--ink)}
 .pd-hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 4px;margin:0 -4px}
 .pd-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-bottom:24px;font-size:15px;color:#44445c}
@@ -294,7 +298,8 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
 .pd-end small{display:block;margin-bottom:4px;font-size:13px;font-weight:500;color:var(--mute2)}
 .pd-end .nx{text-align:right}
 @media(max-width:1000px){
-  .pd-hero{grid-template-columns:1fr;gap:32px}
+  .pd-hero{grid-template-columns:1fr;grid-template-areas:"head" "info" "media";row-gap:0}
+  .pd-hero>.pd-media{margin-top:32px}
   .pd-sec{grid-template-columns:1fr;gap:20px;padding:40px 0}
 }
 @media(max-width:760px){

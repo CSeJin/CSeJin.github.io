@@ -21,7 +21,8 @@ layout: default
 
 <main class="w pd">
   <section class="pd-hero{% unless has_media %} solo{% endunless %}">
-    <div class="pd-info">
+    {% comment %} 제목 영역과 소개 영역을 나눠, 영상 카드의 윗선을 소개 문단에 맞춤 (제목이 길어 줄이 늘어도 같음) {% endcomment %}
+    <div class="pd-head">
       {% if page.badge %}<span class="pr-badge">{{ page.badge }}</span>{% endif %}
       <h1><em>{{ page.title }}</em></h1>
       <div class="pd-facts">
@@ -30,6 +31,8 @@ layout: default
         {% if page.topic %}<span><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>{{ page.topic }}</span>{% endif %}
         {% if page.context %}<span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>{{ page.context }}</span>{% endif %}
       </div>
+    </div>
+    <div class="pd-info">
       <div class="pd-desc">{{ page.intro | default: page.summary | markdownify }}</div>
       {% if page.github or page.links %}
       <div class="pd-links">
