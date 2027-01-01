@@ -40,6 +40,9 @@ goals:
       - date: '2026-12-31'
         constellation: pegasus
         star: matar
+      - date: '2027-01-01'
+        constellation: gemini
+        star: theta
   - title: 'Pillmate: 5단계 - FE 구축'
     note: ''
     tags:
