@@ -250,8 +250,9 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
 .pd-body .prose th,.pd-body .prose td{border:0;border-bottom:1px solid var(--line2);padding:13px 14px}
 .pd-body .prose th{background:none;border-bottom-color:#d9d6ec;font-weight:700}
 .pd-body .prose td:first-child{font-weight:700;color:var(--ink)}
-.pd-body .prose th:last-child,.pd-body .prose td:last-child{background:var(--soft);text-align:center}
-.pd-body .prose td:last-child{font-weight:700;color:var(--navy)}
+/* 칸이 3개 이상인 비교 표만 (2칸짜리 설명 표는 강조하지 않음) */
+.pd-body .prose th:last-child:not(:nth-child(2)),.pd-body .prose td:last-child:not(:nth-child(2)){background:var(--soft);text-align:center}
+.pd-body .prose td:last-child:not(:nth-child(2)){font-weight:700;color:var(--navy)}
 /* 라벨 목록 */
 .pd-rows{border-top:1px solid #d9d6ec}
 .pd-rows>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line2);font-size:15.5px;line-height:1.7}
