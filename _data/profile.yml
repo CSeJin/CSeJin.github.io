@@ -2,59 +2,67 @@ name: 최세진
 name_en: Sejin Choi
 role: 데이터/인프라 엔지니어
 role_en: DATA / INFRA ENGINEER
-# 첫 화면 문구. 큰 문장에서 *별표*로 감싼 부분에 형광펜 강조가 들어가요. 줄바꿈은 그대로 반영돼요.
-eyebrow: 장애 앞에서도 흔들림 없이
-headline: |-
-  *서비스의 기반*을 책임지는
-  엔지니어 최세진입니다.
-# 큰 문장 아래 짧은 문장들. **굵게**로 감싼 부분이 남색으로 강조돼요.
-points:
-  - text: 장애를 **직접 넣어 보고**, 데이터가 틀리지 않는지 자동으로 판정합니다.
-  - text: 진행 상황과 실패한 결과까지 **먼저 공유**하고, 맡은 일은 끝까지 마무리합니다.
-  - text: 작은 검증도 **매일 꾸준히** 쌓아, 어제보다 조금 더 안정적인 시스템을 만듭니다.
-motto: Bias for Action
 email: chltpwls1029@gmail.com
 github: https://github.com/CSeJin
 linkedin: https://www.linkedin.com/in/sejin-choi-30892b41b
 tistory: https://bubeu.tistory.com/
+motto: Bias for Action
+eyebrow: 장애 앞에서도 흔들림 없이
+headline: |-
+  *서비스의 기반*을 책임지는
+  엔지니어 최세진입니다.
+points:
+  - text: 진행 상황과 실패한 결과까지 **먼저 공유**하고, 맡은 일은 끝까지 마무리합니다.
+  - text: 장애를 **직접 넣어 보고**, 데이터가 틀리지 않는지 자동으로 판정합니다.
+  - text: 작은 검증도 **매일 꾸준히** 쌓아, 어제보다 조금 더 안정적인 시스템을 만듭니다.
 education:
   - when: 2025.03 –
     what: 건국대학교 컴퓨터공학부
     note: ''
     status: 재학
+    image: /assets/img/uploads/Authority Mark.png
   - when: 2021.03 – 2024.02
     what: 한양여자대학교 소프트웨어융합과
     note: 학점 4.39 / 4.5
     status: 졸업
+    image: /assets/img/uploads/pasted-image-1798829719257.png
 activities:
   - when: 2026.08 –
     what: BOAZ 27기 Engineering 부문
     note: ''
     status: 진행 중
+    image: ''
   - when: 2026.04 – 2026.11
     what: AWS SBG at Konkuk 1기 MLOps/Container 부문
     note: ''
     status: 수료
+    image: ''
 certificates:
-  - when: '2023.09.15'
+  - when: 2023.09.15
     what: 정보처리산업기사
     issuer: 한국산업인력공단
-  - when: '2022.09.30'
+    image: ''
+  - when: 2022.09.30
     what: SQLD
     issuer: 한국데이터산업진흥원
-  - when: '2022.02.25'
+    image: ''
+  - when: 2022.02.25
     what: 데이터분석 준전문가 (ADsP)
     issuer: 한국데이터산업진흥원
+    image: ''
 awards:
   - when: '2026.11'
     what: ASBG Konkuk Project Demo Day 2026
     grade: 장려상
     issuer: OO기관
+    image: ''
   - when: '2023.11'
     what: 2023 인재양성 공유협업 페스티발 ICT솔루션 부문
     grade: 대상
     issuer: OO기관
+    image: ''
   - when: '2023.10'
     what: 2023 한이음 ICT멘토링 공모전
     grade: 입선
     issuer: OO기관
+    image: ''
