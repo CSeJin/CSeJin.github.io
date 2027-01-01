@@ -11,8 +11,9 @@ layout: null
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/cursor/planet-32.png">
   <style>
-    /* 목표는 전용 화면(/admin/goals/)에서 관리: 오른쪽 아래 바로가기 */
-    .goals-link{position:fixed;right:20px;bottom:20px;z-index:9999;padding:10px 16px;border-radius:15px;background:#2d2a6b;color:#ffe9a8;
+    /* 목표·포트폴리오는 전용 화면에서 관리: 오른쪽 아래 바로가기 */
+    .quick-links{position:fixed;right:20px;bottom:20px;z-index:9999;display:flex;gap:8px}
+    .goals-link{padding:10px 16px;border-radius:15px;background:#2d2a6b;color:#ffe9a8;
       font:700 14px/1.2 Pretendard,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(15,10,50,.35)}
     .goals-link:hover{background:#3a3680}
   </style>
@@ -20,6 +21,9 @@ layout: null
 <body>
   <!-- Sveltia CMS: GitHub 저장소의 파일을 브라우저에서 바로 편집하고 커밋해 주는 관리 화면 -->
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
-  <a class="goals-link" href="{{ '/admin/goals/' | relative_url }}">✦ 목표 관리</a>
+  <nav class="quick-links">
+    <a class="goals-link" href="{{ '/admin/portfolio/' | relative_url }}">✦ 포트폴리오 관리</a>
+    <a class="goals-link" href="{{ '/admin/goals/' | relative_url }}">✦ 목표 관리</a>
+  </nav>
 </body>
 </html>

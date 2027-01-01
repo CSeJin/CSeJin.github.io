@@ -19,7 +19,7 @@ layout: default
   </div>
 </header>
 
-<main class="w pd">
+<main class="w pd" data-slug="{{ page.slug }}">
   <section class="pd-hero{% unless has_media %} solo{% endunless %}">
     {% comment %} 제목 영역과 소개 영역을 나눠 둠: 넓은 화면에서는 영상 카드가 둘을 합친 높이의 가운데에, 모바일에서는 제목 → 소개 → 영상 순서 {% endcomment %}
     <div class="pd-head">
@@ -118,3 +118,4 @@ layout: default
 </main>
 
 <script src="{{ '/assets/js/project.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/admin-hint.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-base="{{ '/' | relative_url }}"></script>

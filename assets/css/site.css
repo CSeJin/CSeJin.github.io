@@ -312,6 +312,21 @@ html:has(body.pf){scroll-padding-top:calc(var(--top-h, 72px) + 24px);scroll-beha
   .pd-body .prose table{display:block;overflow-x:auto}
 }
 
+/* 관리자 모드 (admin-hint.js): 관리자 토큰이 있는 브라우저에서만 보임 */
+.adm-host{position:relative}
+.adm-pen{position:absolute;z-index:12;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 11px;border-radius:999px;background:#ffe9a8;color:#1e1a3a!important;font:700 12.5px Pretendard,system-ui,sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 4px 12px rgba(15,10,50,.18)}
+.adm-pen:hover,.adm-pen:focus-visible{background:#fff3c9;outline:2px solid #2d2a6b;outline-offset:2px}
+.adm-pen.tl{top:-40px;left:0}
+.adm-pen.tr{top:-14px;right:-10px}
+.pf-sec-h .adm-pen.tr{top:auto;bottom:16px;right:0}
+.adm-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-radius:14px;background:#2d2a6b;color:#fff;font:600 13px Pretendard,system-ui,sans-serif;box-shadow:0 10px 30px rgba(15,10,50,.35);white-space:nowrap}
+.adm-bar b{margin-right:6px;color:#ffe9a8}
+.adm-bar a,.adm-bar button{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font:inherit;text-decoration:none;cursor:inherit}
+.adm-bar a:hover,.adm-bar button:hover{background:rgba(255,255,255,.2)}
+.adm-bar a.g{background:#ffe9a8;color:#1e1a3a}
+.adm-bar button{background:none;color:rgba(255,255,255,.7)}
+@media(max-width:760px){.adm-bar{left:12px;right:12px;transform:none;overflow-x:auto}.adm-bar b{display:none}}
+
 /* 눈금 목차가 본문과 겹치지 않게: 화면이 좁아지면 양옆 여백을 넓힘 */
 @media(max-width:1420px) and (min-width:1001px){.pf .w{padding:0 72px}}
 /* 1000px 이하: 눈금 목차 대신 메뉴바 아래 얇은 진행 막대 */
