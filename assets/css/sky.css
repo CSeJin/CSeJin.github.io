@@ -210,6 +210,7 @@ body.sky{--wrap:min(1451px,calc(100% - 48px));--cards-h:40px;--cards-bottom:107p
 .cm-badge{display:inline-block;margin-right:6px;padding:1px 10px;border-radius:999px;background:var(--navy);color:#ffe9a8;font-weight:700}
 .cm-badge.complete{background:#e6c873;color:#1e1a3a}
 .cm-badge.queued{background:rgba(45,42,107,.15);color:var(--navy)}
+.cm-badge.partial{background:rgba(45,42,107,.55);color:#ffe9a8}
 .cm-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.7);color:var(--navy);font-size:26px;line-height:1}
 .cm-body{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:8px 24px 12px;overflow:auto}
 .cm-shape{width:100%;height:auto;background:radial-gradient(circle at 50% 40%,#3a3474,#1d1937 72%);border-radius:calc(var(--radius) - 5px)}

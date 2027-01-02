@@ -165,7 +165,7 @@ function openModal(cid, starId, push) {
   closeTip();
   const idx = state.constellations.indexOf(c);
   const prev = state.constellations[idx - 1], next = state.constellations[idx + 1];
-  const badge = { complete: '완성', current: '진행 중', queued: '대기 중' }[c.status];
+  const badge = { complete: '완성', current: '진행 중', partial: '일부 켜짐', queued: '대기 중' }[c.status];
   const rows = c.stars.map(s => `<li id="cm-${esc(s.id)}" class="${s.lit ? 'on' : 'off'}${s.id === starId ? ' pick' : ''}">`
     + `<span class="cm-i">${s.index}</span><span class="cm-star">${starLabel(s)}</span>`
     + (s.lit ? `<span class="cm-goal">${esc(s.goal.title)}</span><span class="cm-date">${esc(s.goal.achieved_at)}</span>`

@@ -141,6 +141,7 @@ export function computeSky(catalog, queue, allGoals) {
     let status = 'queued';
     if (lit === order.length) status = 'complete';
     else if (!currentFound) { status = 'current'; currentFound = true; }
+    else if (lit > 0) status = 'partial'; // 앞 별자리에 빈 별이 생겨도, 이미 켜진 별이 있는 별자리는 하늘에 계속 보임
     const done = order.map(goalOf).filter(Boolean).map(g => g.achieved_at).sort();
     return {
       id: cid, name: c.name, name_en: c.name_en, span: c.span, status, lit, total: order.length,

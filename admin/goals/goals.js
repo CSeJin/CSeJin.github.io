@@ -213,7 +213,7 @@ function renderEditor() {
   $('f-done').disabled = rep; $('f-date').disabled = rep;
   $('done-hint').textContent = rep
     ? `진행하는 날이 있는 목표는 하루씩 달성해요. 아래 '회차 체크'에서 그날을 체크하고 저장하면 별이 하나씩 켜지고, 모든 날에 완료·못함·취소 중 하나를 정하면 목표 전체가 완료돼요(못한 날이 있어도 돼요).`
-    : '달성일을 적거나 완료를 켜고 저장하면, 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄면 돼요(달성일도 함께 지워져요).';
+    : '달성일을 적거나 완료를 켜고 저장하면, 다음 빈 별이 이 목표의 별이 돼요. 취소하려면 완료를 끄면 돼요(달성일도 함께 지워져요). 취소하면 그 뒤의 별들이 한 칸씩 당겨져요.';
   $('f-start').value = g.start || '';
   $('f-due').value = g.due || '';
   renderSpan();
@@ -316,16 +316,23 @@ $('fill').addEventListener('click', () => {
   derive(g); touch(); renderEditor();
   toast(`${out.length}일을 일정에 넣었어요.`);
 });
+// 기록이 있는 날: 완료했거나, 못함·취소·메모가 적힌 날. 지우면 그날 별과 메모도 사라지므로 따로 묻는다
+const hasRecord = (g, d) => g.days_done.includes(d) || g.day_info.some(x => x.date === d && (x.status || x.note.trim()));
 $('clear-days').addEventListener('click', () => {
   const g = cur(); if (!g.days.length) return;
-  if (!confirm('진행하는 날을 모두 지울까요?')) return;
-  g.days = []; g.days_done = []; g.done = false; g.achieved_at = ''; touch(); renderEditor();
+  const keep = g.days.filter(d => hasRecord(g, d));
+  if (!confirm(keep.length ? `기록(완료·못함·취소·메모)이 없는 날만 지울까요?\n기록이 있는 ${keep.length}일(${keep.map(d => d.slice(5)).join(', ')})은 남겨 둬요.` : '진행하는 날을 모두 지울까요?')) return;
+  g.days = keep; derive(g); touch(); renderEditor();
+  if (keep.length) toast(`기록이 있는 ${keep.length}일은 남겼어요. 꼭 지우려면 작은 달력에서 하루씩 눌러 지워요.`);
 });
 $('mini-grid').addEventListener('click', e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   const g = cur(), d = b.dataset.d;
   if (!g.days.includes(d)) g.days = [...g.days, d].sort(); // 달력: 일정 넣기/빼기만. 달성은 '회차 체크'에서
-  else { g.days = g.days.filter(x => x !== d); g.days_done = g.days_done.filter(x => x !== d); }
+  else {
+    if (hasRecord(g, d) && !confirm(`${+d.slice(5, 7)}/${+d.slice(8)}에는 기록(${g.days_done.includes(d) ? '완료 ★' : DAY_STATUS[dayInfo(g, d).status] || '메모'})이 있어요.\n일정에서 빼면 그날 기록${g.days_done.includes(d) ? '과 별' : ''}이 사라져요. 뺄까요?`)) return;
+    g.days = g.days.filter(x => x !== d); g.days_done = g.days_done.filter(x => x !== d);
+  }
   derive(g); touch(); renderEditor();
 });
 function renderDayEdit(g) {

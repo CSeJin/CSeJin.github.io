@@ -1,9 +1,10 @@
 """완료한 목표에 빈 별을 고정 배정해 _data/goals.yml에 적는다 (GitHub Actions에서 빌드 전에 실행).
 
 규칙
-1. 체크를 푼 목표는 별을 반납한다 (constellation/star를 비움). 다른 목표의 별은 그대로.
-2. 대기열 순서 × 별자리 점등 순서로 빈 별을 늘어놓는다.
-3. 별이 없는 완료 목표를 (달성일, id) 순으로 정렬해 빈 별을 앞에서부터 준다.
+1. 체크를 푼 목표는 별을 반납한다 (constellation/star를 비움).
+2. 별은 대기열 순서 × 별자리 점등 순서로 빈틈없이 채운다. 지금 켜진 순서는 그대로 두고,
+   앞에 빈 별이 생기면 그 뒤의 별들이 한 칸씩 앞으로 당겨진다 (별–목표 짝이 바뀔 수 있음).
+3. 별이 없는 완료 목표(새 달성)는 (달성일, id) 순으로 맨 뒤에 붙는다.
 4. id가 비면 g-YYYY-NNN을, 완료인데 달성일이 비면 오늘(한국 시간)을 채운다.
 5. 달성일이 적혀 있으면 '완료'를 켜지 않았어도 완료로 본다 (달성일이 기준).
    완료를 취소하려면 관리자 화면에서 달성일을 지우고 완료도 끈다.
@@ -79,33 +80,49 @@ def assign(catalog, queue, goals, now):
             log.append(f"회차 별 반납(진행하는 날이 없어짐): {g['id']}")
             del g["day_stars"]
 
-    # 2) 빈 별 목록 (손으로 적은 별도 주인으로 인정)
-    taken = {(g.get("constellation"), g.get("star")) for g in goals if is_done(g) and g.get("star")}
-    taken |= {(c, s) for g in goals if is_repeat(g) for _, c, s in day_star_list(g)}
-    free = [(cid, sid) for cid in queue if cid in catalog
-            for sid in star_order(catalog[cid]) if (cid, sid) not in taken]
+    # 2) 지금 켜진 별을 대기열 × 점등 순서로 읽어, 주인(목표 또는 회차)을 그 순서대로 줄 세운다
+    #    한 주인: (목표, 회차 날짜 또는 None)
+    stars = [(cid, sid) for cid in queue if cid in catalog for sid in star_order(catalog[cid])]
+    owner = {}
+    for g in goals:
+        if not is_repeat(g) and is_done(g) and g.get("star"):
+            owner.setdefault((g.get("constellation"), g.get("star")), (g, None))
+        if is_repeat(g):
+            for d, c, st in day_star_list(g):
+                owner.setdefault((c, st), (g, d))
+    seq = [owner[k] for k in stars if k in owner]
+    seen = {(id(g), d) for g, d in seq}
 
-    # 3) 달성 순서대로 앞에서부터
-    #    한 번에 하나: (날짜, id, 목표, 회차 날짜 또는 None)
+    # 3) 별이 없는 달성(새 달성, 겹친 별, 대기열에 없는 별)은 (달성일, id) 순으로 맨 뒤에
     pending = [(norm_date(g.get("achieved_at")), str(g["id"]), g, None)
-               for g in goals if not is_repeat(g) and is_done(g) and not g.get("star")]
+               for g in goals if not is_repeat(g) and is_done(g) and (id(g), None) not in seen]
     for g in goals:
         if is_repeat(g):
-            have = {d for d, _, _ in day_star_list(g)}
-            pending += [(d, str(g["id"]), g, d) for d in done_days(g) if d not in have]
+            pending += [(d, str(g["id"]), g, d) for d in done_days(g) if (id(g), d) not in seen]
     pending.sort(key=lambda t: (t[0], t[1]))
-    for (_, _, g, day), (cid, sid) in zip(pending, free):
+    seq += [(g, d) for _, _, g, d in pending]
+
+    # 4) 앞에서부터 빈틈없이: 앞 별자리에 빈 별이 생기면 뒤의 별이 한 칸씩 당겨진다
+    def current(g, day):
+        if day is None:
+            return (g.get("constellation"), g.get("star")) if g.get("star") else None
+        return next(((c, st) for d, c, st in day_star_list(g) if d == day), None)
+
+    for (g, day), (cid, sid) in zip(seq, stars):
+        was = current(g, day)
+        if was == (cid, sid):
+            continue
+        what = f"{g['id']} ({g.get('title')}){' ' + day + ' 회차' if day else ''}"
+        log.append(f"별 {'이동' if was else '배정'}: {what} {was[0] + '/' + was[1] + ' → ' if was else '→ '}{cid}/{sid}")
         if day is None:
             g["constellation"], g["star"] = cid, sid
-            log.append(f"별 배정: {g['id']} ({g.get('title')}) → {cid}/{sid}")
         else:
-            if g.get("day_stars") is None:
-                g["day_stars"] = []
+            rest = [x for x in (g.get("day_stars") or []) if not (isinstance(x, dict) and norm_date(x.get("date")) == day)]
             m = CommentedMap()
             m["date"], m["constellation"], m["star"] = Q(day), cid, sid
-            g["day_stars"].append(m)
-            g["day_stars"] = sorted(g["day_stars"], key=lambda x: norm_date(x.get("date")))
-            log.append(f"별 배정: {g['id']} ({g.get('title')}) {day} 회차 → {cid}/{sid}")
+            g["day_stars"] = sorted(rest + [m], key=lambda x: norm_date(x.get("date")))
+    free = stars
+    pending = seq
     short = len(pending) - len(free)
     if short > 0:
         log.append(f"경고: 빈 별이 {short}개 모자라요. 관리자 화면 → 하늘 설정에서 별자리를 대기열에 추가해 주세요.")

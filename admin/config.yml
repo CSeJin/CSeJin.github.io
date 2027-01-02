@@ -45,7 +45,7 @@ collections:
               - { label: 링크 (선택), name: link, widget: string, required: false, hint: "예: 티스토리 회고 글 주소" }
               - { label: id, name: id, widget: string, required: false, hint: "비워 두면 자동으로 g-2026-004 처럼 채워져요. 한 번 정해지면 바꾸지 마세요." }
               - { label: 별자리 (자동), name: constellation, widget: string, required: false, hint: "자동으로 채워져요. 비워 두세요." }
-              - { label: 별 (자동), name: star, widget: string, required: false, hint: "자동으로 채워져요. 한 번 정해진 별은 바뀌지 않아요." }
+              - { label: 별 (자동), name: star, widget: string, required: false, hint: "자동으로 채워져요. 앞쪽 별이 비면 한 칸씩 당겨질 수 있어요." }
               - label: 회차 상태·메모
                 name: day_info
                 widget: list
