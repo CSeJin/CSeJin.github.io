@@ -521,7 +521,10 @@ goals:
       - '2027-01-18'
     days_done:
       - '2026-12-30'
-    day_stars: []
+    day_stars:
+      - date: '2026-12-30'
+        constellation: pegasus
+        star: biham
   - title: 'SAA: 모의고사 공부'
     note: ''
     tags:
