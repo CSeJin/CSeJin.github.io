@@ -660,6 +660,10 @@ goals:
       - '2027-01-04'
     days_done:
       - '2027-01-03'
+    day_stars:
+      - date: '2027-01-03'
+        constellation: gemini
+        star: kappa
   - title: 'OPIc: 질문 유형별 답변 스크립트 5개'
     note: ''
     tags:
