@@ -574,6 +574,10 @@ goals:
       - '2027-01-23'
     days_done:
       - '2027-01-02'
+    day_stars:
+      - date: '2027-01-02'
+        constellation: gemini
+        star: pollux
   - title: 'CKA: 클러스터 직접 구성해 보기 (kubeadm)'
     note: ''
     tags:
