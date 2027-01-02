@@ -642,7 +642,7 @@ goals:
       - '2027-02-13'
       - '2027-02-14'
     days_done: []
-  - title: 'watchingAPI: 판정 결과 1주치 확인 및 오탐 정리'
+  - title: 'watchingAPI: 판정 결과 1주치 확인 및 오탐 정리, 판정 오직 개선'
     note: ''
     tags:
       - 프로젝트
@@ -655,6 +655,11 @@ goals:
     star: ''
     start: '2027-01-30'
     due: '2027-01-31'
+    days:
+      - '2027-01-03'
+      - '2027-01-04'
+    days_done:
+      - '2027-01-03'
   - title: 'OPIc: 질문 유형별 답변 스크립트 5개'
     note: ''
     tags:
